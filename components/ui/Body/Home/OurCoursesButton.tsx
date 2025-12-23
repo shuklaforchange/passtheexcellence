@@ -22,7 +22,7 @@ const OurCoursesButton: React.FC<OurCoursesButtonProps> = ({
       href={href}
       className={cn(
         "group relative inline-flex items-center gap-2 lg:gap-3 xl:gap-4",
-        "pl-2 pr-12 py-1.5 lg:pl-3 lg:pr-14 lg:py-2 xl:pl-4 xl:pr-16 rounded-full",
+        "pr-12 py-1.5 lg:pl-3 lg:pr-14 lg:py-2 xl:pl-2 xl:pr-16 rounded-full",
         "bg-[#5227FF]",
         "text-white",
         "shadow-sm hover:shadow-md",

@@ -18,13 +18,13 @@ export default function ResultCard({
   displayOverlayContent = false,
 }: ResultCardProps) {
   return (
-    <figure className="relative flex flex-col items-center justify-center w-full max-w-[320px] sm:max-w-[280px] md:max-w-[300px] lg:max-w-[340px] xl:max-w-[360px]">
-      <div className="relative w-full aspect-[4/5] bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-3 sm:p-4 rounded-[2rem] shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-105 ease-in-out group">
+    <figure className="relative flex flex-col items-center justify-center w-full max-w-[350px] sm:max-w-[280px] md:max-w-[350px] lg:max-w-[370px] xl:max-w-[400px]">
+      <div className="relative w-full aspect-[4/5] bg-white dark:bg-gray-900 border border-gray-400 dark:border-gray-500 p-3 sm:p-4 rounded-[2rem] shadow-xl hover:shadow-2xl transition-all duration-500 ease-in-out group">
         <div className="relative w-full h-full rounded-[1.5rem] overflow-hidden">
           <img
             src={imageSrc}
             alt={altText}
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
         </div>
 
