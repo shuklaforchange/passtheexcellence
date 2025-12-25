@@ -12,8 +12,8 @@ const germanQuiz = [
   {
     id: 2,
     question: "Siebenhundertsiebenundzwanzig",
-    options: ["727", "772", "773"],
-    correctAnswer: 0,
+    options: ["777", "727", "773"],
+    correctAnswer: 1,
     level: "A1",
   },
   {
@@ -61,8 +61,8 @@ const germanQuiz = [
   {
     id: 9,
     question: "Er (...) gerne Bücher.",
-    options: ["liest", "leset", "lest"],
-    correctAnswer: 0,
+    options: ["lest", "leset", "liest"],
+    correctAnswer: 2,
     level: "A1",
   },
   {
@@ -138,8 +138,8 @@ const germanQuiz = [
   {
     id: 20,
     question: "Mein Wörterbuch ist (...) als dein Wörterbuch.",
-    options: ["güter", "besser", "am besten"],
-    correctAnswer: 1,
+    options: ["am besten", "besser", "güter"],
+    correctAnswer: 2,
     level: "A1",
   },
   {
@@ -156,8 +156,8 @@ const germanQuiz = [
   {
     id: 22,
     question: "Die Preise für (...) sind zu hoch.",
-    options: ["die Lebensmittel", "den Lebensmitteln", "die Lebensmitteln"],
-    correctAnswer: 0,
+    options: ["die Lebensmitteln", "den Lebensmitteln", "die Lebensmittel"],
+    correctAnswer: 2,
     level: "A1",
   },
   {
