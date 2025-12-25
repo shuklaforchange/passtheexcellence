@@ -1,16 +1,9 @@
+"use client";
+
+import GermanQuiz from "@/components/ui/QuizComponent";
 
 
-
-
-
-
-
-
-
-import GermanQuiz from "@/components/quizzes/GermanQuiz";
-
-
-const germanQuiz = [
+const germanQuizB1 = [
   {
     id: 1,
     question:
@@ -234,7 +227,7 @@ export default function GermanTestPage() {
       </h1>
 
       <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        <GermanQuiz questions={germanQuiz} quizTitle={quizTitle} />
+        <GermanQuiz questions={germanQuizB1} quizTitle={quizTitle} />
       </div>
     </main>
   );

@@ -1,7 +1,7 @@
-import { useState } from "react";
+"use client";
 import GermanQuiz from "@/components/ui/QuizComponent";
 
-const germanQuiz = [
+const germanQuizA1 = [
   {
     id: 1,
     question: "Guten Tag! Ich (...) Paul. Und wie (...) Sie?",
@@ -194,7 +194,7 @@ export default function GermanTestPage() {
       </h1>
 
       <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        <GermanQuiz questions={germanQuiz} quizTitle={quizTitle} />
+        <GermanQuiz questions={germanQuizA1} quizTitle={quizTitle} />
       </div>
     </main>
   );

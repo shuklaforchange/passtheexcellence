@@ -1,6 +1,8 @@
-import GermanQuiz from "@/components/quizzes/GermanQuiz";
+"use client";
 
-const germanQuiz = [
+import GermanQuiz from "@/components/ui/QuizComponent";
+
+const germanQuizA2 = [
   {
     id: 1,
     question: "Er hat (...) Bauch.",
@@ -254,7 +256,7 @@ export default function GermanTestPage() {
       </h1>
 
       <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        <GermanQuiz questions={germanQuiz} quizTitle={quizTitle} />
+        <GermanQuiz questions={germanQuizA2} quizTitle={quizTitle} />
       </div>
     </main>
   );
