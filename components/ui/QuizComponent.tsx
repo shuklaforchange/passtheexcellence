@@ -101,7 +101,7 @@ const GermanQuiz: React.FC<QuizProps> = ({ questions, quizTitle }) => {
                 className={`p-4 text-left rounded-xl border-2 transition-all duration-200 
                   ${
                     !isAnswered
-                      ? "border-gray-100 hover:border-blue-400 hover:bg-blue-50"
+                      ? "border-gray-100 text-gray-900 dark:text-white hover:border-blue-400 hover:bg-blue-50"
                       : index === questions[currentQuestion].correctAnswer
                       ? "border-green-500 bg-green-50 text-green-700"
                       : selectedOption === index
