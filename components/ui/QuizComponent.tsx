@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import React, { useState, useMemo, useEffect } from "react";
+import { GoArrowUpRight } from "react-icons/go";
 
 // --- Interfaces ---
 interface Question {
@@ -142,7 +144,7 @@ const Clock = () => (
 const GermanQuiz: React.FC<QuizProps> = ({
   questions,
   quizTitle,
-  timeLimit=30,
+  timeLimit = 30,
 }) => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [userAnswers, setUserAnswers] = useState<(number | null)[]>(
@@ -278,13 +280,41 @@ const GermanQuiz: React.FC<QuizProps> = ({
               style={{ width: `${percentage}%` }}
             />
           </div>
+          <div className="flex flex-col items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={resetQuiz}
+              className="group flex items-center justify-center gap-2 w-full
+             bg-gray-900 hover:bg-black text-white
+             py-4 rounded-xl font-bold
+             transition-all hover:shadow-lg active:scale-95"
+            >
+              <span
+                className="transition-transform duration-500
+               group-hover:rotate-180"
+              >
+                <RefreshCw />
+              </span>
+              Try Again
+            </button>
 
-          <button
-            onClick={resetQuiz}
-            className="group flex items-center justify-center gap-2 w-full bg-gray-900 hover:bg-black text-white py-4 rounded-xl font-bold transition-all hover:shadow-lg active:scale-95"
-          >
-            <RefreshCw /> Try Again
-          </button>
+            <Link
+              href="/study"
+              className="group flex items-center justify-center gap-2 w-full
+             bg-gray-900 hover:bg-black text-white
+             py-4 rounded-xl font-bold
+             transition-all hover:shadow-lg active:scale-95"
+            >
+              <span className="group-hover:translate-x-1 transition-transform duration-300 ease-out">
+                More Tests
+              </span>
+              <GoArrowUpRight
+                className="transition-transform duration-300 ease-out
+               group-hover:-translate-y-2
+               group-hover:translate-x-1"
+              />
+            </Link>
+          </div>
         </div>
       </div>
     );

@@ -1,36 +1,70 @@
 "use client";
 import axios from "axios";
-
 import { useState } from "react";
+// Import professional icons
+import {
+  MapPin,
+  Mail,
+  Phone,
+  Clock,
+  Facebook,
+  Instagram,
+  Youtube,
+  MessageCircle,
+  Send,
+  CheckCircle2,
+  Loader2,
+  ChevronRight,
+} from "lucide-react";
 
 const contactInfo = [
   {
-    icon: "📍",
+    icon: <MapPin className="w-6 h-6" />,
     title: "Location",
-    details: ["Kathmandu, Nepal", "Online Classes Worldwide"],
+    details: ["Kathmandu, Nepal", "Online Worldwide"],
   },
   {
-    icon: "📧",
+    icon: <Mail className="w-6 h-6" />,
     title: "Email",
     details: ["info@passtheexcellence.com", "support@passtheexcellence.com"],
   },
   {
-    icon: "📞",
+    icon: <Phone className="w-6 h-6" />,
     title: "Phone",
     details: ["+977 9800000000", "+977 9811111111"],
   },
   {
-    icon: "⏰",
+    icon: <Clock className="w-6 h-6" />,
     title: "Hours",
-    details: ["Sun - Fri: 6AM - 9PM", "Saturday: 8AM - 6PM"],
+    details: ["Sun - Fri: 6AM - 9PM", "Sat: 8AM - 6PM"],
   },
 ];
 
 const socialLinks = [
-  { name: "Facebook", icon: "📘", href: "#" },
-  { name: "Instagram", icon: "📸", href: "#" },
-  { name: "YouTube", icon: "▶️", href: "#" },
-  { name: "WhatsApp", icon: "💬", href: "#" },
+  {
+    name: "Facebook",
+    icon: <Facebook className="w-5 h-5" />,
+    href: "#",
+    color: "hover:bg-blue-600",
+  },
+  {
+    name: "Instagram",
+    icon: <Instagram className="w-5 h-5" />,
+    href: "#",
+    color: "hover:bg-pink-600",
+  },
+  {
+    name: "YouTube",
+    icon: <Youtube className="w-5 h-5" />,
+    href: "#",
+    color: "hover:bg-red-600",
+  },
+  {
+    name: "WhatsApp",
+    icon: <MessageCircle className="w-5 h-5" />,
+    href: "#",
+    color: "hover:bg-green-600",
+  },
 ];
 
 export default function Contact() {
@@ -48,287 +82,194 @@ export default function Contact() {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      const res = await axios.post("/api/send-email", formData);
-      console.log(res.data);
-      alert("Email sent!");
+      await axios.post("/api/send-email", formData);
+      setSubmitted(true);
+      setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
     } catch (err) {
-      console.error(err);
       alert("Failed to send email");
     }
     setIsSubmitting(false);
-    setSubmitted(true);
-    setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
   };
 
   return (
-    <main className="min-h-screen pt-24 pb-16">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        <div className="relative mx-auto max-w-6xl px-4 py-16 text-center">
-          <span className="inline-block mb-4 px-4 py-1.5 text-sm font-medium text-[#5227FF] bg-[#5227FF]/10 rounded-full">
-            Get In Touch
-          </span>
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-6 text-gray-900 dark:text-white">
-            Contact Us
+    <main className="min-h-screen relative bg-slate-50 dark:bg-[#0a0a0c] text-slate-900 dark:text-slate-100 selection:bg-indigo-100 overflow-hidden">
+      {/* Dynamic Background Elements */}
+      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-indigo-500/10 rounded-full blur-[120px] -z-10" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-500/10 rounded-full blur-[120px] -z-10" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
+        {/* Header */}
+        <div className="text-center mb-16 animate-in fade-in slide-in-from-bottom-4 duration-700">
+          <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-slate-900 to-slate-500 dark:from-white dark:to-slate-500">
+            Get in Touch
           </h1>
-          <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            Have questions about our courses? Want to enroll? We&apos;re here to
-            help you start your German learning journey.
+          <p className="max-w-xl mx-auto text-lg text-slate-500 dark:text-slate-400 font-medium">
+            Have a question or ready to start? We&apos;re here to help you excel
+            in your language journey.
           </p>
         </div>
-      </section>
 
-      {/* Contact Info Cards */}
-      <section className="mx-auto max-w-6xl px-4 py-8">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {contactInfo.map((info, idx) => (
-            <div
-              key={idx}
-              className="group p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-all duration-300"
-            >
-              <span className="text-4xl mb-4 block group-hover:scale-110 transition-transform duration-300">
-                {info.icon}
-              </span>
-              <h3 className="font-bold text-lg mb-3 text-gray-900 dark:text-white">
-                {info.title}
-              </h3>
-              {info.details.map((detail, i) => (
-                <p key={i} className="text-gray-600 dark:text-gray-400 text-sm">
-                  {detail}
-                </p>
-              ))}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Main Contact Section */}
-      <section className="mx-auto max-w-6xl px-4 py-12">
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact Form */}
-          <div className="order-2 lg:order-1">
-            <div className="p-8 rounded-3xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 shadow-xl">
-              <h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
+        <div className="grid lg:grid-cols-12 gap-8 items-stretch">
+          {/* Form Side - Glass Card */}
+          <div className="lg:col-span-7 h-full">
+            <div className="h-full relative p-8 md:p-12 bg-white/40 dark:bg-white/[0.03] backdrop-blur-2xl border border-white/20 dark:border-white/10 rounded-[2.5rem] shadow-2xl transition-all duration-500 hover:shadow-indigo-500/5">
+              <h2 className="text-2xl font-bold mb-8 flex items-center gap-3">
+                <div className="w-1 h-8 bg-indigo-600 rounded-full" />
                 Send us a Message
               </h2>
 
               {submitted ? (
-                <div className="text-center py-12">
-                  <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
-                    <svg
-                      className="w-10 h-10 text-green-500"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
+                <div className="flex flex-col items-center justify-center h-64 text-center animate-in zoom-in-95 duration-500">
+                  <div className="p-4 bg-green-500/10 rounded-full mb-4">
+                    <CheckCircle2 className="w-12 h-12 text-green-500" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                    Message Sent!
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-400">
-                    We&apos;ll get back to you within 24 hours.
+                  <h3 className="text-2xl font-bold">Message Sent!</h3>
+                  <p className="text-slate-500 mt-2">
+                    We will reach out to you shortly.
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="mt-6 px-6 py-2 text-[#5227FF] font-semibold hover:underline"
+                    className="mt-6 text-indigo-600 font-bold flex items-center gap-2"
                   >
-                    Send Another Message
+                    Send another <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid sm:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Full Name *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.name}
-                        onChange={(e) =>
-                          setFormData({ ...formData, name: e.target.value })
-                        }
-                        className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#5227FF] focus:border-transparent transition-all duration-300"
-                        placeholder="Your name"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={(e) =>
-                          setFormData({ ...formData, email: e.target.value })
-                        }
-                        className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#5227FF] focus:border-transparent transition-all duration-300"
-                        placeholder="your@email.com"
-                      />
-                    </div>
-                  </div>
-                  <div className="grid sm:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Phone Number
-                      </label>
-                      <input
-                        type="tel"
-                        value={formData.phone}
-                        onChange={(e) =>
-                          setFormData({ ...formData, phone: e.target.value })
-                        }
-                        className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#5227FF] focus:border-transparent transition-all duration-300"
-                        placeholder="+977 98XXXXXXXX"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                        Subject *
-                      </label>
-                      <select
-                        required
-                        value={formData.subject}
-                        onChange={(e) =>
-                          setFormData({ ...formData, subject: e.target.value })
-                        }
-                        className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#5227FF] focus:border-transparent transition-all duration-300"
-                      >
-                        <option value="">Select a subject</option>
-                        <option value="enrollment">Course Enrollment</option>
-                        <option value="inquiry">General Inquiry</option>
-                        <option value="support">Collaborate</option>
-                        <option value="feedback">Feedback</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                      Message *
-                    </label>
-                    <textarea
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div className="grid md:grid-cols-2 gap-5">
+                    <input
+                      type="text"
                       required
-                      rows={5}
-                      value={formData.message}
+                      placeholder="Full Name"
+                      className="w-full bg-slate-200/20 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl px-5 py-4 focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                      value={formData.name}
                       onChange={(e) =>
-                        setFormData({ ...formData, message: e.target.value })
+                        setFormData({ ...formData, name: e.target.value })
                       }
-                      className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#5227FF] focus:border-transparent transition-all duration-300 resize-none"
-                      placeholder="Tell us how we can help..."
+                    />
+                    <input
+                      type="email"
+                      required
+                      placeholder="Email Address"
+                      className="w-full bg-slate-200/20 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl px-5 py-4 focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                      value={formData.email}
+                      onChange={(e) =>
+                        setFormData({ ...formData, email: e.target.value })
+                      }
                     />
                   </div>
+                  <input
+                    type="tel"
+                    placeholder="Phone Number"
+                    className="w-full bg-slate-200/20 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl px-5 py-4 focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                    value={formData.phone}
+                    onChange={(e) =>
+                      setFormData({ ...formData, phone: e.target.value })
+                    }
+                  />
+                  <select
+                    required
+                    className="w-full bg-slate-200/20 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl px-5 py-4 focus:ring-2 focus:ring-indigo-500 outline-none appearance-none transition-all"
+                    value={formData.subject}
+                    onChange={(e) =>
+                      setFormData({ ...formData, subject: e.target.value })
+                    }
+                  >
+                    <option value="" className="dark:bg-slate-900">
+                      Select Subject
+                    </option>
+                    <option value="enrollment" className="dark:bg-slate-900">
+                      Course Enrollment
+                    </option>
+                    <option value="inquiry" className="dark:bg-slate-900">
+                      General Inquiry
+                    </option>
+                  </select>
+                  <textarea
+                    required
+                    rows={4}
+                    placeholder="Your Message..."
+                    className="w-full bg-slate-200/20 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl px-5 py-4 focus:ring-2 focus:ring-indigo-500 outline-none transition-all resize-none"
+                    value={formData.message}
+                    onChange={(e) =>
+                      setFormData({ ...formData, message: e.target.value })
+                    }
+                  />
                   <button
-                    type="submit"
-                    onClick={() => console.log(formData)}
                     disabled={isSubmitting}
-                    className="w-full py-4 bg-[#5227FF] text-white font-bold rounded-xl hover:bg-[#4520d4] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-5 rounded-2xl flex items-center justify-center gap-3 transition-all transform active:scale-[0.98] disabled:opacity-50"
                   >
                     {isSubmitting ? (
-                      <>
-                        <svg
-                          className="animate-spin w-5 h-5"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                        >
-                          <circle
-                            className="opacity-25"
-                            cx="12"
-                            cy="12"
-                            r="10"
-                            stroke="currentColor"
-                            strokeWidth="4"
-                          />
-                          <path
-                            className="opacity-75"
-                            fill="currentColor"
-                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                          />
-                        </svg>
-                        Sending...
-                      </>
+                      <Loader2 className="animate-spin" />
                     ) : (
-                      "Send Message"
+                      <Send className="w-5 h-5" />
                     )}
+                    {isSubmitting ? "Sending..." : "Send Message"}
                   </button>
                 </form>
               )}
             </div>
           </div>
 
-          {/* Info Side */}
-          <div className="order-1 lg:order-2 space-y-8">
-            {/* Map Placeholder */}
-            <div className="h-64 lg:h-80 rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-800 flex items-center justify-center border border-gray-200 dark:border-gray-700">
-              <div>
-                <iframe
-                  width="100%"
-                  height="350"
-                  style={{ border: "0", borderRadius: "12px" }}
-                  loading="lazy"
-                  allowFullScreen
-                  referrerPolicy="no-referrer-when-downgrade"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.234411796683!2d85.3302763153918!3d27.696565813208228!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb198f74f8cb9f%3A0x9eff2599815fb804!2sPASS%20The%20Excellence!5e0!3m2!1sen!2sin!4v1702377600000!5m2!1sen!2sin"
-                ></iframe>
-              </div>
+          {/* Right Side - Info & Map */}
+          <div className="lg:col-span-5 space-y-6">
+            {/* Professional Map Wrapper */}
+            <div className="relative group overflow-hidden rounded-[2.5rem] border border-white/20 dark:border-white/10 shadow-xl h-[350px]">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=..."
+                className="absolute inset-0 w-full h-full
+             transition-all duration-700
+             grayscale-0 dark:invert dark:opacity-80
+             group-hover:invert-0 group-hover:opacity-100"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+              />
             </div>
 
-            {/* Social Links */}
-            <div className="p-8 rounded-3xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
-              <h3 className="text-xl font-bold mb-6 text-gray-900 dark:text-white">
-                Connect With Us
-              </h3>
-              <div className="grid grid-cols-2 gap-4">
-                {socialLinks.map((social, idx) => (
+            {/* Info Cards Grid */}
+            <div className="grid grid-cols-2 gap-4">
+              {contactInfo.map((info, i) => (
+                <div
+                  key={i}
+                  className="p-6 bg-white/40 dark:bg-white/[0.03] backdrop-blur-xl border border-white/20 dark:border-white/10 rounded-3xl hover:border-indigo-500/50 transition-all group"
+                >
+                  <div className="text-indigo-600 dark:text-indigo-400 mb-4 transform group-hover:scale-110 transition-transform">
+                    {info.icon}
+                  </div>
+                  <h4 className="font-bold text-sm mb-1">{info.title}</h4>
+                  <div className="space-y-0.5">
+                    {info.details.map((d, idx) => (
+                      <p
+                        key={idx}
+                        className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight truncate"
+                      >
+                        {d}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Socials Card */}
+            <div className="p-8 bg-indigo-600 rounded-[2.5rem] text-white flex flex-col items-center sm:items-start">
+              <h3 className="text-xl font-bold mb-4">Follow Our Journey</h3>
+              <div className="flex gap-4">
+                {socialLinks.map((link, i) => (
                   <a
-                    key={idx}
-                    href={social.href}
-                    className="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-300 hover:shadow-md group"
+                    key={i}
+                    href={link.href}
+                    className={`p-3 bg-white/10 rounded-2xl transition-all ${link.color} hover:shadow-lg`}
                   >
-                    <span className="text-2xl group-hover:scale-110 transition-transform duration-300">
-                      {social.icon}
-                    </span>
-                    <span className="font-medium text-gray-700 dark:text-gray-300">
-                      {social.name}
-                    </span>
+                    {link.icon}
                   </a>
                 ))}
               </div>
             </div>
-
-            {/* Quick Contact */}
-            <div className="p-8 rounded-3xl bg-[#5227FF] text-white">
-              <h3 className="text-xl font-bold mb-4">Quick Contact</h3>
-              <p className="text-white/90 mb-6">
-                Need immediate assistance? Reach out to us directly via WhatsApp
-                or call.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <a
-                  href="#"
-                  className="flex-1 py-3 px-6 bg-white text-[#5227FF] font-bold rounded-xl text-center hover:bg-gray-100 transition-all duration-300"
-                >
-                  💬 WhatsApp
-                </a>
-                <a
-                  href="tel:+9779800000000"
-                  className="flex-1 py-3 px-6 bg-white/20 text-white font-bold rounded-xl text-center hover:bg-white/30 transition-all duration-300"
-                >
-                  📞 Call Now
-                </a>
-              </div>
-            </div>
           </div>
         </div>
-      </section>
+      </div>
     </main>
   );
 }

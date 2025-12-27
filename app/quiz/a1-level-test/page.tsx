@@ -189,9 +189,12 @@ export default function GermanTestPage() {
   const quizTitle = "A1 Level German Test";
   return (
     <main className="min-h-screen bg-gray-50 py-12 px-4">
-
-      <div className="">
-        <GermanQuiz questions={germanQuizA1} quizTitle={quizTitle} timeLimit={1}/>
+      <div className="flex flex-col items-center justify-center mt-15">
+        <GermanQuiz
+          questions={germanQuizA1}
+          quizTitle={quizTitle}
+          timeLimit={30}
+        />
       </div>
     </main>
   );

@@ -77,50 +77,58 @@ const practiceTests = [
   {
     title: "A1 Mock Exam",
     level: "Beginner",
-    duration: "60 min",
+    duration: "30 min",
     link: "/quiz/a1-level-test",
+    noOfQuestions: "25 Questions",
   },
   {
     title: "A2 Level Test",
     level: "Beginner",
-    duration: "75 min",
+    duration: "30 min",
     link: "/quiz/a2-level-test",
+    noOfQuestions: "25 Questions",
   },
   {
     title: "B1 Level Test",
     level: "Intermediate",
-    duration: "90 min",
+    duration: "30 min",
     link: "/quiz/b1-level-test",
+    noOfQuestions: "25 Questions",
   },
   {
     title: "B2 Level Test",
     level: "Intermediate",
-    duration: "90 min",
+    duration: "30 min",
     link: "/quiz/b2-level-test",
+    noOfQuestions: "25 Questions",
   },
   {
     title: "Practice Set 1",
     level: "Advanced",
-    duration: "120 min",
+    duration: "30 min",
     link: "/quiz/practice-set-1",
+    noOfQuestions: "25 Questions",
   },
   {
     title: "Practice Set 2",
     level: "Advanced",
-    duration: "120 min",
+    duration: "30 min",
     link: "/quiz/practice-set-2",
+    noOfQuestions: "25 Questions",
   },
   {
     title: "Practice Set 3",
     level: "Advanced",
-    duration: "120 min",
+    duration: "30 min",
     link: "/quiz/practice-set-3",
+    noOfQuestions: "25 Questions",
   },
   {
     title: "Practice Set 4",
     level: "Advanced",
-    duration: "120 min",
+    duration: "30 min",
     link: "/quiz/practice-set-4",
+    noOfQuestions: "25 Questions",
   },
 ];
 
@@ -186,7 +194,22 @@ const downloadables = [
     icon: "🎵",
   },
 ];
-
+const Clock = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <circle cx="12" cy="12" r="10" />
+    <polyline points="12 6 12 12 16 14" />
+  </svg>
+);
 export default function Study() {
   const [activeCategory, setActiveCategory] = useState("Grammar Guides");
   const [activeFilter, setActiveFilter] = useState("all");
@@ -224,7 +247,7 @@ export default function Study() {
 
       <section className="mx-auto max-w-6xl px-4 py-8">
         {/* test yourself */}
-        <div className="text-center mb-8 border-2 border-gray-200 dark:border-gray-700 p-6 rounded-2xl bg-white dark:bg-gray-900 shadow-sm hover:shadow-lg transition-all">
+        <div className="text-center mb-8 border-2 border-gray-200 dark:border-gray-700 p-6 rounded-2xl bg-gray-100 dark:bg-gray-900 shadow-sm hover:shadow-lg transition-all">
           <h2 className="text-3xl font-bold mb-10 text-gray-900 dark:text-white ">
             Test Yourself
           </h2>
@@ -233,19 +256,27 @@ export default function Study() {
               <Link
                 key={idx}
                 href={test.link || "/"}
-                className="block bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 p-4 rounded-2xl mb-4 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+                className="flex flex-col items-center justify-center bg-gray-200 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 p-4 rounded-2xl mb-4 transition-all duration-300 hover:border-[#5227FF] group"
               >
                 <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
                   {test.title}
                 </h3>
+                <div className="flex items-start justify-between mb-4">
+                  <span className="px-3 py-1 text-sm font-semibold rounded-lg bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+                    {test.noOfQuestions || "25 Questions"}
+                  </span>
+                </div>
 
-                <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
-                  {test.duration}
-                </p>
+                <div className="flex items-center gap-2 px-3 py-1 rounded-lg font-mono font-bold text-sm transition-colors duration-50 bg-gray-100 text-gray-600 border border-gray-200">
+                  <Clock />
+                  <span>{test.duration}</span>
+                </div>
 
-                <div className="w-full py-2.5 rounded-xl font-semibold flex items-center justify-center gap-2 bg-gray-100 dark:bg-gray-800">
-                  <span>Start Test</span>
-                  <GoArrowUpRight />
+                <div className="w-full py-2.5 rounded-xl flex items-center justify-center font-bold  group-hover:text-[#5227FF] group-hover:translate-x-1 mt-4 transition-all duration-300">
+                  <span >Start Test</span>
+                  <span className="group-hover:-translate-y-1 group-hover:translate-x-1 ml-2 transition-transform duration-400">
+                    <GoArrowUpRight />
+                  </span>
                 </div>
               </Link>
             ))}
