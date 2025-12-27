@@ -22,7 +22,7 @@ function Landing() {
               <br />
               <div className="w-full lg:w-[95%] md:w-[95%]">
                 <span
-                  className="block w-full bg-gradient-to-r from-[#5227FF] to-[#8A5CFF] text-white 
+                  className="block md:w-[60%] lg:w-[90%]  bg-gradient-to-r from-[#5227FF] to-[#8A5CFF] text-white 
     text-center rounded-lg px-2 py-2"
                 >
                   Pass The Excellence!

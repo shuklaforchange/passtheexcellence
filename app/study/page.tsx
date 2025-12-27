@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { useState } from "react";
 import { FaBookOpen } from "react-icons/fa";
 import { GoArrowUpRight } from "react-icons/go";
@@ -77,41 +78,49 @@ const practiceTests = [
     title: "A1 Mock Exam",
     level: "Beginner",
     duration: "60 min",
+    link: "/quiz/a1-level-test",
   },
   {
     title: "A2 Level Test",
     level: "Beginner",
     duration: "75 min",
+    link: "/quiz/a2-level-test",
   },
   {
     title: "B1 Level Test",
     level: "Intermediate",
     duration: "90 min",
+    link: "/quiz/b1-level-test",
   },
   {
     title: "B2 Level Test",
     level: "Intermediate",
     duration: "90 min",
+    link: "/quiz/b2-level-test",
   },
   {
     title: "Practice Set 1",
     level: "Advanced",
     duration: "120 min",
+    link: "/quiz/practice-set-1",
   },
   {
     title: "Practice Set 2",
     level: "Advanced",
     duration: "120 min",
+    link: "/quiz/practice-set-2",
   },
   {
     title: "Practice Set 3",
     level: "Advanced",
     duration: "120 min",
+    link: "/quiz/practice-set-3",
   },
   {
     title: "Practice Set 4",
     level: "Advanced",
     duration: "120 min",
+    link: "/quiz/practice-set-4",
   },
 ];
 
@@ -215,27 +224,30 @@ export default function Study() {
 
       <section className="mx-auto max-w-6xl px-4 py-8">
         {/* test yourself */}
-        <div className="text-center mb-8">
-          <h2 className="text-3xl font-bold mb-5 text-gray-900 dark:text-white">
+        <div className="text-center mb-8 border-2 border-gray-200 dark:border-gray-700 p-6 rounded-2xl bg-white dark:bg-gray-900 shadow-sm hover:shadow-lg transition-all">
+          <h2 className="text-3xl font-bold mb-10 text-gray-900 dark:text-white ">
             Test Yourself
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
             {practiceTests.map((test, idx) => (
-              <div
+              <Link
                 key={idx}
-                className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 p-2 rounded-2xl mb-4 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 "
+                href={test.link || "/"}
+                className="block bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 p-4 rounded-2xl mb-4 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
                 <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
                   {test.title}
                 </h3>
+
                 <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
                   {test.duration}
                 </p>
-                <button className="w-full py-2.5 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-2">
+
+                <div className="w-full py-2.5 rounded-xl font-semibold flex items-center justify-center gap-2 bg-gray-100 dark:bg-gray-800">
                   <span>Start Test</span>
                   <GoArrowUpRight />
-                </button>
-              </div>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
