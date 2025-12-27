@@ -26,21 +26,28 @@ export default function Home() {
           <div className="w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 mt-8 sm:mt-10 place-items-center">
             <ResultCard
               imageSrc="/narayan.png"
-              altText="Top score screenshot"
+              altText="Student Result"
               captionText="Our recent results"
               displayOverlayContent
               overlayContent={<span>⭐ B1 Passed</span>}
             />
             <ResultCard
               imageSrc="/nirajan.png"
-              altText="Top score screenshot"
+              altText="Student Result"
               captionText="Our recent results"
               displayOverlayContent
               overlayContent={<span>⭐ B2 Passed</span>}
             />
             <ResultCard
               imageSrc="/prakash.png"
-              altText="Top score screenshot"
+              altText="Student Result"
+              captionText="Our recent results"
+              displayOverlayContent
+              overlayContent={<span>⭐ B1 Passed</span>}
+            />
+            <ResultCard
+              imageSrc="/anjali.png"
+              altText="Student Result"
               captionText="Our recent results"
               displayOverlayContent
               overlayContent={<span>⭐ B1 Passed</span>}

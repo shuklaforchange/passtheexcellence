@@ -1,6 +1,8 @@
 "use client";
-
+import { motion } from "framer-motion";
 import { useState } from "react";
+import { FaBookOpen } from "react-icons/fa";
+import { GoArrowUpRight } from "react-icons/go";
 
 const studyResources = [
   {
@@ -69,65 +71,47 @@ const studyResources = [
       },
     ],
   },
+];
+const practiceTests = [
   {
-    category: "Practice Tests",
-    icon: "✍️",
-    items: [
-      {
-        title: "A1 Mock Exam",
-        level: "Beginner",
-        duration: "60 min",
-        free: true,
-      },
-      {
-        title: "A2 Practice Test",
-        level: "Beginner",
-        duration: "75 min",
-        free: true,
-      },
-      {
-        title: "B1 Sample Questions",
-        level: "Intermediate",
-        duration: "90 min",
-        free: false,
-      },
-      {
-        title: "B2 Full Mock Test",
-        level: "Advanced",
-        duration: "120 min",
-        free: false,
-      },
-    ],
+    title: "A1 Mock Exam",
+    level: "Beginner",
+    duration: "60 min",
   },
   {
-    category: "Audio Lessons",
-    icon: "🎧",
-    items: [
-      {
-        title: "German Pronunciation Guide",
-        level: "Beginner",
-        duration: "30 min",
-        free: true,
-      },
-      {
-        title: "Listening Comprehension A1",
-        level: "Beginner",
-        duration: "45 min",
-        free: true,
-      },
-      {
-        title: "Native Speaker Dialogues",
-        level: "Intermediate",
-        duration: "60 min",
-        free: false,
-      },
-      {
-        title: "Podcast Transcripts",
-        level: "Advanced",
-        duration: "Various",
-        free: false,
-      },
-    ],
+    title: "A2 Level Test",
+    level: "Beginner",
+    duration: "75 min",
+  },
+  {
+    title: "B1 Level Test",
+    level: "Intermediate",
+    duration: "90 min",
+  },
+  {
+    title: "B2 Level Test",
+    level: "Intermediate",
+    duration: "90 min",
+  },
+  {
+    title: "Practice Set 1",
+    level: "Advanced",
+    duration: "120 min",
+  },
+  {
+    title: "Practice Set 2",
+    level: "Advanced",
+    duration: "120 min",
+  },
+  {
+    title: "Practice Set 3",
+    level: "Advanced",
+    duration: "120 min",
+  },
+  {
+    title: "Practice Set 4",
+    level: "Advanced",
+    duration: "120 min",
   },
 ];
 
@@ -204,7 +188,6 @@ export default function Study() {
 
   const filteredItems = activeResource?.items.filter((item) => {
     if (activeFilter === "all") return true;
-    if (activeFilter === "free") return item.free;
     if (activeFilter === "beginner") return item.level === "Beginner";
     if (activeFilter === "intermediate") return item.level === "Intermediate";
     if (activeFilter === "advanced") return item.level === "Advanced";
@@ -212,16 +195,16 @@ export default function Study() {
   });
 
   return (
-    <main className="min-h-screen pt-24 pb-16">
+    <main className="min-h-screen pb-6">
       {/* Hero Section */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#5227FF]/10 via-transparent to-[#8A5CFF]/10 dark:from-[#5227FF]/5 dark:to-[#8A5CFF]/5" />
-        <div className="relative mx-auto max-w-6xl px-4 py-16 text-center">
-          <span className="inline-block mb-4 px-4 py-1.5 text-sm font-medium text-[#5227FF] bg-[#5227FF]/10 rounded-full">
-            Study Resources
+        <div className="absolute inset-0 bg-gradient-to-br from-[#5227FF]/10 via-transparent to-[#8A5CFF]/10 dark:from-[#5227FF]/5 dark:to-[#8A5CFF]/5 " />
+        <div className="relative mx-auto max-w-6xl px-4 text-center mt-25 mb-6">
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/50 dark:bg-white/5 border border-white/20 backdrop-blur-md text-sm font-medium text-[#5227FF] dark:text-purple-300 shadow-sm cursor-pointer">
+            <FaBookOpen className="w-4 h-4" /> Study Resources
           </span>
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-6 bg-gradient-to-r from-gray-900 via-[#5227FF] to-[#8A5CFF] dark:from-white dark:via-[#a68bff] dark:to-[#c4b5fd] bg-clip-text text-transparent">
-            Study German Effectively
+          <h1 className="text-4xl md:text-6xl font-extrabold mb-6  p-2 bg-gradient-to-r from-gray-900 via-[#5227FF] to-[#8A5CFF] dark:from-white dark:via-[#a68bff] dark:to-[#c4b5fd] bg-clip-text text-transparent">
+            Learn German Effectively
           </h1>
           <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
             Access our comprehensive library of study materials, practice tests,
@@ -230,43 +213,59 @@ export default function Study() {
         </div>
       </section>
 
-      {/* Resource Categories */}
       <section className="mx-auto max-w-6xl px-4 py-8">
-        <div className="flex flex-wrap justify-center gap-4 mb-8">
+        {/* test yourself */}
+        <div className="text-center mb-8">
+          <h2 className="text-3xl font-bold mb-5 text-gray-900 dark:text-white">
+            Test Yourself
+          </h2>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+            {practiceTests.map((test, idx) => (
+              <div
+                key={idx}
+                className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 p-2 rounded-2xl mb-4 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 "
+              >
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
+                  {test.title}
+                </h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+                  {test.duration}
+                </p>
+                <button className="w-full py-2.5 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-2">
+                  <span>Start Test</span>
+                  <GoArrowUpRight />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="flex flex-wrap justify-center gap-3 mb-16"
+        >
           {studyResources.map((resource) => (
             <button
               key={resource.category}
               onClick={() => setActiveCategory(resource.category)}
-              className={`flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${
+              className={`relative overflow-hidden border-2 border-gray-700 p-2 rounded-md ${
                 activeCategory === resource.category
-                  ? "bg-[#5227FF] text-white shadow-lg shadow-[#5227FF]/30"
-                  : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-[#5227FF]"
+                  ? "text-white shadow-lg shadow-purple-500/25"
+                  : "bg-white/40 dark:bg-white/5 text-gray-600 dark:text-gray-300 hover:bg-white/60 dark:hover:bg-white/10"
               }`}
             >
-              <span className="text-xl">{resource.icon}</span>
-              <span>{resource.category}</span>
+              {activeCategory === resource.category && (
+                <motion.div
+                  layoutId="activeTab"
+                  className="absolute inset-0 bg-gradient-to-r from-[#5227FF] to-purple-600"
+                />
+              )}
+              <span className="relative z-10">{resource.category}</span>
             </button>
           ))}
-        </div>
-
-        {/* Filter Tabs */}
-        <div className="flex flex-wrap justify-center gap-2 mb-8">
-          {["all", "free", "beginner", "intermediate", "advanced"].map(
-            (filter) => (
-              <button
-                key={filter}
-                onClick={() => setActiveFilter(filter)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium capitalize transition-all duration-300 ${
-                  activeFilter === filter
-                    ? "bg-[#5227FF]/10 text-[#5227FF]"
-                    : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
-                }`}
-              >
-                {filter === "all" ? "All Resources" : filter}
-              </button>
-            )
-          )}
-        </div>
+        </motion.div>
 
         {/* Resource Items */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -287,11 +286,6 @@ export default function Study() {
                 >
                   {item.level}
                 </span>
-                {item.free && (
-                  <span className="px-3 py-1 text-xs font-semibold rounded-full bg-[#5227FF]/10 text-[#5227FF]">
-                    FREE
-                  </span>
-                )}
               </div>
               <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-[#5227FF] transition-colors">
                 {item.title}
@@ -299,14 +293,8 @@ export default function Study() {
               <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
                 {item.duration}
               </p>
-              <button
-                className={`w-full py-2.5 rounded-xl font-semibold transition-all duration-300 ${
-                  item.free
-                    ? "bg-[#5227FF] text-white hover:bg-[#4520d4]"
-                    : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-[#5227FF] hover:text-white"
-                }`}
-              >
-                {item.free ? "Start Learning" : "Unlock with Premium"}
+              <button className="w-full py-2.5 rounded-xl font-semibold transition-all duration-300">
+                Start Learning
               </button>
             </div>
           ))}
@@ -339,6 +327,78 @@ export default function Study() {
               </p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Test Yourself Section */}
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <div className="text-center mb-8">
+          <h2 className="text-3xl font-bold mb-2 text-gray-900 dark:text-white">
+            Test Yourself
+          </h2>
+          <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+            Check your German level or practice with quick timed tests.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="p-8 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-all">
+            <div className="flex items-center gap-4">
+              <div className="text-4xl">🧠</div>
+              <div>
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                  German Language Level Tests
+                </h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  Short level-check tests to identify your CEFR level.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href="/quiz/a1-level-test"
+                className="px-4 py-2 rounded-lg bg-[#5227FF] text-white font-semibold hover:bg-[#4520d4]"
+              >
+                A1 Level Test
+              </a>
+              <a
+                href="/test-your-german-language-level/test-your-german-language-skills"
+                className="px-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-[#5227FF] hover:text-white"
+              >
+                All Level Tests
+              </a>
+            </div>
+          </div>
+
+          <div className="p-8 rounded-2xl bg-gradient-to-br from-[#5227FF]/8 to-[#8A5CFF]/8 border border-[#5227FF]/20 dark:border-[#8A5CFF]/20 shadow-sm hover:shadow-lg transition-all">
+            <div className="flex items-center gap-4">
+              <div className="text-4xl">✍️</div>
+              <div>
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                  Practice Tests
+                </h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  Timed practice quizzes to build speed and confidence.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href="/quiz/a1-level-test"
+                className="px-4 py-2 rounded-lg bg-white text-[#5227FF] font-semibold hover:bg-gray-100"
+              >
+                A1 Practice
+              </a>
+              <a
+                href="/quiz/a1-level-test"
+                className="px-4 py-2 rounded-lg bg-white text-[#5227FF] font-semibold hover:bg-gray-100"
+              >
+                Start Random Practice
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 

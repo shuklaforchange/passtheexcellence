@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useMemo, useEffect } from "react";
 
 // --- Interfaces ---
@@ -140,7 +142,7 @@ const Clock = () => (
 const GermanQuiz: React.FC<QuizProps> = ({
   questions,
   quizTitle,
-  timeLimit = 10,
+  timeLimit=30,
 }) => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [userAnswers, setUserAnswers] = useState<(number | null)[]>(

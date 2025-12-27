@@ -327,15 +327,16 @@ const practiceQuiz2 = [
 ];
 
 export default function GermanTestPage() {
-  const quizTitle = "A1 Level German Test";
+  const quizTitle = "Practice Set 4";
   return (
     <main className="min-h-screen bg-gray-50 py-12 px-4">
-      <h1 className="text-4xl font-extrabold text-center mb-10 text-gray-800">
-        A1 Level German Test
-      </h1>
 
       <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        <GermanQuiz questions={practiceQuiz2} quizTitle={quizTitle} />
+        <GermanQuiz
+          questions={practiceQuiz2}
+          quizTitle={quizTitle}
+          timeLimit={25}
+        />
       </div>
     </main>
   );
