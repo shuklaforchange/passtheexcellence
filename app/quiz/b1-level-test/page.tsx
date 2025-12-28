@@ -221,7 +221,7 @@ const germanQuizB1 = [
 export default function GermanTestPage() {
   const quizTitle = "A1 Level German Test";
   return (
-    <main className="min-h-screen bg-gray-50 py-12 px-4">
+    <main className="min-h-[80vh] py-12 px-4 bg-white dark:bg-slate-900 transition-colors duration-300 mt-15">
       <div className="flex flex-col items-center justify-center mt-15">
         <GermanQuiz
           questions={germanQuizB1}

@@ -92,7 +92,7 @@ export default function Contact() {
   };
 
   return (
-    <main className="min-h-screen relative bg-slate-50 dark:bg-[#0a0a0c] text-slate-900 dark:text-slate-100 selection:bg-indigo-100 overflow-hidden">
+    <main className="">
       {/* Dynamic Background Elements */}
       <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-indigo-500/10 rounded-full blur-[120px] -z-10" />
       <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-500/10 rounded-full blur-[120px] -z-10" />
