@@ -35,37 +35,37 @@ export default function Footer() {
               {[
                 {
                   icon: FaFacebook,
-                  href: "#",
+                  href: "https://www.facebook.com/passtheexcellencenepal",
                   color: "hover:text-[#1877F2]",
                   darkColor: "dark:hover:text-[#1877F2]",
                 },
                 {
                   icon: FaInstagram,
-                  href: "#",
+                  href: "https://www.instagram.com/passtheexcellence/",
                   color: "hover:text-[#E4405F]",
                   darkColor: "dark:hover:text-[#E4405F]",
                 },
                 {
                   icon: FaLinkedin,
-                  href: "#",
+                  href: "https://www.linkedin.com/company/pass-the-excellence/",
                   color: "hover:text-[#0A66C2]",
                   darkColor: "dark:hover:text-[#0A66C2]",
                 },
                 {
                   icon: FaYoutube,
-                  href: "#",
+                  href: "https://www.youtube.com/@LearnGermanInNepali-2024",
                   color: "hover:text-[#FF0000]",
                   darkColor: "dark:hover:text-[#FF0000]",
                 },
                 {
                   icon: FaTiktok,
-                  href: "#",
+                  href: "https://www.tiktok.com/@learngermaninnepal?_r=1&_t=ZS-92bDNz2Rp5h",
                   color: "hover:text-black",
                   darkColor: "dark:hover:text-white",
                 },
                 {
                   icon: FaWhatsapp,
-                  href: "#",
+                  href: "https://chat.whatsapp.com/Er8mb80kuyh9HjKaMpE9BF",
                   color: "hover:text-[#25D366]",
                   darkColor: "dark:hover:text-[#25D366]",
                 },
