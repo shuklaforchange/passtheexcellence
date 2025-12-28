@@ -4,10 +4,10 @@ import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 
 const stats = [
-  { label: "Active Students", value: 500, suffix: "+" },
-  { label: "Success Stories", value: 1000, suffix: "+" },
-  { label: "Expert Instructors", value: 15, suffix: "+" },
-  { label: "Years of Excellence", value: 5, suffix: "+" },
+  { label: "Total Students Taught", value: 500, suffix: "+" },
+  { label: "Students Community", value: 2000, suffix: "+" },
+  { label: "Expert Instructors", value: 5, suffix: "+" },
+  { label: "Years of Teaching", value: 2, suffix: "+" },
 ];
 
 const CountUp = ({ value, suffix }: { value: number; suffix: string }) => {

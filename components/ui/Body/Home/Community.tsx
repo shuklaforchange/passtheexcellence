@@ -48,7 +48,7 @@ export default function Community() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             <a
-              href="https://facebook.com"
+              href="https://www.facebook.com/share/g/1AqsDXb75b/"
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center justify-center gap-3 px-6 py-4 rounded-xl bg-[#1877F2]/10 hover:bg-[#1877F2] text-[#1877F2] hover:text-white font-semibold transition-all duration-300 border border-[#1877F2]/20 hover:border-[#1877F2] hover:shadow-lg hover:shadow-[#1877F2]/30"
@@ -58,7 +58,7 @@ export default function Community() {
             </a>
 
             <a
-              href="https://whatsapp.com"
+              href="https://chat.whatsapp.com/Er8mb80kuyh9HjKaMpE9BF"
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center justify-center gap-3 px-6 py-4 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366] text-[#25D366] hover:text-white font-semibold transition-all duration-300 border border-[#25D366]/20 hover:border-[#25D366] hover:shadow-lg hover:shadow-[#25D366]/30"
@@ -68,7 +68,7 @@ export default function Community() {
             </a>
 
             <a
-              href="https://google.com"
+              href="https://share.google/o5trjhhqIi7XnlBd5"
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center justify-center gap-3 px-6 py-4 rounded-xl bg-[#DB4437]/10 hover:bg-[#DB4437] text-[#DB4437] hover:text-white font-semibold transition-all duration-300 border border-[#DB4437]/20 hover:border-[#DB4437] hover:shadow-lg hover:shadow-[#DB4437]/30"
@@ -78,7 +78,7 @@ export default function Community() {
             </a>
 
             <a
-              href="https://tiktok.com"
+              href="https://www.tiktok.com/@learngermaninnepal?_r=1&_t=ZS-92bDNz2Rp5h"
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center justify-center gap-3 px-6 py-4 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black dark:hover:bg-white text-gray-900 dark:text-white hover:text-white dark:hover:text-black font-semibold transition-all duration-300 border border-gray-200 dark:border-white/10 hover:border-black dark:hover:border-white hover:shadow-lg hover:shadow-gray-500/30"

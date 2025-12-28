@@ -6,7 +6,7 @@ import LandingVdo from "./LandingVdo";
 
 function Landing() {
   return (
-    <div className="flex flex-col md:flex-row justify-between items-center md:items-start gap-10 mt-15 lg:mt-10  w-full">
+    <div className="flex flex-col md:flex-row justify-between items-center md:items-start gap-10 mt-20 lg:mt-15  w-full">
       {/* LEFT TEXT SECTION */}
       <div className="w-full text-center md:text-left px-2 md:px-0">
         {/* MAIN HEADING */}
@@ -14,7 +14,7 @@ function Landing() {
           <div className="md:basis[46%] lg:basis-[46%]">
             <h1 className="text-3xl md:text-5xl font-extrabold leading-tight animate__animated animate__fadeInDown group">
               <span className="inline-block p-2 mb-1">
-                Welcome to{" "}
+                Welcome to
                 <span className="inline-block origin-[75%_75%] hover:animate-wave animate-on-parent-hover">
                   👋
                 </span>
@@ -38,7 +38,7 @@ function Landing() {
               Join us and be the part of Nepal&apos;s most interactive,
               effective and affordable Online German Language Classes.
             </p>
-            <div className="flex flex-col lg:flex-row md:flex-row gap-4 justify-center md:justify-start items-center mt-4 animate__animated animate__fadeInLeft">
+            <div className="flex flex-col xl:flex-row gap-4 items-center lg:items-start xl:items-start mt-4 animate__animated animate__fadeInLeft ">
               <ContactNowButton
                 text="Contact Now"
                 icon={<IoCall />}
@@ -47,7 +47,7 @@ function Landing() {
               <OurCoursesButton
                 text="Our Courses"
                 imgSrc="/a1.jpg"
-                href="/course"
+                href="/courses"
               />
             </div>
           </div>

@@ -21,36 +21,38 @@ const ContactNowButton: React.FC<ContactNowButtonProps> = ({
     <Link
       href={href}
       className={cn(
-        "group relative inline-flex items-center gap-2 lg:gap-3 xl:gap-4",
-        "pl-1.5 pr-12 py-1.5 lg:pl-2 lg:pr-14 lg:py-2 xl:pr-16 rounded-full",
+        "group relative flex items-center gap-3 sm:gap-4",
+        "px-2.5 py-2 sm:px-4 sm:py-2.5 xl:px-5 xl:py-3",
+        "rounded-full",
         "bg-white dark:bg-white/5",
         "text-[#5227FF] dark:text-white",
-        "shadow-sm hover:shadow-md",
+        "border border-[#5227FF]/20 dark:border-gray-600",
+        "shadow-[0_6px_20px_-10px_rgba(82,39,255,0.35)]",
+        "hover:shadow-[0_10px_30px_-10px_rgba(82,39,255,0.55)]",
         "transition-all duration-300 ease-out",
-        "border border-[#5227FF]/20 dark:border-white/10",
         className
       )}
     >
-      {/* Icon Container (Left) */}
-      <div className="relative w-8 h-8 lg:w-9 lg:h-9 xl:w-10 xl:h-10 rounded-full overflow-hidden border border-[#5227FF]/10 dark:border-white/10 shrink-0 bg-[#5227FF]/5 dark:bg-white/10 flex items-center justify-center shadow-inner z-10 text-[#5227FF] dark:text-white">
-        <div className="text-lg lg:text-xl group-hover:scale-110 transition-transform duration-500">
+      {/* Left Icon */}
+      <div className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11 shrink-0 rounded-full border border-[#5227FF]/10 dark:border-white/10 bg-[#5227FF]/5 dark:bg-white/10 shadow-inner">
+        <div className="text-lg sm:text-xl transition-transform duration-500 group-hover:scale-110">
           {icon}
         </div>
       </div>
 
-      {/* Text Content */}
-      <div className="flex flex-col items-start z-10">
-        <span className="text-sm lg:text-base font-bold tracking-wide leading-none drop-shadow-sm">
+      {/* Text */}
+      <div className="flex flex-col leading-tight">
+        <span className="text-sm sm:text-base font-semibold tracking-wide">
           {text}
         </span>
-        <span className="text-[9px] lg:text-[10px] xl:text-xs text-gray-500 dark:text-gray-300 font-medium mt-0.5 lg:mt-1 opacity-90 group-hover:opacity-100 transition-opacity">
+        <span className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-300 font-medium opacity-90 group-hover:opacity-100 transition-opacity">
           We&apos;re here to help
         </span>
       </div>
 
-      {/* Arrow Icon (Right) */}
-      <div className="absolute right-1.5 lg:right-2 w-8 h-8 lg:w-9 lg:h-9 xl:w-10 xl:h-10 rounded-full bg-[#5227FF]/5 dark:bg-white/10 flex items-center justify-center group-hover:bg-[#5227FF]/10 dark:group-hover:bg-white/20 transition-all duration-300 group-hover:translate-x-1 z-10">
-        <FiArrowRight className="w-4 h-4 lg:w-5 lg:h-5 text-[#5227FF] dark:text-white" />
+      {/* Arrow */}
+      <div className="ml-auto flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11 rounded-full bg-[#5227FF]/5 dark:bg-white/10 group-hover:bg-[#5227FF]/10 dark:group-hover:bg-white/20 transition-all duration-300 group-hover:translate-x-1">
+        <FiArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
       </div>
     </Link>
   );

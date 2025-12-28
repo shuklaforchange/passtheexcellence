@@ -242,9 +242,9 @@ export default function CourseCards() {
           {/* Bottom Button */}
           <div className="flex justify-center mt-8">
             <OurCoursesButton
-              text="View All Courses"
+              text="Enroll Now"
               imgSrc="/a1.jpg"
-              href="/courses"
+              href="/enroll"
             />
           </div>
         </div>
