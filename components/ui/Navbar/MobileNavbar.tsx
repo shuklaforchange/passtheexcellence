@@ -43,7 +43,7 @@ export default function MobileNavbar() {
           className="text-lg lg:text-xl xl:text-2xl font-extrabold drop-shadow-lg font-inter"
         >
           <Image
-            src="/Ptelogo.png"
+            src="/ptelogo2.png"
             alt="PassTheExcellence Logo"
             width={80}
             height={35}

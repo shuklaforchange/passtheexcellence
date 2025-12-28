@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import MissionVisionFlow from "@/components/ui/ViMi";
+import MissionVision from "@/components/ui/MiVi";
 
 const teamMembers = [
   {
@@ -78,7 +80,6 @@ export default function About() {
     <main className="min-h-screen pt-24 pb-16">
       {/* Hero Section */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#5227FF]/10 via-transparent to-[#8A5CFF]/10 dark:from-[#5227FF]/5 dark:to-[#8A5CFF]/5" />
         <div className="relative mx-auto max-w-6xl px-4 py-16 text-center">
           <span className="inline-block mb-4 px-4 py-1.5 text-sm font-medium text-[#5227FF] bg-[#5227FF]/10 rounded-full animate-fade-in">
             Our Story
@@ -93,42 +94,7 @@ export default function About() {
           </p>
         </div>
       </section>
-
-      {/* Mission & Vision */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="grid md:grid-cols-2 gap-8">
-          <div className="group p-8 rounded-3xl bg-gradient-to-br from-[#5227FF]/5 to-[#8A5CFF]/10 dark:from-[#5227FF]/10 dark:to-[#8A5CFF]/5 border border-[#5227FF]/20 hover:border-[#5227FF]/40 transition-all duration-500 hover:shadow-xl hover:shadow-[#5227FF]/10">
-            <div className="w-14 h-14 mb-6 rounded-2xl bg-[#5227FF] flex items-center justify-center text-white text-2xl group-hover:scale-110 transition-transform duration-300">
-              🎯
-            </div>
-            <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">
-              Our Mission
-            </h2>
-            <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-              Our mission at PASS The Excellence is to give quality online,
-              affordable, and effective german classes with all the required
-              materials and help students to fulfill their dream of learning and
-              passing german to move to germany for ausbildung, study or work
-              purposes.
-            </p>
-          </div>
-          <div className="group p-8 rounded-3xl bg-gradient-to-br from-[#8A5CFF]/5 to-[#5227FF]/10 dark:from-[#8A5CFF]/10 dark:to-[#5227FF]/5 border border-[#8A5CFF]/20 hover:border-[#8A5CFF]/40 transition-all duration-500 hover:shadow-xl hover:shadow-[#8A5CFF]/10">
-            <div className="w-14 h-14 mb-6 rounded-2xl bg-[#8A5CFF] flex items-center justify-center text-white text-2xl group-hover:scale-110 transition-transform duration-300">
-              🚀
-            </div>
-            <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">
-              Our Vision
-            </h2>
-            <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-              To make quality German language education accessible and
-              affordable for every Nepali student, breaking barriers and opening
-              doors to international opportunities and to make our students
-              confident, fluent German speakers who successfully pursue
-              education and careers in German-speaking countries.
-            </p>
-          </div>
-        </div>
-      </section>
+      <MissionVision/>
 
       {/* Why Choose Us */}
       <section className="bg-gray-50 dark:bg-gray-900/50 py-16">

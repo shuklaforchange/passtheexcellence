@@ -20,7 +20,7 @@ export default function DesktopNavbar() {
       <div className="w-full mx-auto flex items-center justify-between px-4 lg:px-6 xl:px-10 ">
         <Link
           href={"/"}
-          className="text-lg lg:text-xl xl:text-2xl font-extrabold drop-shadow-lg font-inter"
+          className="flex flex-row text-lg lg:text-xl xl:text-2xl font-extrabold drop-shadow-lg font-inter"
         >
           <Image
             src="/Ptelogo.png"
@@ -28,8 +28,16 @@ export default function DesktopNavbar() {
             width={100}
             height={50}
             priority
+            className="block dark:hidden"
           />
-
+          <Image
+            src="/ptelogo3.png"
+            alt="PassTheExcellence Logo"
+            width={100}
+            height={50}
+            priority
+            className="hidden dark:block"
+          />
         </Link>
 
         <ul className="flex items-center gap-4 lg:gap-6 xl:gap-10 text-sm lg:text-base xl:text-lg font-medium">

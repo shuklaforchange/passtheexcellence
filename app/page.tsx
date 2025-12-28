@@ -6,6 +6,7 @@ import CourseCards from "@/components/ui/Body/Home/Courses";
 import SwiperPass from "@/components/ui/Body/Home/swiper";
 import ResultCard from "@/components/ui/Body/Home/ResultCard";
 import "animate.css";
+import FAQ from "@/components/ui/FAQ";
 
 export default function Home() {
   return (
@@ -13,7 +14,6 @@ export default function Home() {
       <div className="w-full max-w-[1400px] ">
         {/* TOP SECTION */}
         <Landing />
-
         <CourseCards />
         <StatsSection />
         <Community />
@@ -57,6 +57,7 @@ export default function Home() {
             +Many More
           </h2>
         </div>
+        <FAQ />
       </div>
     </main>
   );
