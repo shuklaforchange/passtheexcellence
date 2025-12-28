@@ -87,7 +87,7 @@ export default function MobileNavbar() {
           </button>
         </div>
 
-        <div className="flex flex-col h-full overflow-y-auto">
+        <div className="flex flex-col items-center justify-between">
           {/* Navigation Links */}
           <ul className="flex flex-col p-6 gap-2">
             {links.map((link) => {
@@ -111,35 +111,35 @@ export default function MobileNavbar() {
             })}
           </ul>
 
-          <div className="mt-auto p-6 border-t border-white/20">
+          <div className="p-6 border-t border-white/20">
             <div className="flex justify-center gap-6 mb-6">
               <a
-                href="#"
+                href="https://www.facebook.com/passtheexcellencenepal"
                 className="text-muted-foreground hover:text-[#5227FF] transition-colors"
               >
                 <FaFacebook size={20} />
               </a>
               <a
-                href="#"
+                href="https://chat.whatsapp.com/Er8mb80kuyh9HjKaMpE9BF"
                 className="text-muted-foreground hover:text-[#5227FF] transition-colors"
               >
                 <RiWhatsappFill size={20} />
               </a>
               <a
-                href="#"
+                href="https://www.youtube.com/@LearnGermanInNepali-2024"
                 className="text-muted-foreground hover:text-[#5227FF] transition-colors"
               >
                 <FaYoutube size={20} />
               </a>
               <a
-                href="#"
+                href="https://www.tiktok.com/@learngermaninnepal?_r=1&_t=ZS-92bDNz2Rp5h"
                 className="text-muted-foreground hover:text-[#5227FF] transition-colors"
               >
                 <AiFillTikTok size={20} />
               </a>
             </div>
             <Link
-              href="/contact"
+              href="/"
               onClick={() => setOpen(false)}
               className="block w-full py-3 text-center bg-[#5227FF] text-white font-bold rounded-xl hover:bg-[#4520d4] transition-colors shadow-lg shadow-[#5227FF]/20"
             >
