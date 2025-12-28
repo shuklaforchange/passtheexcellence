@@ -131,27 +131,23 @@ const germanQuizA1 = [
   {
     id: 19,
     question: "Ich mag den Fisch nicht. Der Fisch schmeckt (...) nicht.",
-    options: ["mir", "mich", "sich"],
-    correctAnswer: 0,
+    options: ["mich", "sich", "mir"],
+    correctAnswer: 2,
     level: "A1",
   },
   {
     id: 20,
     question: "Mein Wörterbuch ist (...) als dein Wörterbuch.",
-    options: ["am besten", "besser", "güter"],
+    options: ["am besten", "güter", "besser"],
     correctAnswer: 2,
     level: "A1",
   },
   {
     id: 21,
     question: "Wir (...) eine Wohnung in Leipzig.",
-    options: [
-      "finden, keine, Zimmer, gut, dürfen, Zimmer, bezahlt, wohne, die Verbindungen",
-      "suchen, eine, Etagen, viel, wollen, Bett, kostet, wohne, die Busse",
-      "suchen, eine, Zimmer, wenig, möchten, Zimmer, kostet, arbeite, die Verkehrsverbindungen",
-    ],
+    options: ["finden", "wohnen", "suchen"],
     correctAnswer: 2,
-    level: "A2",
+    level: "A1",
   },
   {
     id: 22,

@@ -398,10 +398,7 @@ const GermanQuiz: React.FC<QuizProps> = ({
             <button
               onClick={handleNext}
               disabled={!hasAnsweredCurrent}
-              className="flex items-center gap-2 px-5 py-2 rounded-lg bg-blue-600 text-white
-      disabled:opacity-50
-    "
-            >
+              className="flex items-center gap-2 px-5 py-2 rounded-lg bg-blue-600 text-white disabled:opacity-50">
               <span>
                 {currentQuestionIndex === questions.length - 1
                   ? "Finish"
