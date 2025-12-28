@@ -8,6 +8,7 @@ import { RiWhatsappFill } from "react-icons/ri";
 import { AiFillTikTok } from "react-icons/ai";
 import { usePathname } from "next/navigation";
 import ModeToggle from "../ToggleTheme";
+import Image from "next/image";
 
 export default function MobileNavbar() {
   const pathname = usePathname();
@@ -36,12 +37,18 @@ export default function MobileNavbar() {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 w-full z-50 px-5 py-4 flex items-center justify-between backdrop-blur-xl border-b border-white/20 shadow-lg transition-all duration-300">
+      <nav className="fixed top-0 left-0 w-full z-50 px-5 py-1 flex items-center justify-between backdrop-blur-xl border-b border-white/20 shadow-lg transition-all duration-300">
         <Link
           href={"/"}
-          className="text-xl font-extrabold font-inter flex items-center gap-1"
+          className="text-lg lg:text-xl xl:text-2xl font-extrabold drop-shadow-lg font-inter"
         >
-          <span className="text-[#5227FF]">Pass</span>TheExcellence
+          <Image
+            src="/Ptelogo.png"
+            alt="PassTheExcellence Logo"
+            width={80}
+            height={35}
+            priority
+          />
         </Link>
 
         <div className="flex items-center gap-4">

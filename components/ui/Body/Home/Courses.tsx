@@ -1,5 +1,5 @@
 "use client";
-
+import Link from "next/link";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import OurCoursesButton from "./OurCoursesButton";
@@ -205,17 +205,17 @@ export default function CourseCards() {
 
                     {/* Buttons */}
                     <div className="grid grid-cols-2 gap-3 mt-auto">
-                      <button
-                        type="button"
+                      <Link
+                        href="/enroll"
                         className={cn(
-                          "rounded-xl px-4 py-3 text-sm font-semibold text-white",
+                          "rounded-xl px-4 py-3 text-sm font-semibold text-white text-center",
                           "bg-[#5227FF] hover:bg-[#4018dd]",
                           "shadow-lg shadow-blue-500/20 hover:shadow-blue-500/40",
                           "transition-all active:scale-95"
                         )}
                       >
                         Enroll Now
-                      </button>
+                      </Link>
 
                       <button
                         type="button"

@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import ModeToggle from "../ToggleTheme";
 
@@ -16,12 +17,19 @@ export default function DesktopNavbar() {
 
   return (
     <nav className="backdrop-blur-xl border-b border-white/20 shadow-lg fixed top-0 left-0 w-full z-50">
-      <div className="w-full mx-auto flex items-center justify-between px-4 lg:px-6 xl:px-10 py-3 lg:py-4">
+      <div className="w-full mx-auto flex items-center justify-between px-4 lg:px-6 xl:px-10 ">
         <Link
           href={"/"}
           className="text-lg lg:text-xl xl:text-2xl font-extrabold drop-shadow-lg font-inter"
         >
-          PassTheExcellence
+          <Image
+            src="/Ptelogo.png"
+            alt="PassTheExcellence Logo"
+            width={100}
+            height={50}
+            priority
+          />
+
         </Link>
 
         <ul className="flex items-center gap-4 lg:gap-6 xl:gap-10 text-sm lg:text-base xl:text-lg font-medium">

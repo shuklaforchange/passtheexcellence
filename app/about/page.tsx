@@ -42,10 +42,35 @@ const teamMembers = [
 ];
 
 const milestones = [
-  { year: "2022", event: "Pass The Excellence founded" },
-  { year: "2023", event: "500+ students enrolled" },
-  { year: "2024", event: "Launched B1 intensive program" },
-  { year: "2025", event: "1000+ success stories" },
+  { year: "Sept 1, 2024", event: "Started A1 with 10 students" },
+  { year: "Oct 2024", event: "Built a team of 2 teachers" },
+  {
+    year: "Jan 2025",
+    event: "Launched premium personalised european batches",
+  },
+  { year: "March 2025", event: "Meam was expanded to 5 members" },
+  {
+    year: "Feb 2025",
+    event: "Got our 1st student who passed b1 german exam in hamburg",
+  },
+  {
+    year: "Aug 2025",
+    event:
+      "Taught 400+ students from Nepal and 15 other countries of the world",
+  },
+  {
+    year: "Sept 1, 2025",
+    event: "Celebrated 1st anniversary with 5 students passing b1/b2 levels",
+  },
+  {
+    year: "Nov 2025",
+    event: "Taught German Language to 500+ students for A1/A2/B1 levels",
+  },
+  {
+    year: "Jan 1, 2026",
+    event:
+      "Lauched our website and made German Language learning more accessible in Nepal",
+  },
 ];
 
 export default function About() {
@@ -80,10 +105,11 @@ export default function About() {
               Our Mission
             </h2>
             <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-              To make quality German language education accessible and
-              affordable for every Nepali student, breaking barriers and opening
-              doors to international opportunities through innovative online
-              learning.
+              Our mission at PASS The Excellence is to give quality online,
+              affordable, and effective german classes with all the required
+              materials and help students to fulfill their dream of learning and
+              passing german to move to germany for ausbildung, study or work
+              purposes.
             </p>
           </div>
           <div className="group p-8 rounded-3xl bg-gradient-to-br from-[#8A5CFF]/5 to-[#5227FF]/10 dark:from-[#8A5CFF]/10 dark:to-[#5227FF]/5 border border-[#8A5CFF]/20 hover:border-[#8A5CFF]/40 transition-all duration-500 hover:shadow-xl hover:shadow-[#8A5CFF]/10">
@@ -94,9 +120,11 @@ export default function About() {
               Our Vision
             </h2>
             <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-              To become Nepal&apos;s leading German language institute, known
-              for producing confident, fluent German speakers who successfully
-              pursue education and careers in German-speaking countries.
+              To make quality German language education accessible and
+              affordable for every Nepali student, breaking barriers and opening
+              doors to international opportunities and to make our students
+              confident, fluent German speakers who successfully pursue
+              education and careers in German-speaking countries.
             </p>
           </div>
         </div>
@@ -159,10 +187,10 @@ export default function About() {
       <section className="mx-auto max-w-6xl px-4 py-16">
         <div className="text-center mb-12">
           <span className="text-[#5227FF] font-semibold uppercase tracking-wider text-sm">
-            Journey
+            Milestones in Our Story
           </span>
           <h2 className="text-3xl md:text-4xl font-bold mt-2 text-gray-900 dark:text-white">
-            Our Milestones
+            Our Journey
           </h2>
         </div>
         <div className="relative">

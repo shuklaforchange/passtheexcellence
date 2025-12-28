@@ -73,6 +73,7 @@ export default function Footer() {
                 <a
                   key={index}
                   href={social.href}
+                  target="_blank"
                   className={`w-10 h-10 flex items-center justify-center rounded-full bg-white dark:bg-gray-800 shadow-sm text-gray-500 dark:text-gray-400 transition-all hover:-translate-y-1 ${
                     social.color
                   } ${social.darkColor || ""}`}
