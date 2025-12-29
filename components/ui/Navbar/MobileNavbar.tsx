@@ -9,6 +9,7 @@ import { AiFillTikTok } from "react-icons/ai";
 import { usePathname } from "next/navigation";
 import ModeToggle from "../ToggleTheme";
 import Image from "next/image";
+import Updates from "@/components/Updates";
 
 export default function MobileNavbar() {
   const pathname = usePathname();
@@ -34,23 +35,47 @@ export default function MobileNavbar() {
     { name: "About Us", href: "/about" },
     { name: "Contact", href: "/contact" },
   ];
-
+  const NewUpdates = [
+    {
+      id: 1,
+      date: "Oct 24, 2023",
+      title: "Quarterly Report Released",
+      description:
+        "Our Q3 performance exceeded expectations with a 20% growth in reach.",
+    },
+    {
+      id: 2,
+      date: "Oct 20, 2023",
+      title: "New Office in London",
+      description:
+        "We are excited to announce our expansion into the UK market.",
+    },
+  ];
   return (
     <>
       <nav className="fixed top-0 left-0 w-full z-50 px-5 py-1 flex items-center justify-between backdrop-blur-xl border-b border-white/20 shadow-lg transition-all duration-300">
         <Link
           href={"/"}
-          className="text-lg lg:text-xl xl:text-2xl font-extrabold drop-shadow-lg font-inter"
+          className="flex flex-row text-lg lg:text-xl xl:text-2xl font-extrabold drop-shadow-lg font-inter"
         >
           <Image
-            src="/ptelogo2.png"
+            src="/Ptelogo.png"
             alt="PassTheExcellence Logo"
             width={80}
             height={35}
             priority
+            className="block dark:hidden"
+          />
+          <Image
+            src="/ptelogo3.png"
+            alt="PassTheExcellence Logo"
+            width={80}
+            height={35}
+            priority
+            className="hidden dark:block"
           />
         </Link>
-
+        <Updates updates={NewUpdates} />
         <div className="flex items-center gap-4">
           <ModeToggle />
 

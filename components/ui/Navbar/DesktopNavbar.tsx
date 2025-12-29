@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import ModeToggle from "../ToggleTheme";
+import Updates from "@/components/Updates";
 
 export default function DesktopNavbar() {
   const pathname = usePathname();
@@ -13,6 +14,36 @@ export default function DesktopNavbar() {
     { name: "Study", href: "/study" },
     { name: "About Us", href: "/about" },
     { name: "Contact", href: "/contact" },
+  ];
+  const NewUpdates = [
+    {
+      id: 1,
+      date: "Oct 24, 2023",
+      title: "Quarterly Report Released",
+      description:
+        "Our Q3 performance exceeded expectations with a 20% growth in reach.",
+    },
+    {
+      id: 2,
+      date: "Oct 20, 2023",
+      title: "New Office in London",
+      description:
+        "We are excited to announce our expansion into the UK market.",
+    },
+    {
+      id: 3,
+      date: "Oct 24, 2023",
+      title: "Quarterly Report Released",
+      description:
+        "Our Q3 performance exceeded expectations with a 20% growth in reach.",
+    },
+    {
+      id: 4,
+      date: "Oct 20, 2023",
+      title: "New Office in London",
+      description:
+        "We are excited to announce our expansion into the UK market.",
+    },
   ];
 
   return (
@@ -39,6 +70,7 @@ export default function DesktopNavbar() {
             className="hidden dark:block"
           />
         </Link>
+        <Updates updates={NewUpdates} />
 
         <ul className="flex items-center gap-4 lg:gap-6 xl:gap-10 text-sm lg:text-base xl:text-lg font-medium">
           {links.map((link) => {

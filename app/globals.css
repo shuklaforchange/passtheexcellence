@@ -172,6 +172,7 @@
   background: oklch(0.705 0.015 286.067 / 0.8);
 }
 
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
