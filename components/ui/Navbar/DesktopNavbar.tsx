@@ -18,31 +18,31 @@ export default function DesktopNavbar() {
   const NewUpdates = [
     {
       id: 1,
-      date: "Oct 24, 2023",
-      title: "Quarterly Report Released",
+      date: "Dec 29, 2025",
+      title: "A1 Demo Class",
       description:
-        "Our Q3 performance exceeded expectations with a 20% growth in reach.",
+        "Join our German A1 demo class at 6pm on Dec 29, 2025, to experience our teaching style and curriculum. Our can pay and join our paid classes after the demo.",
     },
     {
       id: 2,
-      date: "Oct 20, 2023",
-      title: "New Office in London",
+      date: "Dec 29, 2025",
+      title: "A2 12th Batch Classes starting!",
       description:
-        "We are excited to announce our expansion into the UK market.",
+        "We had conducted the demo class for our 12th German A2 classes, More than 25+ students have already enrolled for the classes and the paid classes are starting from today evening.",
     },
     {
       id: 3,
-      date: "Oct 24, 2023",
-      title: "Quarterly Report Released",
+      date: "Jan 1, 2026",
+      title: "PASS THE EXCELLENCE is Live!",
       description:
-        "Our Q3 performance exceeded expectations with a 20% growth in reach.",
+        "Our website is now live on passtheexcellence.com. Explore our courses and enroll today to start your learning journey with us.",
     },
     {
       id: 4,
-      date: "Oct 20, 2023",
-      title: "New Office in London",
+      date: "Dec 30, 2025",
+      title: "2000+ active Students in Our Community",
       description:
-        "We are excited to announce our expansion into the UK market.",
+        "We are now a community of over 2000 active german learners. You too can be a part of this thriving community, just drop a message on our WhatsApp.",
     },
   ];
 

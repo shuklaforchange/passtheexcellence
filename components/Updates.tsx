@@ -58,7 +58,7 @@ const Updates = ({ updates }: UpdateButtonProps) => {
       {/* --- THE UPDATES CARD --- */}
       {isOpen && (
         <div
-          className="absolute right-0 mt-4 w-[65vw] sm:w-70 md:w-[300px] 
+          className="absolute -right-5 mt-4 w-[65vw] sm:w-70 md:w-[300px] 
                         z-[100] overflow-hidden rounded-2xl 
                         /* Light Mode: Solid White with Heavy Shadow */
                         bg-white border-2 border-zinc-100 shadow-[0_20px_50px_rgba(0,0,0,0.15)]
@@ -68,7 +68,7 @@ const Updates = ({ updates }: UpdateButtonProps) => {
         >
           <div className="p-5 border-b border-zinc-100 dark:border-zinc-800 flex justify-between items-center">
             <h3 className="text-lg font-bold text-zinc-900 dark:text-white">
-              Latest News
+              Latest Updates
             </h3>
             <span className="px-2 py-1 text-[10px] font-black uppercase bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded">
               {updates.length} New

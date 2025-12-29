@@ -50,7 +50,7 @@ const milestones = [
     year: "Jan 2025",
     event: "Launched premium personalised european batches",
   },
-  { year: "March 2025", event: "Meam was expanded to 5 members" },
+  { year: "March 2025", event: "Team was expanded to 5 members" },
   {
     year: "Feb 2025",
     event: "Got our 1st student who passed b1 german exam in hamburg",

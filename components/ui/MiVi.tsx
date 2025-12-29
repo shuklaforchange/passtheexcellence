@@ -24,6 +24,7 @@ const MissionVision = () => {
             alt="PASS The Excellence"
             width={130}
             height={100}
+            className="rounded-full hover:scale-115 transition-transform duration-800"
           />
         </div>
 

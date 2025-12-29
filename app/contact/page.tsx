@@ -14,30 +14,31 @@ import {
   CheckCircle2,
   Loader2,
 } from "lucide-react";
+import { GoArrowUpRight } from "react-icons/go";
 
 const contactInfo = [
   {
     icon: <MapPin className="w-6 h-6" />,
     title: "Location",
-    details: ["Kathmandu, Nepal", "Online Classes Worldwide"],
+    details: ["New Baneshwor, Kathmandu", "Online Classes Worldwide"],
     color: "text-blue-500",
   },
   {
     icon: <Mail className="w-6 h-6" />,
     title: "Email",
-    details: ["info@passtheexcellence.com", "support@passtheexcellence.com"],
+    details: ["info@passtheexcellence.com", "learngermaninnepali@gmail.com"],
     color: "text-purple-500",
   },
   {
     icon: <Phone className="w-6 h-6" />,
     title: "Phone",
-    details: ["+977 9800000000", "+977 9811111111"],
+    details: ["+977 9808699330", "+977 9817628971"],
     color: "text-green-500",
   },
   {
     icon: <Clock className="w-6 h-6" />,
     title: "Hours",
-    details: ["Sun - Fri: 6AM - 9PM", "Saturday: 8AM - 6PM"],
+    details: ["Available Online 24/7", "Office: Mon-Fri 9am-6pm"],
     color: "text-orange-500",
   },
 ];
@@ -77,16 +78,9 @@ export default function Contact() {
 
   return (
     <main className="min-h-screen bg-slate-50 dark:bg-[#0a0a0c] pt-24 pb-16 transition-colors duration-300">
-      {/* Background Decorative Blobs */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-[#5227FF]/10 blur-[120px]" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-[#8A5CFF]/10 blur-[120px]" />
-      </div>
-
       <section className="relative mx-auto max-w-6xl px-4 py-12 text-center">
         <span className="inline-flex items-center gap-2 mb-4 px-4 py-1.5 text-xs font-bold tracking-widest uppercase text-[#5227FF] bg-[#5227FF]/10 rounded-full border border-[#5227FF]/20">
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5227FF] opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#5227FF]"></span>
           </span>
           Get In Touch
@@ -95,8 +89,8 @@ export default function Contact() {
           Let&apos;s <span className="text-[#5227FF]">Connect.</span>
         </h1>
         <p className="text-lg text-gray-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed font-medium">
-          Ready to master German? Our team is standing by to help you choose the
-          right path for your goals.
+          Ready to learn German? Or willing to collaborate? You are just one
+          click away.
         </p>
       </section>
 
@@ -106,12 +100,17 @@ export default function Contact() {
           {contactInfo.map((info, idx) => (
             <div
               key={idx}
-              className="group p-8 rounded-[2rem] bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl border border-white dark:border-zinc-800 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[#5227FF]/10 hover:border-[#5227FF]/40 transition-all duration-500"
+              className="group p-8 rounded-lg bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl border-4 dark:border-zinc-800 shadow-[0_8px_30px_rgb(0,0,0,0.1)]  hover:border-[#5227FF]/20 transition-transform duration-300 hover:cursor-pointer"
             >
-              <div
-                className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-6 bg-slate-100 dark:bg-zinc-800 transition-colors group-hover:bg-[#5227FF] group-hover:text-white ${info.color}`}
-              >
-                {info.icon}
+              <div className="flex flex-row items-center justify-between">
+                <div
+                  className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-6 bg-slate-100 dark:bg-zinc-800 transition-colors ${info.color}`}
+                >
+                  {info.icon}
+                </div>
+                <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6  transition-colors group-hover:text-[#5227FF] group-hover:-translate-y-4 group-hover:translate-x-2 transition-transform duration-300">
+                  <GoArrowUpRight className="w-5 h-5" />
+                </div>
               </div>
               <h3 className="font-bold text-lg mb-2 text-gray-900 dark:text-white">
                 {info.title}
@@ -129,13 +128,13 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4">
-        <div className="grid lg:grid-cols-5 gap-8">
+      <section className="mx-auto max-w-7xl px-4">
+        <div className="w-full grid sm:grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Contact Form - Glassmorphism Card */}
-          <div className="lg:col-span-3">
-            <div className="p-8 md:p-10 rounded-[2.5rem] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl relative overflow-hidden">
-              <h2 className="text-3xl font-bold mb-8 text-gray-900 dark:text-white flex items-center gap-3">
-                Send a Message <Send className="w-6 h-6 text-[#5227FF]" />
+          <div className="lg:col-span-1 space-y-6">
+            <div className="p-4 md:p-6 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl relative overflow-hidden">
+              <h2 className="text-xl font-bold mb-8 text-gray-900 dark:text-white flex items-center gap-3">
+                Send a Message <Send className="w-4 h-4 text-[#5227FF]" />
               </h2>
 
               {submitted ? (
@@ -159,9 +158,9 @@ export default function Contact() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid sm:grid-cols-2 gap-5">
-                    <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-wider text-zinc-400 ml-1">
+                  <div className="grid grid-cols-1 gap-5">
+                    <div className="space-y-1">
+                      <label className="text-xs font-bold uppercase tracking-wider text-zinc-600 ml-1">
                         Full Name
                       </label>
                       <input
@@ -171,12 +170,12 @@ export default function Contact() {
                         onChange={(e) =>
                           setFormData({ ...formData, name: e.target.value })
                         }
-                        className="w-full px-5 py-4 rounded-2xl border-2 border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#5227FF] focus:bg-white dark:focus:bg-zinc-800 outline-none transition-all"
-                        placeholder="John Doe"
+                        className="w-full px-3 py-3 rounded-lg border-2 border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#5227FF] focus:bg-white dark:focus:bg-zinc-800 outline-none transition-all text-lg"
+                        placeholder="Ram Bahadur"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-wider text-zinc-400 ml-1">
+                      <label className="text-xs font-bold uppercase tracking-wider text-zinc-600 ml-1">
                         Email
                       </label>
                       <input
@@ -186,15 +185,15 @@ export default function Contact() {
                         onChange={(e) =>
                           setFormData({ ...formData, email: e.target.value })
                         }
-                        className="w-full px-5 py-4 rounded-2xl border-2 border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#5227FF] outline-none transition-all"
-                        placeholder="john@example.com"
+                        className="w-full px-3 py-3 rounded-lg border-2 border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#5227FF] focus:bg-white dark:focus:bg-zinc-800 outline-none transition-all text-lg"
+                        placeholder="ram@gmail.com"
                       />
                     </div>
                   </div>
 
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-wider text-zinc-400 ml-1">
+                      <label className="text-xs font-bold uppercase tracking-wider text-zinc-600 ml-1">
                         Phone
                       </label>
                       <input
@@ -203,12 +202,12 @@ export default function Contact() {
                         onChange={(e) =>
                           setFormData({ ...formData, phone: e.target.value })
                         }
-                        className="w-full px-5 py-4 rounded-2xl border-2 border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#5227FF] outline-none transition-all"
+                        className="w-full px-3 py-3 rounded-lg border-2 border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#5227FF] focus:bg-white dark:focus:bg-zinc-800 outline-none transition-all text-lg"
                         placeholder="+977"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-wider text-zinc-400 ml-1">
+                      <label className="text-xs font-bold uppercase tracking-wider text-zinc-600 ml-1">
                         Subject
                       </label>
                       <select
@@ -217,18 +216,21 @@ export default function Contact() {
                         onChange={(e) =>
                           setFormData({ ...formData, subject: e.target.value })
                         }
-                        className="w-full px-5 py-4 rounded-2xl border-2 border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#5227FF] outline-none transition-all appearance-none"
+                        className="w-full px-3 py-3 rounded-lg border-2 border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#5227FF] focus:bg-white dark:focus:bg-zinc-800 outline-none transition-all text-lg"
                       >
                         <option value="">Select Purpose</option>
-                        <option value="enrollment">Course Enrollment</option>
-                        <option value="inquiry">General Inquiry</option>
-                        <option value="support">Support</option>
+                        <option value="Course Enrollment">
+                          Course Enrollment
+                        </option>
+                        <option value="Collaboration">Collaboration</option>
+                        <option value="Feedback">Feedback</option>
+                        <option value="To join the team">Join our team</option>
                       </select>
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-wider text-zinc-400 ml-1">
+                    <label className="text-xs font-bold uppercase tracking-wider text-zinc-600 ml-1">
                       Message
                     </label>
                     <textarea
@@ -238,7 +240,7 @@ export default function Contact() {
                       onChange={(e) =>
                         setFormData({ ...formData, message: e.target.value })
                       }
-                      className="w-full px-5 py-4 rounded-2xl border-2 border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#5227FF] outline-none transition-all resize-none"
+                      className="w-full px-3 py-3 rounded-lg border-2 border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-[#5227FF] focus:bg-white dark:focus:bg-zinc-800 outline-none transition-all text-lg"
                       placeholder="How can we help?"
                     />
                   </div>
@@ -251,7 +253,7 @@ export default function Contact() {
                     {isSubmitting ? (
                       <Loader2 className="animate-spin" />
                     ) : (
-                      "Blast Off"
+                      "Send Message "
                     )}
                   </button>
                 </form>
@@ -260,9 +262,9 @@ export default function Contact() {
           </div>
 
           {/* Right Sidebar */}
-          <div className="lg:col-span-2 space-y-6">
+          <div className="flex flex-col gap-6">
             {/* Visual Map Card */}
-            <div className="group relative h-64 rounded-[2.5rem] overflow-hidden border-2 border-white dark:border-zinc-800 shadow-xl">
+            <div className="group relative h-98 rounded-lg overflow-hidden border-2 border-white dark:border-zinc-800 shadow-xl">
               <div className="absolute inset-0 bg-zinc-200 dark:bg-zinc-800 animate-pulse" />
               <iframe
                 className="relative w-full h-full grayscale dark:invert-[0.9] opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700"
@@ -272,7 +274,7 @@ export default function Contact() {
             </div>
 
             {/* Social Connect */}
-            <div className="p-8 rounded-[2.5rem] bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 shadow-xl">
+            <div className="p-8 rounded-lg bg-white dark:bg-zinc-900 border-3 border-zinc-300 dark:border-zinc-800 shadow-4xl">
               <h3 className="text-xl font-bold mb-6 text-gray-900 dark:text-white">
                 Social Orbit
               </h3>
@@ -291,23 +293,6 @@ export default function Contact() {
                     </span>
                   </a>
                 ))}
-              </div>
-            </div>
-
-            {/* Quick Action */}
-            <div className="p-8 rounded-[2.5rem] bg-zinc-900 dark:bg-[#5227FF] text-white shadow-2xl relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 transition-transform group-hover:scale-150 duration-700" />
-              <h3 className="text-2xl font-black mb-2">Need Help?</h3>
-              <p className="text-zinc-400 dark:text-white/80 mb-6 text-sm font-medium">
-                Get an instant response on WhatsApp.
-              </p>
-              <div className="flex gap-3">
-                <a
-                  href="#"
-                  className="flex-1 py-4 bg-white text-black rounded-2xl flex items-center justify-center gap-2 font-black text-xs uppercase tracking-tighter hover:bg-[#5227FF] hover:text-white dark:hover:bg-zinc-900 transition-all"
-                >
-                  <MessageCircle className="w-4 h-4" /> WhatsApp
-                </a>
               </div>
             </div>
           </div>
