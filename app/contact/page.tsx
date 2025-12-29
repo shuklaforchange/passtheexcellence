@@ -15,6 +15,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { GoArrowUpRight } from "react-icons/go";
+import Map from "@/components/ui/PTEMap";
 
 const contactInfo = [
   {
@@ -266,11 +267,7 @@ export default function Contact() {
             {/* Visual Map Card */}
             <div className="group relative h-98 rounded-lg overflow-hidden border-2 border-white dark:border-zinc-800 shadow-xl">
               <div className="absolute inset-0 bg-zinc-200 dark:bg-zinc-800 animate-pulse" />
-              <iframe
-                className="relative w-full h-full grayscale dark:invert-[0.9] opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d113032.29278216315!2d85.256093!3d27.7089603!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb198a307baabf%3A0xb5137c1bf18db1ea!2sKathmandu!5e0!3m2!1sen!2snp!4v1625650000000!5m2!1sen!2snp"
-                loading="lazy"
-              ></iframe>
+               <Map />
             </div>
 
             {/* Social Connect */}

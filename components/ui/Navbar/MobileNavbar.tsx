@@ -9,7 +9,7 @@ import { AiFillTikTok } from "react-icons/ai";
 import { usePathname } from "next/navigation";
 import ModeToggle from "../ToggleTheme";
 import Image from "next/image";
-import Updates from "@/components/Updates";
+import Updates from "@/components/ui/Updates";
 
 export default function MobileNavbar() {
   const pathname = usePathname();

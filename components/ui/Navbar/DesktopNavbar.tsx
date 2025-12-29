@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import ModeToggle from "../ToggleTheme";
-import Updates from "@/components/Updates";
+import Updates from "@/components/ui/Updates";
 
 export default function DesktopNavbar() {
   const pathname = usePathname();
