@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import { cn } from "@/lib/utils";
+import { FiPlay, FiX } from "react-icons/fi";
 import {
   CheckCircle2,
   Clock,
@@ -11,6 +13,7 @@ import {
   Sparkles,
   Star,
 } from "lucide-react";
+import Link from "next/link";
 
 const allCourses = [
   {
@@ -25,12 +28,12 @@ const allCourses = [
     features: [
       "Basic vocabulary & grammar",
       "Conversational foundations",
-      "Recorded sessions",
-      "Study materials",
+      "Recorded sessions & Study materials",
       "Certificate of completion",
     ],
     image: "/1pte.png",
     popular: true,
+    demoVdo: "https://youtu.be/l0JC0Agyh3c?si=zTU4tkHaMeKXcMRf",
     color: "from-blue-400 to-purple-500",
   },
   {
@@ -46,11 +49,12 @@ const allCourses = [
       "Advanced vocabulary",
       "Complex grammar structures",
       "Interactive conversations",
+      "Study materials",
       "Certificate of completion",
-       
     ],
     image: "/2pte.png",
     popular: false,
+    demoVdo: "https://youtu.be/Hf0O1mGKFZg?si=99MXWbLT1zrs_Lli",
     color: "from-purple-500 to-pink-500",
   },
   {
@@ -69,6 +73,7 @@ const allCourses = [
     ],
     image: "/3pte.png",
     popular: false,
+    demoVdo: "https://youtu.be/UY4H0zujVpA?si=7c3WZcvAEeFltmzC",
     color: "from-pink-500 to-rose-500",
   },
   {
@@ -88,6 +93,7 @@ const allCourses = [
     ],
     image: "/1pte.png",
     popular: false,
+    demoVdo: "https://youtu.be/UY4H0zujVpA?si=7c3WZcvAEeFltmzC",
     color: "from-orange-400 to-red-500",
   },
 ];
@@ -115,8 +121,36 @@ const itemVariants = {
     },
   },
 } as const;
+// Extract YouTube embed URL
+const buildYouTubeEmbedUrl = (url: string) => {
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.toLowerCase();
+    let videoId: string | null = null;
+
+    if (host.includes("youtu.be")) {
+      videoId = parsed.pathname.replace("/", "");
+    } else if (host.includes("youtube.com")) {
+      if (parsed.pathname === "/watch") {
+        videoId = parsed.searchParams.get("v");
+      } else if (parsed.pathname.startsWith("/embed/")) {
+        videoId = parsed.pathname.split("/").pop() ?? null;
+      } else if (parsed.pathname.startsWith("/shorts/")) {
+        videoId = parsed.pathname.split("/")[2] ?? null;
+      }
+    }
+
+    return videoId
+      ? `https://www.youtube.com/embed/${videoId}?autoplay=1`
+      : url;
+  } catch {
+    return url;
+  }
+};
 
 export default function Courses() {
+  const [activeDemoUrl, setActiveDemoUrl] = useState<string | null>(null);
+  const embedUrl = activeDemoUrl ? buildYouTubeEmbedUrl(activeDemoUrl) : null;
   const [activeLevel, setActiveLevel] = useState("All");
   const [hoveredCourse, setHoveredCourse] = useState<number | null>(null);
 
@@ -296,12 +330,27 @@ export default function Courses() {
 
                   {/* Actions */}
                   <div className="mt-8 pt-6 border-t border-gray-100 dark:border-white/5 flex gap-4">
-                    <button className="flex-1 py-3.5 px-6 bg-gradient-to-r from-[#5227FF] to-purple-600 text-white font-semibold rounded-xl shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 group/btn">
+                    <Link
+                      href="/enroll"
+                      className="flex-1 py-3.5 px-3 bg-gradient-to-r from-[#5227FF] to-purple-600 text-white font-semibold rounded-xl shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 group/btn"
+                    >
                       Enroll Now
                       <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-                    </button>
-                    <button className="py-3.5 px-6 bg-white dark:bg-white/5 text-gray-700 dark:text-white font-semibold rounded-xl border border-gray-200 dark:border-white/10 hover:bg-gray-50 dark:hover:bg-white/10 hover:border-[#5227FF]/30 transition-all duration-300">
-                      Details
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setActiveDemoUrl(course.demoVdo)}
+                      className={cn(
+                        "flex items-center justify-center gap-2",
+                        "rounded-xl px-12 py-3 text-sm font-semibold",
+                        "border border-gray-200 dark:border-gray-700",
+                        "text-gray-700 dark:text-gray-200",
+                        "border-[#5227FF] hover:text-[#5227FF]",
+                        "hover:bg-[#5227FF]/5",
+                        "transition-all active:scale-95"
+                      )}
+                    >
+                      <FiPlay size={16} /> Demo
                     </button>
                   </div>
                 </div>
@@ -393,6 +442,43 @@ export default function Courses() {
           </div>
         </motion.div>
       </div>
+      {/* Modal */}
+      <AnimatePresence>
+        {embedUrl && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm px-4"
+            onClick={() => setActiveDemoUrl(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              className="relative w-full max-w-4xl bg-black rounded-2xl overflow-hidden shadow-2xl border border-white/10"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                onClick={() => setActiveDemoUrl(null)}
+                className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/50 text-white hover:bg-white/20 transition-colors"
+              >
+                <FiX size={24} />
+              </button>
+
+              <div className="aspect-video w-full">
+                <iframe
+                  src={embedUrl}
+                  title="Course demo video"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="w-full h-full"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </main>
   );
 }
