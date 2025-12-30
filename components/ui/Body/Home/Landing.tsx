@@ -25,7 +25,7 @@ function Landing() {
                   className="block md:w-[60%] lg:w-[90%]  bg-gradient-to-r from-[#5227FF] to-[#8A5CFF] text-white 
     text-center rounded-lg px-2 py-2"
                 >
-                  Pass The Excellence!
+                  PASS The Excellence!
                 </span>
               </div>
             </h1>
