@@ -2,23 +2,24 @@ import nodemailer from "nodemailer";
 
 export async function POST(req) {
   try {
+    // Read body ONCE
     const { name, email, message, phone, course, schedule } = await req.json();
-    console.log("in the try block trying to send email");
-    // Setup SMTP transporter
+
+    // Setup SMTP transporter (matches your env vars)
     const transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST,
       port: Number(process.env.SMTP_PORT),
-      secure: true, // SSL
+      secure: true, // SSL for port 465
       auth: {
-        user: process.env.SMTP_SENDER,
+        user: process.env.SMTP_USER, // ✅ FIXED
         pass: process.env.SMTP_PASS,
       },
     });
 
     // Send email
     await transporter.sendMail({
-      from: `"Website Contact" <${process.env.SMTP_SENDER}>`,
-      to: process.env.SMTP_RECEIVER,
+      from: process.env.SMTP_FROM, // ✅ FIXED
+      to: process.env.SMTP_TO, // ✅ FIXED
       subject: `Willing to enroll in ${course}`,
       html: `
 <!DOCTYPE html>
@@ -90,7 +91,7 @@ export async function POST(req) {
 
 </body>
 </html>
-`,
+      `,
     });
 
     return Response.json({ success: true });
