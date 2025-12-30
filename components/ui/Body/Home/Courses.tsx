@@ -46,11 +46,11 @@ const CourseData = [
     imageSrc: "/1pte.png",
     title: "Personalized Tutoring",
     description:
-      "Get tailored German language instruction with our Personalized Tutoring option. Whether you're a beginner or an advanced learner, our one-on-one sessions are customized to meet your specific learning goals and schedule.",
+      "Get tailored German language instruction with our Personalized Classes. Whether you're a beginner or an advanced learner, our classes are customized to meet your specific learning goals and schedule.",
     COurseDuration: "Custom Duration",
     ClassDuration: "Custom Schedule",
     price: "रु Custom Pricing",
-    demoVdo: "https://youtu.be/UY4H0zujVpA?si=7c3WZcvAEeFltmzC",
+    demoVdo: "https://youtu.be/NxjTajRyHCw?si=IO13bFg3XhM_mS_X",
     popular: false,
   },
 ];

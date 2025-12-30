@@ -102,10 +102,8 @@ const MissionVision = () => {
             </h3>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
               To make quality German language education accessible and
-              affordable for every Nepali student, breaking barriers and opening
-              doors to international opportunities and to make our students
-              confident, fluent German speakers who successfully pursue
-              education and careers in German-speaking countries.
+              affordable for every Nepali students all over the world, and expand our services to exam preparation classes, finding ausbildung contracts, study and job opportunities in Germany for our students.
+              We aim to be the one stop solution for all Germany related services in Nepal.
             </p>
           </div>
         </div>

@@ -30,10 +30,11 @@ const allCourses = [
       "Conversational foundations",
       "Recorded sessions & Study materials",
       "Certificate of completion",
+      "Exam preparation included",
     ],
     image: "/1pte.png",
     popular: true,
-    demoVdo: "https://youtu.be/l0JC0Agyh3c?si=zTU4tkHaMeKXcMRf",
+    demoVdo: "https://youtu.be/soy-CG4-WHQ?si=D4FMqBtAnZXlrprn",
     color: "from-blue-400 to-purple-500",
   },
   {
@@ -46,11 +47,13 @@ const allCourses = [
     schedule: "1.5 hours/day, 6 days/week",
     price: "रु 6000",
     features: [
+      "A1 revision",
       "Advanced vocabulary",
       "Complex grammar structures",
       "Interactive conversations",
       "Study materials",
       "Certificate of completion",
+      "Exam preparation included",
     ],
     image: "/2pte.png",
     popular: false,
@@ -63,13 +66,16 @@ const allCourses = [
     title: "B1 Blended Intensive Course",
     description:
       "Advance your German skills with our B1 course for intermediate learners. Emphasizes practical communication, complex grammar, and cultural understanding.",
-    duration: "8 weeks",
-    schedule: "2 hours/day, 6 days/week",
+    duration: "2 months",
+    schedule: "1.5 hours/day, 6 days/week",
     price: "रु 8000",
     features: [
+      "A2 revision",
       "Professional communication",
       "Cultural immersion",
       "Certificate of completion",
+      "Exam preparation included",
+      "Speaking Practice through group activities",
     ],
     image: "/3pte.png",
     popular: false,
@@ -93,7 +99,7 @@ const allCourses = [
     ],
     image: "/1pte.png",
     popular: false,
-    demoVdo: "https://youtu.be/UY4H0zujVpA?si=7c3WZcvAEeFltmzC",
+    demoVdo: "https://youtu.be/NxjTajRyHCw?si=IO13bFg3XhM_mS_X",
     color: "from-orange-400 to-red-500",
   },
 ];
@@ -189,7 +195,7 @@ export default function Courses() {
           </h1>
           <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
             Master the German language with our structured courses designed for
-            every level. From basics to business fluency.
+            every level. From basics to advanced.
           </p>
         </motion.div>
 

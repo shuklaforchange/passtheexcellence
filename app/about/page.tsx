@@ -1,45 +1,45 @@
 "use client";
 
-import Image from "next/image";
-import MissionVisionFlow from "@/components/ui/ViMi";
+import Image from "next/image"
 import MissionVision from "@/components/ui/MiVi";
 
 const teamMembers = [
   {
     name: "Purushottam Shukla",
-    role: "Founder & Lead Instructor",
+    role: "Founder",
     image: "/purushottam1.jpg",
-    bio: "Passionate German language educator with years of experience helping Nepali students achieve their language goals.",
+    bio: "Purushottam Shukla is Nepalsese Entrepreneur who loves to share his ideas and help people through his innovative solutions(Goethe B2 certified) ",
   },
   {
     name: "Unish Timsina",
     role: "Senior Instructor",
     image: "/unish1.jpg",
-    bio: "Specialized in A1-B1 curriculum development and interactive teaching methodologies.",
+    bio: "",
+  },
+  {
+    name: "Aarushi Singh",
+    role: "Senior Instructor, Goethe B2 Certified",
+    image: "/aarushi1.jpg",
+    bio: "",
   },
   {
     name: "Sushant Acharya",
     role: "Instructor",
     image: "/sushant1.jpg",
-    bio: "Expert in conversational German and exam preparation strategies.",
+    bio: "",
   },
+
   {
-    name: "Aarushi Singh",
-    role: "Instructor",
-    image: "/aarushi1.jpg",
-    bio: "Specialized in A1-B1 curriculum development and interactive teaching methodologies.",
-  },
-  {
-    name: "Subekshya",
+    name: "Shubhechchha Karki",
     role: "Instructor",
     image: "/subekshya.jpg",
-    bio: "Expert in conversational German and exam preparation strategies.",
+    bio: "",
   },
   {
     name: "Nirajan Dahal",
     role: "Instructor",
-    image: "/sushant.jpg",
-    bio: "Expert in conversational German and exam preparation strategies.",
+    image: "/nirajan.jpeg",
+    bio: "",
   },
 ];
 

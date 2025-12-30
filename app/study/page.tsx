@@ -12,18 +12,19 @@ const studyFaqs = [
     answer:
       "While it is possible to go to Germany without knowing German, it is highly recommended to have at least basic proficiency in the language. Knowing German will greatly enhance your experience, improve your job prospects, and help you integrate into the local community.",
   },
-  {
-    no: 2,
-    question: "What is the cost to apply for Ausbildung?",
-    answer:
-      "The cost to apply for Ausbildung varies depending on the program and institution. Generally, there may be application fees, language course fees, and other related expenses. It is advisable to check with the specific institution or program for detailed cost information.",
-  },
+{
+  no: 2,
+  question: "What is the cost to apply for Ausbildung?",
+  answer:
+    "Applying for an Ausbildung program is generally free. There is no application fee when you apply directly to companies, and Ausbildung training itself does not require tuition fees. In fact, companies provide a monthly stipend (salary) during the training period. However, candidates may need to cover personal expenses such as language courses, document preparation, visa fees, and travel costs, if applicable.",
+}
+,
   {
     no: 3,
     question:
       "Does PASS The Excellence also help with processing for Ausbildung or study visa?",
     answer:
-      "No, PASS The Excellence primarily focuses on providing German language classes and related support. For visa processing, it is recommended to consult with authorized visa agencies or immigration consultants.",
+      "No, PASS The Excellence primarily focuses on providing German language classes and related support but we also conduct free webinars on Ausbildung and study opportunities in Germany.",
   },
   {
     no: 4,
@@ -41,7 +42,7 @@ const studyFaqs = [
     no: 6,
     question: "Can we continue bachelors after Ausbildung?",
     answer:
-      "Yes, after completing an Ausbildung program, students have the option to pursue further education, including bachelor's degrees. Many universities in Germany recognize the qualifications gained through Ausbildung and may offer pathways for further studies.",
+      "Yes, after completing an Ausbildung program, students have the option to pursue further education, including bachelor's degrees. Many universities in Germany recognize the qualifications gained through Ausbildung and may offer pathways for further studies. Sometimes, additional qualifications or bridging courses may be required to meet university admission criteria.",
   },
   {
     no: 7,
@@ -55,12 +56,6 @@ const studyFaqs = [
       "Is Ausbildung recognised in Nepal or other counties except in Germany?",
     answer:
       "Ausbildung qualifications are primarily recognized in Germany. However, some countries may acknowledge the skills and experience gained through Ausbildung, especially within the European Union. It is advisable to check with local authorities or educational institutions in Nepal or other countries for specific recognition policies.",
-  },
-  {
-    no: 9,
-    question: "Can we continue bachelors after Ausbildung?",
-    answer:
-      "Yes, after completing an Ausbildung program, students have the option to pursue further education, including bachelor's degrees. Many universities in Germany recognize the qualifications gained through Ausbildung and may offer pathways for further studies.",
   },
 
   {
@@ -81,7 +76,7 @@ const studyFaqs = [
   {
     no: 12,
     question:
-      "Do we need to buy extra book of other educational materials after joining online classes with PASS The Excellence?",
+      "Do we need to buy extra book or other educational materials after joining online classes with PASS The Excellence?",
     answer:
       "No, when you join online classes with PASS The Excellence, all necessary educational materials and resources are provided as part of the course. There is no need to purchase additional books or materials separately. Our courses are designed to be comprehensive and self-contained to support your learning journey effectively.",
   },
