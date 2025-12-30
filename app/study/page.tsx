@@ -87,74 +87,74 @@ const studyFaqs = [
   },
 ];
 
-const studyResources = [
-  {
-    category: "Grammar Guides",
-    icon: "📖",
-    items: [
-      {
-        title: "German Sentence Structure",
-        level: "Beginner",
-        duration: "15 min",
-        free: true,
-      },
-      {
-        title: "Verb Conjugation Mastery",
-        level: "Beginner",
-        duration: "20 min",
-        free: true,
-      },
-      {
-        title: "Der, Die, Das - Article Guide",
-        level: "Beginner",
-        duration: "25 min",
-        free: true,
-      },
-      {
-        title: "German Cases Explained",
-        level: "Intermediate",
-        duration: "30 min",
-        free: false,
-      },
-      {
-        title: "Passive Voice in German",
-        level: "Advanced",
-        duration: "35 min",
-        free: false,
-      },
-    ],
-  },
-  {
-    category: "Vocabulary Sets",
-    icon: "📚",
-    items: [
-      {
-        title: "500 Most Common Words",
-        level: "Beginner",
-        duration: "Flashcards",
-        free: true,
-      },
-      {
-        title: "Daily Conversation Phrases",
-        level: "Beginner",
-        duration: "100+ phrases",
-        free: true,
-      },
-      {
-        title: "Business German Vocabulary",
-        level: "Intermediate",
-        duration: "200+ words",
-        free: false,
-      },
-      {
-        title: "Medical German Terms",
-        level: "Advanced",
-        duration: "300+ terms",
-        free: false,
-      },
-    ],
-  },
-];
+// const studyResources = [
+//   {
+//     category: "Grammar Guides",
+//     icon: "📖",
+//     items: [
+//       {
+//         title: "German Sentence Structure",
+//         level: "Beginner",
+//         duration: "15 min",
+//         free: true,
+//       },
+//       {
+//         title: "Verb Conjugation Mastery",
+//         level: "Beginner",
+//         duration: "20 min",
+//         free: true,
+//       },
+//       {
+//         title: "Der, Die, Das - Article Guide",
+//         level: "Beginner",
+//         duration: "25 min",
+//         free: true,
+//       },
+//       {
+//         title: "German Cases Explained",
+//         level: "Intermediate",
+//         duration: "30 min",
+//         free: false,
+//       },
+//       {
+//         title: "Passive Voice in German",
+//         level: "Advanced",
+//         duration: "35 min",
+//         free: false,
+//       },
+//     ],
+//   },
+//   {
+//     category: "Vocabulary Sets",
+//     icon: "📚",
+//     items: [
+//       {
+//         title: "500 Most Common Words",
+//         level: "Beginner",
+//         duration: "Flashcards",
+//         free: true,
+//       },
+//       {
+//         title: "Daily Conversation Phrases",
+//         level: "Beginner",
+//         duration: "100+ phrases",
+//         free: true,
+//       },
+//       {
+//         title: "Business German Vocabulary",
+//         level: "Intermediate",
+//         duration: "200+ words",
+//         free: false,
+//       },
+//       {
+//         title: "Medical German Terms",
+//         level: "Advanced",
+//         duration: "300+ terms",
+//         free: false,
+//       },
+//     ],
+//   },
+// ];
 const practiceTests = [
   {
     title: "A1 Mock Exam",
@@ -252,30 +252,6 @@ const studyTips = [
     icon: "💪",
   },
 ];
-
-const downloadables = [
-  { title: "German Alphabet Chart", type: "PDF", size: "2.5 MB", icon: "🔤" },
-  { title: "Verb Conjugation Tables", type: "PDF", size: "4.2 MB", icon: "📋" },
-  {
-    title: "German-Nepali Phrasebook",
-    type: "PDF",
-    size: "8.1 MB",
-    icon: "📖",
-  },
-  { title: "A1 Vocabulary List", type: "PDF", size: "1.8 MB", icon: "📝" },
-  {
-    title: "Practice Worksheets Bundle",
-    type: "ZIP",
-    size: "15.3 MB",
-    icon: "📁",
-  },
-  {
-    title: "Audio Pronunciation Guide",
-    type: "MP3",
-    size: "45 MB",
-    icon: "🎵",
-  },
-];
 const Clock = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -293,26 +269,10 @@ const Clock = () => (
   </svg>
 );
 export default function Study() {
-  const [activeCategory, setActiveCategory] = useState("Grammar Guides");
-  const [activeFilter, setActiveFilter] = useState("all");
-
-  const activeResource = studyResources.find(
-    (r) => r.category === activeCategory
-  );
-
-  const filteredItems = activeResource?.items.filter((item) => {
-    if (activeFilter === "all") return true;
-    if (activeFilter === "beginner") return item.level === "Beginner";
-    if (activeFilter === "intermediate") return item.level === "Intermediate";
-    if (activeFilter === "advanced") return item.level === "Advanced";
-    return true;
-  });
-
   return (
     <main className="min-h-screen pb-6">
       {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#5227FF]/10 via-transparent to-[#8A5CFF]/10 dark:from-[#5227FF]/5 dark:to-[#8A5CFF]/5 " />
+      <section className="relative overflow-hidden mt-10 mb-8">
         <div className="relative mx-auto max-w-6xl px-4 text-center mt-25 mb-6">
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/50 dark:bg-white/5 border border-white/20 backdrop-blur-md text-sm font-medium text-[#5227FF] dark:text-purple-300 shadow-sm cursor-pointer">
             <FaBookOpen className="w-4 h-4" /> Study Resources
@@ -329,7 +289,7 @@ export default function Study() {
 
       <section className="mx-auto max-w-6xl px-4 py-8">
         {/* test yourself */}
-        <div className="text-center mb-8 border-2 border-gray-200 dark:border-gray-700 p-6 rounded-2xl bg-gray-100 dark:bg-gray-900 shadow-sm hover:shadow-lg transition-all">
+        <div className="text-center mb-8 border-2 border-gray-200 dark:border-gray-700 p-6 rounded-2xl bg-[#F4F5FD]  dark:bg-gray-900 shadow-sm hover:shadow-lg transition-all">
           <h2 className="text-3xl font-bold mb-10 text-gray-900 dark:text-white ">
             Test Yourself
           </h2>
@@ -338,7 +298,7 @@ export default function Study() {
               <Link
                 key={idx}
                 href={test.link || "/"}
-                className="flex flex-col items-center justify-center bg-gray-200 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 p-4 rounded-2xl mb-4 transition-all duration-300 hover:border-[#5227FF] group"
+                className="flex flex-col items-center justify-center bg-[#DFE9FD] dark:bg-gray-900 border border-gray-200 dark:border-gray-700 p-4 rounded-2xl mb-4 transition-all duration-300 hover:border-[#5227FF] group"
               >
                 <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
                   {test.title}
@@ -364,70 +324,10 @@ export default function Study() {
             ))}
           </div>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="flex flex-wrap justify-center gap-3 mb-16"
-        >
-          {studyResources.map((resource) => (
-            <button
-              key={resource.category}
-              onClick={() => setActiveCategory(resource.category)}
-              className={`relative overflow-hidden border-2 border-gray-700 p-2 rounded-md ${
-                activeCategory === resource.category
-                  ? "text-white shadow-lg shadow-purple-500/25"
-                  : "bg-white/40 dark:bg-white/5 text-gray-600 dark:text-gray-300 hover:bg-white/60 dark:hover:bg-white/10"
-              }`}
-            >
-              {activeCategory === resource.category && (
-                <motion.div
-                  layoutId="activeTab"
-                  className="absolute inset-0 bg-gradient-to-r from-[#5227FF] to-purple-600"
-                />
-              )}
-              <span className="relative z-10">{resource.category}</span>
-            </button>
-          ))}
-        </motion.div>
-
-        {/* Resource Items */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredItems?.map((item, idx) => (
-            <div
-              key={idx}
-              className="group p-6 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 hover:border-[#5227FF] transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
-            >
-              <div className="flex items-start justify-between mb-4">
-                <span
-                  className={`px-3 py-1 text-xs font-semibold rounded-full ${
-                    item.level === "Beginner"
-                      ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
-                      : item.level === "Intermediate"
-                      ? "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400"
-                      : "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
-                  }`}
-                >
-                  {item.level}
-                </span>
-              </div>
-              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-[#5227FF] transition-colors">
-                {item.title}
-              </h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
-                {item.duration}
-              </p>
-              <button className="w-full py-2.5 rounded-xl font-semibold transition-all duration-300">
-                Start Learning
-              </button>
-            </div>
-          ))}
-        </div>
       </section>
 
       {/* Study Tips Section */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section className="mx-auto max-w-6xl px-4 py-10">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">
             Tips for Effective Learning
@@ -455,80 +355,9 @@ export default function Study() {
         </div>
       </section>
 
-      {/* Test Yourself Section */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="text-center mb-8">
-          <h2 className="text-3xl font-bold mb-2 text-gray-900 dark:text-white">
-            Test Yourself
-          </h2>
-          <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Check your German level or practice with quick timed tests.
-          </p>
-        </div>
+      {/* FAQ Section */}
 
-        <div className="grid md:grid-cols-2 gap-6">
-          <div className="p-8 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-all">
-            <div className="flex items-center gap-4">
-              <div className="text-4xl">🧠</div>
-              <div>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                  German Language Level Tests
-                </h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400">
-                  Short level-check tests to identify your CEFR level.
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href="/quiz/a1-level-test"
-                className="px-4 py-2 rounded-lg bg-[#5227FF] text-white font-semibold hover:bg-[#4520d4]"
-              >
-                A1 Level Test
-              </a>
-              <a
-                href="/test-your-german-language-level/test-your-german-language-skills"
-                className="px-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-[#5227FF] hover:text-white"
-              >
-                All Level Tests
-              </a>
-            </div>
-          </div>
-
-          <div className="p-8 rounded-2xl bg-gradient-to-br from-[#5227FF]/8 to-[#8A5CFF]/8 border border-[#5227FF]/20 dark:border-[#8A5CFF]/20 shadow-sm hover:shadow-lg transition-all">
-            <div className="flex items-center gap-4">
-              <div className="text-4xl">✍️</div>
-              <div>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                  Practice Tests
-                </h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400">
-                  Timed practice quizzes to build speed and confidence.
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href="/quiz/a1-level-test"
-                className="px-4 py-2 rounded-lg bg-white text-[#5227FF] font-semibold hover:bg-gray-100"
-              >
-                A1 Practice
-              </a>
-              <a
-                href="/quiz/a1-level-test"
-                className="px-4 py-2 rounded-lg bg-white text-[#5227FF] font-semibold hover:bg-gray-100"
-              >
-                Start Random Practice
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Downloadable Resources */}
-      <section className="mx-auto max-w-6xl px-4 py-12">
+      <section className="mx-auto max-w-6xl px-4 py-6">
         <FAQ
           data={studyFaqs}
           title="Course Details"

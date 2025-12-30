@@ -6,49 +6,56 @@ import {
   Mail,
   Phone,
   Clock,
-  Facebook,
-  Instagram,
-  Youtube,
-  MessageCircle,
   Send,
   CheckCircle2,
   Loader2,
 } from "lucide-react";
+import {
+  FaFacebook,
+
+  FaYoutube,
+
+  FaLinkedin,
+  FaWhatsapp,
+} from "react-icons/fa";
 import { GoArrowUpRight } from "react-icons/go";
 import Map from "@/components/ui/PTEMap";
 
 const contactInfo = [
   {
     icon: <MapPin className="w-6 h-6" />,
+    href: "https://share.google/jxvvygGg1LHnOTEaY",
     title: "Location",
     details: ["New Baneshwor, Kathmandu", "Online Classes Worldwide"],
     color: "text-blue-500",
   },
   {
     icon: <Mail className="w-6 h-6" />,
+    href:"mailto:learngermaninnepali@gmail.com",
     title: "Email",
     details: ["info@passtheexcellence.com", "learngermaninnepali@gmail.com"],
     color: "text-purple-500",
   },
   {
     icon: <Phone className="w-6 h-6" />,
+    href:"tel:+9779808699330",
     title: "Phone",
     details: ["+977 9808699330", "+977 9817628971"],
     color: "text-green-500",
   },
   {
     icon: <Clock className="w-6 h-6" />,
+    href:"https://share.google/jxvvygGg1LHnOTEaY",
     title: "Hours",
     details: ["Available Online 24/7", "Office: Mon-Fri 9am-6pm"],
     color: "text-orange-500",
   },
 ];
-
 const socialLinks = [
-  { name: "Facebook", icon: <Facebook className="w-5 h-5" />, href: "#" },
-  { name: "Instagram", icon: <Instagram className="w-5 h-5" />, href: "#" },
-  { name: "YouTube", icon: <Youtube className="w-5 h-5" />, href: "#" },
-  { name: "WhatsApp", icon: <MessageCircle className="w-5 h-5" />, href: "#" },
+  { name: "Facebook", icon: <FaFacebook className="w-5 h-5" />, href: "https://www.facebook.com/passtheexcellencenepal" },
+  { name: "Linkedin", icon: <FaLinkedin className="w-5 h-5" />, href: "https://www.linkedin.com/company/pass-the-excellence/" },
+  { name: "YouTube", icon: <FaYoutube className="w-5 h-5" />, href: "https://www.youtube.com/@LearnGermanInNepali-2024" },
+  { name: "WhatsApp", icon: <FaWhatsapp className="w-5 h-5" />, href: "https://wa.me/+9779808699330" },
 ];
 
 export default function Contact() {
@@ -99,7 +106,10 @@ export default function Contact() {
       <section className="mx-auto max-w-6xl px-4 mb-16">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {contactInfo.map((info, idx) => (
-            <div
+            <a
+              href={info.href}
+              target="_blank"
+              rel="noopener noreferrer"
               key={idx}
               className="group p-8 rounded-lg bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl border-4 dark:border-zinc-800 shadow-[0_8px_30px_rgb(0,0,0,0.1)]  hover:border-[#5227FF]/20 transition-transform duration-300 hover:cursor-pointer"
             >
@@ -124,7 +134,7 @@ export default function Contact() {
                   {detail}
                 </p>
               ))}
-            </div>
+            </a>
           ))}
         </div>
       </section>
@@ -267,7 +277,7 @@ export default function Contact() {
             {/* Visual Map Card */}
             <div className="group relative h-98 rounded-lg overflow-hidden border-2 border-white dark:border-zinc-800 shadow-xl">
               <div className="absolute inset-0 bg-zinc-200 dark:bg-zinc-800 animate-pulse" />
-               <Map />
+              <Map />
             </div>
 
             {/* Social Connect */}
@@ -280,6 +290,8 @@ export default function Contact() {
                   <a
                     key={idx}
                     href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex items-center gap-3 p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-transparent hover:border-[#5227FF]/30 hover:bg-white dark:hover:bg-zinc-800 transition-all group"
                   >
                     <span className="text-zinc-400 group-hover:text-[#5227FF] transition-colors">

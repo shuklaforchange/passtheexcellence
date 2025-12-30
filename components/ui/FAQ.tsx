@@ -28,7 +28,7 @@ export default function FAQ({
   };
 
   return (
-    <section className="bg-white dark:bg-zinc-950 py-20 px-4 transition-colors duration-300">
+    <section className="bg-white dark:bg-zinc-950 py-12 px-4 transition-colors duration-300">
       <div className="max-w-3xl mx-auto">
         {/* Header Section */}
         <div className="text-center mb-12">
