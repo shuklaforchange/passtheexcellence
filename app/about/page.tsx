@@ -12,7 +12,7 @@ const teamMembers = [
   },
   {
     name: "Unish Timsina",
-    role: "Senior Instructor",
+    role: "Senior Instructor, Goethe B2 Certified",
     image: "/unish1.jpg",
     bio: "",
   },
@@ -24,20 +24,20 @@ const teamMembers = [
   },
   {
     name: "Sushant Acharya",
-    role: "Instructor",
+    role: "Instructor, Goethe B2 Certified",
     image: "/sushant1.jpg",
     bio: "",
   },
 
   {
     name: "Shubhechchha Karki",
-    role: "Instructor",
+    role: "Instructor, Goethe B2 Certified",
     image: "/subekshya.jpg",
     bio: "",
   },
   {
     name: "Nirajan Dahal",
-    role: "Instructor",
+    role: "Instructor, Goethe B2 Certified",
     image: "/nirajan.jpeg",
     bio: "",
   },
