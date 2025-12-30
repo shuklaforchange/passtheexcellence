@@ -14,7 +14,7 @@ const CourseData = [
     title: "A1 Blended Intensive Course",
     description:
       "Begin your German learning journey with our A1 Blended Intensive Course, designed for absolute beginners. This course combines online and in-person learning to provide a comprehensive introduction to the German language.",
-    COurseDuration: "4 weeks",
+    COurseDuration: "1.5 months",
     ClassDuration: "1 hours/day, 6 days/week",
     price: "रु 4000",
     demoVdo: "https://youtu.be/l0JC0Agyh3c?si=zTU4tkHaMeKXcMRf",
@@ -25,8 +25,8 @@ const CourseData = [
     title: "A2 Blended Intensive Course",
     description:
       "Continue your German language journey with our A2 Blended Intensive Course, perfect for those who have completed the A1 level. This course focuses on expanding your vocabulary and improving grammar skills.",
-    COurseDuration: "4 weeks",
-    ClassDuration: "2 hours/day, 6 days/week",
+    COurseDuration: "2 months",
+    ClassDuration: "1.5 hours/day, 6 days/week",
     price: "रु 6000",
     demoVdo: "https://youtu.be/Hf0O1mGKFZg?si=99MXWbLT1zrs_Lli",
     popular: false,
@@ -36,8 +36,8 @@ const CourseData = [
     title: "B1 Blended Intensive Course",
     description:
       "Advance your German skills with our B1 Blended Intensive Course, designed for intermediate learners. This course emphasizes practical communication, complex grammar structures, and cultural understanding.",
-    COurseDuration: "8 weeks",
-    ClassDuration: "2 hours/day, 6 days/week",
+    COurseDuration: "2 months",
+    ClassDuration: "1.5 hours/day, 6 days/week",
     price: "रु 8000",
     demoVdo: "https://youtu.be/UY4H0zujVpA?si=7c3WZcvAEeFltmzC",
     popular: false,
@@ -46,9 +46,9 @@ const CourseData = [
     imageSrc: "/1pte.png",
     title: "Personalized Tutoring",
     description:
-      "Advance your German skills with our B1 Blended Intensive Course, designed for intermediate learners. This course emphasizes practical communication, complex grammar structures, and cultural understanding.",
-    COurseDuration: "8 weeks",
-    ClassDuration: "2 hours/day, 6 days/week",
+      "Get tailored German language instruction with our Personalized Tutoring option. Whether you're a beginner or an advanced learner, our one-on-one sessions are customized to meet your specific learning goals and schedule.",
+    COurseDuration: "Custom Duration",
+    ClassDuration: "Custom Schedule",
     price: "रु Custom Pricing",
     demoVdo: "https://youtu.be/UY4H0zujVpA?si=7c3WZcvAEeFltmzC",
     popular: false,
