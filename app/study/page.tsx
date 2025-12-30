@@ -4,6 +4,88 @@ import Link from "next/link";
 import { useState } from "react";
 import { FaBookOpen } from "react-icons/fa";
 import { GoArrowUpRight } from "react-icons/go";
+import FAQ from "@/components/ui/FAQ";
+const studyFaqs = [
+  {
+    no: 1,
+    question: "Can we go to Germany without German language?",
+    answer:
+      "While it is possible to go to Germany without knowing German, it is highly recommended to have at least basic proficiency in the language. Knowing German will greatly enhance your experience, improve your job prospects, and help you integrate into the local community.",
+  },
+  {
+    no: 2,
+    question: "What is the cost to apply for Ausbildung?",
+    answer:
+      "The cost to apply for Ausbildung varies depending on the program and institution. Generally, there may be application fees, language course fees, and other related expenses. It is advisable to check with the specific institution or program for detailed cost information.",
+  },
+  {
+    no: 3,
+    question:
+      "Does PASS The Excellence also help with processing for Ausbildung or study visa?",
+    answer:
+      "No, PASS The Excellence primarily focuses on providing German language classes and related support. For visa processing, it is recommended to consult with authorized visa agencies or immigration consultants.",
+  },
+  {
+    no: 4,
+    question: "Is Ausbildung really free ?",
+    answer:
+      "Yes, Ausbildung programs in Germany are generally tuition-free. However, students may need to cover living expenses, materials, and other costs associated with their training.",
+  },
+  {
+    no: 5,
+    question: "Do we really get paid while doing Ausbildung?",
+    answer:
+      "Yes, students enrolled in Ausbildung programs typically receive a monthly stipend or salary from their training company. The amount varies depending on the industry and region but is intended to help cover living expenses during the training period.",
+  },
+  {
+    no: 6,
+    question: "Can we continue bachelors after Ausbildung?",
+    answer:
+      "Yes, after completing an Ausbildung program, students have the option to pursue further education, including bachelor's degrees. Many universities in Germany recognize the qualifications gained through Ausbildung and may offer pathways for further studies.",
+  },
+  {
+    no: 7,
+    question: "Is Ausbildung equivalent to bachelors ?",
+    answer:
+      "Ausbildung is a vocational training program and is not equivalent to a bachelor's degree. However, it provides practical skills and qualifications that can lead to various career opportunities. Some universities may recognize certain aspects of Ausbildung for credit towards further studies.",
+  },
+  {
+    no: 8,
+    question:
+      "Is Ausbildung recognised in Nepal or other counties except in Germany?",
+    answer:
+      "Ausbildung qualifications are primarily recognized in Germany. However, some countries may acknowledge the skills and experience gained through Ausbildung, especially within the European Union. It is advisable to check with local authorities or educational institutions in Nepal or other countries for specific recognition policies.",
+  },
+  {
+    no: 9,
+    question: "Can we continue bachelors after Ausbildung?",
+    answer:
+      "Yes, after completing an Ausbildung program, students have the option to pursue further education, including bachelor's degrees. Many universities in Germany recognize the qualifications gained through Ausbildung and may offer pathways for further studies.",
+  },
+
+  {
+    no: 10,
+    question:
+      "If after payment, we don't attend any classes, will we get refund ?",
+    answer:
+      "At PASS The Excellence, we have a strict no-refund policy once the payment has been made. We provide demo classes before enrollment to ensure that students are satisfied with the course before making a payment. We encourage students to attend the demo class to make an informed decision about joining our regular paid classes.",
+  },
+
+  {
+    no: 11,
+    question:
+      "Does PASS The Excellence help with securing an ausbildung contract?",
+    answer:
+      "PASS The Excellence primarily focuses on providing German language education and related support. While we do not directly assist with securing Ausbildung contracts, we can offer guidance on the application process and help you improve your language skills to enhance your chances of success.",
+  },
+  {
+    no: 12,
+    question:
+      "Do we need to buy extra book of other educational materials after joining online classes with PASS The Excellence?",
+    answer:
+      "No, when you join online classes with PASS The Excellence, all necessary educational materials and resources are provided as part of the course. There is no need to purchase additional books or materials separately. Our courses are designed to be comprehensive and self-contained to support your learning journey effectively.",
+  },
+];
 
 const studyResources = [
   {
@@ -273,7 +355,7 @@ export default function Study() {
                 </div>
 
                 <div className="w-full py-2.5 rounded-xl flex items-center justify-center font-bold  group-hover:text-[#5227FF] group-hover:translate-x-1 mt-4 transition-all duration-300">
-                  <span >Start Test</span>
+                  <span>Start Test</span>
                   <span className="group-hover:-translate-y-1 group-hover:translate-x-1 ml-2 transition-transform duration-400">
                     <GoArrowUpRight />
                   </span>
@@ -447,38 +529,11 @@ export default function Study() {
 
       {/* Downloadable Resources */}
       <section className="mx-auto max-w-6xl px-4 py-12">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">
-            Free Downloads
-          </h2>
-          <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Download these free resources to study offline and boost your
-            learning.
-          </p>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {downloadables.map((item, idx) => (
-            <div
-              key={idx}
-              className="group flex items-center gap-4 p-5 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 hover:border-[#5227FF] transition-all duration-300 cursor-pointer hover:shadow-lg"
-            >
-              <div className="w-14 h-14 flex-shrink-0 rounded-xl bg-[#5227FF]/10 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform duration-300">
-                {item.icon}
-              </div>
-              <div className="flex-1 min-w-0">
-                <h4 className="font-bold text-gray-900 dark:text-white truncate group-hover:text-[#5227FF] transition-colors">
-                  {item.title}
-                </h4>
-                <p className="text-sm text-gray-500 dark:text-gray-400">
-                  {item.type} • {item.size}
-                </p>
-              </div>
-              <div className="w-10 h-10 rounded-full bg-[#5227FF] text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                ↓
-              </div>
-            </div>
-          ))}
-        </div>
+        <FAQ
+          data={studyFaqs}
+          title="Course Details"
+          description="Find answers to common questions about our online classes."
+        />
       </section>
 
       {/* CTA Section */}
