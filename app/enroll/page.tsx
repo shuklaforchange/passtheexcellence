@@ -24,7 +24,7 @@ const courses = [
     id: "A1",
     title: "A1 Blended Intensive",
     price: "रु 4000",
-    duration: "1 Month",
+    duration: "1.5 Months",
     schedule: "1 hr/day, 6 days/week",
     features: [
       "Basic vocabulary & grammar",
@@ -41,7 +41,7 @@ const courses = [
     id: "A2",
     title: "A2 Blended Intensive",
     price: "रु 6000",
-    duration: "1.5 Months",
+    duration: "2 Months",
     schedule: "1.5 hrs/day, 6 days/week",
     features: [
       "A1 revision",

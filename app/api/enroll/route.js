@@ -3,7 +3,24 @@ import nodemailer from "nodemailer";
 export async function POST(req) {
   try {
     // Read body ONCE
-    const { name, email, message, phone, course, schedule } = await req.json();
+    const body = await req.json();
+    const { name, email, message, phone, course, schedule } = body;
+
+    // =========================
+    // SAVE TO GOOGLE SHEETS
+    // (DO NOT TOUCH — AS REQUESTED)
+    // =========================
+    const res = await fetch(process.env.NEXT_PUBLIC_APPS_SCRIPTS_URL_ENROLL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
+      redirect: "follow",
+    });
+
+    const text = await res.text();
+    console.log("APPS SCRIPT RESPONSE:", res.status, text);
 
     // Setup SMTP transporter (matches your env vars)
     const transporter = nodemailer.createTransport({

@@ -23,7 +23,7 @@ export async function POST(req) {
     // SAVE TO GOOGLE SHEETS
     // (DO NOT TOUCH — AS REQUESTED)
     // =========================
-    const res = await fetch(process.env.NEXT_PUBLIC_APPS_SCRIPTS_URL, {
+    const res = await fetch(process.env.NEXT_PUBLIC_APPS_SCRIPTS_URL_CONTACT, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
