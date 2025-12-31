@@ -93,7 +93,7 @@ const allCourses = [
     price: "Custom pricing",
     features: [
       "Personalized sessions",
-      "Flexible scheduling",
+      "Flexible schedule",
       "Custom curriculum",
       "Intensive practice",
     ],

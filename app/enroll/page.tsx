@@ -80,7 +80,12 @@ const courses = [
     price: "रु Custom",
     duration: "Flexible",
     schedule: "Flexible",
-    features: ["G", "Custom Curriculum", "Flexible Timing"],
+    features: [
+      "Personalized sessions",
+      "Flexible schedule",
+      "Custom curriculum",
+      "Intensive practice",
+    ],
     color: "from-orange-400 to-red-500",
     bg: "bg-orange-500/10",
     border: "border-orange-200 dark:border-orange-800",
