@@ -2,326 +2,206 @@ import GermanQuiz from "@/components/ui/QuizComponent";
 
 const practiceQuiz3 = [
   {
-    id: 26,
-
-    question:
-      "Maria möchte einen neuen Mantel kaufen; _____ Mantel ist nicht mehr modern.",
-
-    options: ["seiner", "sein", "ihrer", "ihr"],
-
-    correctAnswer: 3,
-
-    level: "A2",
-  },
-
-  {
-    id: 27,
-
-    question: "Wie groß ist die _____ zwischen Hamburg und Berlin?",
-
-    options: ["Weite", "Ferne", "Entfernung", "Distanzierung"],
-
-    correctAnswer: 2,
-
-    level: "B1",
-  },
-
-  {
-    id: 28,
-
-    question: "Peter isst _____ Apfel.",
-
-    options: ["einen", "ein", "eine", "eins"],
-
-    correctAnswer: 0,
-
-    level: "A1",
-  },
-
-  {
-    id: 29,
-
-    question: "Kann ich _____ helfen?",
-
-    options: ["dein", "du", "dich", "dir"],
-
-    correctAnswer: 3,
-
-    level: "A1",
-  },
-
-  {
-    id: 30,
-
-    question: "_____ mir bitte ein Glas Wasser!",
-
-    options: ["Gib", "Geb", "Gebst", "Gibst"],
-
-    correctAnswer: 0,
-
-    level: "A1",
-  },
-
-  {
-    id: 31,
-
-    question: "_____ komme morgen nicht.",
-
-    options: ["Wir", "Du", "Sie", "Ich"],
-
-    correctAnswer: 3,
-
-    level: "A1",
-  },
-
-  {
-    id: 32,
-
-    question: "Dieses schlechte Wetter ist typisch _____ Hamburg.",
-
-    options: ["bei", "bis", "nach", "für"],
-
-    correctAnswer: 3,
-
-    level: "A2",
-  },
-
-  {
-    id: 33,
-
-    question:
-      "Dank ... Zusammenarbeit haben wir das Projekt schnell und erfolgreich abgeschlossen.",
-
-    options: ["unserer guten", "unserer guter", "unser guten", "unser guter"],
-
-    correctAnswer: 0,
-
-    level: "B2",
-  },
-
-  {
-    id: 34,
-
-    question:
-      "Du _____ an seiner Stelle die Rechnung natürlich sofort bezahlt.",
-
-    options: ["hast", "hattest", "hättest", "habst"],
-
-    correctAnswer: 2,
-
-    level: "B2",
-  },
-
-  {
-    id: 35,
-
-    question: "Gestern sind wir ins Theater _____.",
-
-    options: ["gesehen", "gewesen", "geblieben", "gegangen"],
-
-    correctAnswer: 3,
-
-    level: "A2",
-  },
-
-  {
-    id: 36,
-
-    question: "A: Haben Sie noch Orangen? B: Ja, wir haben _____ .",
-
-    options: ["keine", "welche", "was", "eins"],
-
+    id: 51,
+    question: "Jeder Mensch ist verantwortlich _____ das, was er macht.",
+    options: ["mit", "für", "auf", "durch"],
     correctAnswer: 1,
-
-    level: "B1",
-  },
-
-  {
-    id: 37,
-
-    question: "Am nächsten Tag _____ sie ins Kino.",
-
-    options: ["ging", "hat gegangen", "gingte", "gehte"],
-
-    correctAnswer: 0,
-
     level: "A2",
   },
-
   {
-    id: 38,
-
-    question: "Das sind Leute, _____ man gern zusammen ist.",
-
-    options: ["mit den", "mit denen", "mit diesen", "so dass"],
-
-    correctAnswer: 1,
-
-    level: "B1",
-  },
-
-  {
-    id: 39,
-
-    question: "_____ Leute können nur über Bier und Fußball reden.",
-
-    options: ["Alles", "Manche", "Manchmal", "Jede"],
-
-    correctAnswer: 1,
-
-    level: "B1",
-  },
-
-  {
-    id: 40,
-
-    question: "Er ist ärgerlich, _____ .",
-
+    id: 52,
+    question: "Unser Fußballspiel haben wir wegen _____ verschoben.",
     options: [
-      "weil Manfred zu spät gekommen ist.",
-      "weil Manfred ist zu spät gekommen.",
-      "nämlich Manfred zu spät gekommen ist.",
-      "weil ist Manfred zu spät gekommen.",
+      "des schlechtes Wetter",
+      "des schlechten Wetters",
+      "des schlechte Wetters",
+      "des schlechtes Wetter",
     ],
-
-    correctAnswer: 0,
-
-    level: "B1",
-  },
-
-  {
-    id: 41,
-
-    question: "Gestern _____ sie im Schwimmbad.",
-
-    options: ["blieb", "bleib", "ist geblieben", "blieben"],
-
-    correctAnswer: 3,
-
+    correctAnswer: 1,
     level: "A2",
   },
-
   {
-    id: 42,
-
-    question:
-      "Auf dem Tisch liegt mein Wörterbuch. Kannst du _____ bitte mal bringen?",
-
-    options: ["mir es", "mir das", "mir", "es mir"],
-
+    id: 53,
+    question: "Das hier ist _____ Buch!",
+    options: ["Anna", "von Anna", "Anna's", "Annas"],
     correctAnswer: 3,
-
-    level: "B1",
+    level: "A1",
   },
-
   {
-    id: 43,
-
+    id: 54,
+    question: "Von _____ Geld will ich einen guten Computer kaufen.",
+    options: [
+      "den gesparten",
+      "dem gesparten",
+      "das gespartes",
+      "des gesparte",
+    ],
+    correctAnswer: 1,
+    level: "A2",
+  },
+  {
+    id: 55,
+    question: "Das 1975 _____ Buch wurde ein Bestseller.",
+    options: ["geschrieben", "schreibende", "geschriebene", "geschriebende"],
+    correctAnswer: 2,
+    level: "A2",
+  },
+  {
+    id: 56,
+    question:
+      "Er ist in die Stadt gefahren, _____ zu sagen, wann er wiederkommt.",
+    options: ["ohne", "und nicht", "ohne zu", "nicht"],
+    correctAnswer: 2,
+    level: "A2",
+  },
+  {
+    id: 57,
+    question: "Ich wasche _____ die Hände.",
+    options: ["mir", "mich", "meines", "meine"],
+    correctAnswer: 0,
+    level: "A1",
+  },
+  {
+    id: 58,
+    question: "Wo ist _____ Auto?",
+    options: ["mein", "meiner", "meine", "meinen"],
+    correctAnswer: 0,
+    level: "A1",
+  },
+  {
+    id: 59,
     question: "_____",
-
     options: [
-      "Nimmst du den Bus oder fahrst du mit dem Taxi?",
-      "Nehmst du den Bus oder fahrst du mit dem Taxi?",
-      "Nehmst du den Bus oder fährst du mit dem Taxi?",
-      "Nimmst du den Bus oder fährst du mit dem Taxi?",
+      "Hat er mitgegangen oder hat er zu Hause geblieben?",
+      "Ist er mitgegangen oder ist er zu Hause geblieben?",
+      "Hat er mitgegangen oder ist er zu Hause geblieben?",
+      "Ist er mitgegangen oder hat er zu Hause geblieben?",
     ],
-
-    correctAnswer: 3,
-
-    level: "A2",
-  },
-
-  {
-    id: 44,
-
-    question: "German macht Überstunden, _____ .",
-
-    options: [
-      "für seine Frau einen Brillantring kaufen.",
-      "um seiner Frau einen Brillantring zu kaufen können.",
-      "damit er seiner Frau einen Brillantring kaufen kann.",
-      "damit er seiner Frau einen Brillantring kauft.",
-    ],
-
-    correctAnswer: 2,
-
-    level: "B2",
-  },
-
-  {
-    id: 45,
-
-    question: "Gestern _____ ich dich besuchen, aber du warst nicht da.",
-
-    options: ["durfte", "wollte", "konnte", "musste"],
-
     correctAnswer: 1,
-
-    level: "A2",
-  },
-
-  {
-    id: 46,
-
-    question: "Sie kommt _____ .",
-
-    options: ["keine", "kein", "nicht", "nein"],
-
-    correctAnswer: 2,
-
     level: "A1",
   },
-
   {
-    id: 47,
-
-    question: "Susanne und Peter helfen _____ gegenseitig.",
-
-    options: ["ihr", "ihnen", "sich", "ihm"],
-
-    correctAnswer: 2,
-
-    level: "B1",
+    id: 60,
+    question: "Ich bin am 13. September _____ Hamburg gekommen.",
+    options: ["bei", "nach", "in", "zu"],
+    correctAnswer: 1,
+    level: "A1",
   },
-
   {
-    id: 48,
-
-    question: "Heute ist Sonntag. Heute _____ ich nicht arbeiten.",
-
-    options: ["muss", "soll", "kann", "darf"],
-
-    correctAnswer: 0,
-
+    id: 61,
+    question:
+      "Ich kaufe einen Blumenstrauß für meine Freundin und schenke _____ .",
+    options: ["den ihr", "ihn ihr", "ihr", "es sie"],
+    correctAnswer: 1,
     level: "A2",
   },
-
   {
-    id: 49,
-
-    question: "Das hättest du früher sagen _____ .",
-
-    options: ["musste", "gemusst", "gemüssen", "müssen"],
-
-    correctAnswer: 3,
-
-    level: "B2",
+    id: 62,
+    question: "Der Mann, _____ ich gestern getroffen habe, sitzt im Café.",
+    options: ["den", "der", "er", "dem"],
+    correctAnswer: 0,
+    level: "A2",
   },
-
   {
-    id: 50,
-
-    question: "Gestern habe ich im Kino _____ Film gesehen.",
-
+    id: 63,
+    question: "Frau Schröder _____ ein Auto ausleihen.",
+    options: ["würde gern", "wurde", "worde gern", "wurde gern"],
+    correctAnswer: 0,
+    level: "A1",
+  },
+  {
+    id: 64,
+    question: "Diesen Wein kann man nur _____ verwenden.",
+    options: ["um zu kochen", "zu kochen", "für kochen", "zum Kochen"],
+    correctAnswer: 3,
+    level: "A1",
+  },
+  {
+    id: 65,
+    question:
+      "In einer so schönen Stadt _____ Hamburg möchte jeder gerne leben!",
+    options: ["wie", "als", "so", "ebenso wie"],
+    correctAnswer: 0,
+    level: "A1",
+  },
+  {
+    id: 66,
+    question: "Wenn ich im Lotto gewinnen würde, _____ ich ein Schloss kaufen!",
+    options: ["würde", "wurde", "wünsche", "sollte"],
+    correctAnswer: 0,
+    level: "A2",
+  },
+  {
+    id: 67,
+    question: "Ich habe in der Zeitung gelesen, _____ .",
     options: [
-      "ein interessante",
-      "den interessant",
-      "einen interessanten",
-      "interessanten",
+      "dass Sie ein Zimmer vermieten",
+      "dass vermieten Sie ein Zimmer",
+      "dass ein Zimmer vermieten Sie",
+      "dass Sie vermieten ein Zimmer",
     ],
-
+    correctAnswer: 0,
+    level: "A2",
+  },
+  {
+    id: 68,
+    question: "Berlin ist _____ als Hamburg.",
+    options: ["groß", "größer", "großer", "mehr groß"],
+    correctAnswer: 1,
+    level: "A1",
+  },
+  {
+    id: 69,
+    question: "Wollen Sie _____ Ausland fahren?",
+    options: ["im", "ins", "nach", "in"],
+    correctAnswer: 1,
+    level: "A1",
+  },
+  {
+    id: 70,
+    question: "Ich sehe das Flugzeug _____ fliegen.",
+    options: ["-", "zu", "am", "neben"],
+    correctAnswer: 0,
+    level: "A1",
+  },
+  {
+    id: 71,
+    question: "Ich gehe noch einkaufen, _____ ich zur U-Bahn gehe.",
+    options: ["als", "bei", "bevor", "nach"],
     correctAnswer: 2,
-
+    level: "A1",
+  },
+  {
+    id: 72,
+    question: "Er muss sich heute _____ seine kranke Tochter kümmern.",
+    options: ["um", "-", "über", "an"],
+    correctAnswer: 0,
+    level: "A1",
+  },
+  {
+    id: 73,
+    question: "Ich gebe _____ Jungen _____ Buch.",
+    options: ["die - das", "die - den", "dem - das", "die - den"],
+    correctAnswer: 2,
+    level: "A2",
+  },
+  {
+    id: 74,
+    question: "Die Mutter tut so, als ob sie alles alleine schaffen _____ .",
+    options: ["können", "konnte", "könnte", "kannst"],
+    correctAnswer: 2,
+    level: "A2",
+  },
+  {
+    id: 75,
+    question: "Was hat die gleiche Bedeutung?",
+    options: [
+      "Beim Rauchen surft Robert immer im Internet.",
+      "Beim Internet rauchen surft Robert.",
+      "Wenn Robert raucht, surft er im Internet.",
+      "Beim Surfen im Internet raucht Robert.",
+    ],
+    correctAnswer: 2,
     level: "A2",
   },
 ];
