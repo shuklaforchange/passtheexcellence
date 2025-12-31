@@ -2,7 +2,6 @@
 
 import GermanQuiz from "@/components/ui/QuizComponent";
 
-
 const germanQuizB1 = [
   {
     id: 1,
@@ -215,8 +214,6 @@ const germanQuizB1 = [
     level: "B1",
   },
 ];
-
-
 
 export default function GermanTestPage() {
   const quizTitle = "A1 Level German Test";

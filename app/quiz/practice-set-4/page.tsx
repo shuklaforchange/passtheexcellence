@@ -2,327 +2,210 @@ import GermanQuiz from "@/components/ui/QuizComponent";
 
 const practiceQuiz4 = [
   {
-    id: 26,
-
-    question:
-      "Maria möchte einen neuen Mantel kaufen; _____ Mantel ist nicht mehr modern.",
-
-    options: ["seiner", "sein", "ihrer", "ihr"],
-
-    correctAnswer: 3,
-
-    level: "A2",
-  },
-
-  {
-    id: 27,
-
-    question: "Wie groß ist die _____ zwischen Hamburg und Berlin?",
-
-    options: ["Weite", "Ferne", "Entfernung", "Distanzierung"],
-
+    id: 76,
+    question: "Das Haus _____ gestern sehr gut gebaut.",
+    options: ["wird", "seid", "wurde", "wurd"],
     correctAnswer: 2,
-
-    level: "B1",
-  },
-
-  {
-    id: 28,
-
-    question: "Peter isst _____ Apfel.",
-
-    options: ["einen", "ein", "eine", "eins"],
-
-    correctAnswer: 0,
-
-    level: "A1",
-  },
-
-  {
-    id: 29,
-
-    question: "Kann ich _____ helfen?",
-
-    options: ["dein", "du", "dich", "dir"],
-
-    correctAnswer: 3,
-
-    level: "A1",
-  },
-
-  {
-    id: 30,
-
-    question: "_____ mir bitte ein Glas Wasser!",
-
-    options: ["Gib", "Geb", "Gebst", "Gibst"],
-
-    correctAnswer: 0,
-
-    level: "A1",
-  },
-
-  {
-    id: 31,
-
-    question: "_____ komme morgen nicht.",
-
-    options: ["Wir", "Du", "Sie", "Ich"],
-
-    correctAnswer: 3,
-
-    level: "A1",
-  },
-
-  {
-    id: 32,
-
-    question: "Dieses schlechte Wetter ist typisch _____ Hamburg.",
-
-    options: ["bei", "bis", "nach", "für"],
-
-    correctAnswer: 3,
-
     level: "A2",
   },
-
   {
-    id: 33,
-
-    question:
-      "Dank ... Zusammenarbeit haben wir das Projekt schnell und erfolgreich abgeschlossen.",
-
-    options: ["unserer guten", "unserer guter", "unser guten", "unser guter"],
-
-    correctAnswer: 0,
-
-    level: "B2",
-  },
-
-  {
-    id: 34,
-
-    question:
-      "Du _____ an seiner Stelle die Rechnung natürlich sofort bezahlt.",
-
-    options: ["hast", "hattest", "hättest", "habst"],
-
-    correctAnswer: 2,
-
-    level: "B2",
-  },
-
-  {
-    id: 35,
-
-    question: "Gestern sind wir ins Theater _____.",
-
-    options: ["gesehen", "gewesen", "geblieben", "gegangen"],
-
-    correctAnswer: 3,
-
-    level: "A2",
-  },
-
-  {
-    id: 36,
-
-    question: "A: Haben Sie noch Orangen? B: Ja, wir haben _____ .",
-
-    options: ["keine", "welche", "was", "eins"],
-
-    correctAnswer: 1,
-
-    level: "B1",
-  },
-
-  {
-    id: 37,
-
-    question: "Am nächsten Tag _____ sie ins Kino.",
-
-    options: ["ging", "hat gegangen", "gingte", "gehte"],
-
-    correctAnswer: 0,
-
-    level: "A2",
-  },
-
-  {
-    id: 38,
-
-    question: "Das sind Leute, _____ man gern zusammen ist.",
-
-    options: ["mit den", "mit denen", "mit diesen", "so dass"],
-
-    correctAnswer: 1,
-
-    level: "B1",
-  },
-
-  {
-    id: 39,
-
-    question: "_____ Leute können nur über Bier und Fußball reden.",
-
-    options: ["Alles", "Manche", "Manchmal", "Jede"],
-
-    correctAnswer: 1,
-
-    level: "B1",
-  },
-
-  {
-    id: 40,
-
-    question: "Er ist ärgerlich, _____ .",
-
+    id: 77,
+    question: "Welches Satzende ist richtig?",
     options: [
-      "weil Manfred zu spät gekommen ist.",
-      "weil Manfred ist zu spät gekommen.",
-      "nämlich Manfred zu spät gekommen ist.",
-      "weil ist Manfred zu spät gekommen.",
+      "Petra kommt total stressig nach Hause.",
+      "Petra kommt total stressiert nach Hause.",
+      "Petra kommt total stressend nach Hause.",
+      "Petra kommt total gestresst nach Hause.",
     ],
-
-    correctAnswer: 0,
-
-    level: "B1",
-  },
-
-  {
-    id: 41,
-
-    question: "Gestern _____ sie im Schwimmbad.",
-
-    options: ["blieb", "bleib", "ist geblieben", "blieben"],
-
     correctAnswer: 3,
-
-    level: "A2",
-  },
-
-  {
-    id: 42,
-
-    question:
-      "Auf dem Tisch liegt mein Wörterbuch. Kannst du _____ bitte mal bringen?",
-
-    options: ["mir es", "mir das", "mir", "es mir"],
-
-    correctAnswer: 3,
-
-    level: "B1",
-  },
-
-  {
-    id: 43,
-
-    question: "_____",
-
-    options: [
-      "Nimmst du den Bus oder fahrst du mit dem Taxi?",
-      "Nehmst du den Bus oder fahrst du mit dem Taxi?",
-      "Nehmst du den Bus oder fährst du mit dem Taxi?",
-      "Nimmst du den Bus oder fährst du mit dem Taxi?",
-    ],
-
-    correctAnswer: 3,
-
-    level: "A2",
-  },
-
-  {
-    id: 44,
-
-    question: "German macht Überstunden, _____ .",
-
-    options: [
-      "für seine Frau einen Brillantring kaufen.",
-      "um seiner Frau einen Brillantring zu kaufen können.",
-      "damit er seiner Frau einen Brillantring kaufen kann.",
-      "damit er seiner Frau einen Brillantring kauft.",
-    ],
-
-    correctAnswer: 2,
-
-    level: "B2",
-  },
-
-  {
-    id: 45,
-
-    question: "Gestern _____ ich dich besuchen, aber du warst nicht da.",
-
-    options: ["durfte", "wollte", "konnte", "musste"],
-
-    correctAnswer: 1,
-
-    level: "A2",
-  },
-
-  {
-    id: 46,
-
-    question: "Sie kommt _____ .",
-
-    options: ["keine", "kein", "nicht", "nein"],
-
-    correctAnswer: 2,
-
     level: "A1",
   },
-
   {
-    id: 47,
-
-    question: "Susanne und Peter helfen _____ gegenseitig.",
-
-    options: ["ihr", "ihnen", "sich", "ihm"],
-
-    correctAnswer: 2,
-
-    level: "B1",
-  },
-
-  {
-    id: 48,
-
-    question: "Heute ist Sonntag. Heute _____ ich nicht arbeiten.",
-
-    options: ["muss", "soll", "kann", "darf"],
-
-    correctAnswer: 0,
-
-    level: "A2",
-  },
-
-  {
-    id: 49,
-
-    question: "Das hättest du früher sagen _____ .",
-
-    options: ["musste", "gemusst", "gemüssen", "müssen"],
-
-    correctAnswer: 3,
-
-    level: "B2",
-  },
-
-  {
-    id: 50,
-
-    question: "Gestern habe ich im Kino _____ Film gesehen.",
-
+    id: 78,
+    question: "Hast du das Buch schon gesehen?",
     options: [
-      "ein interessante",
-      "den interessant",
-      "einen interessanten",
-      "interessanten",
+      "Ja, jegliche Bücher gibt es jetzt überall.",
+      "Ja, manche Bücher gibt es jetzt überall.",
+      "Ja, welche Bücher gibt es jetzt überall.",
+      "Ja, solche Bücher gibt es jetzt überall.",
     ],
-
-    correctAnswer: 2,
-
+    correctAnswer: 3,
     level: "A2",
+  },
+  {
+    id: 79,
+    question: "Welcher Satz ist richtig?",
+    options: [
+      "In der Firma wird oft diskutieren.",
+      "In der Firma wird oft diskutiert.",
+      "In der Firma wurd oft diskutiert.",
+      "In der Firma wird oft diskutieren wurde.",
+    ],
+    correctAnswer: 1,
+    level: "A2",
+  },
+  {
+    id: 80,
+    question:
+      "Welcher Satz hat die gleiche Bedeutung: Ich habe die Fähigkeit zu fliegen.",
+    options: [
+      "Ich könnte fliegen.",
+      "Ich kann fliegen.",
+      "Ich muss fliegen.",
+      "Ich kann fliegen müssen.",
+    ],
+    correctAnswer: 1,
+    level: "A2",
+  },
+  {
+    id: 81,
+    question: "Ich interessiere mich _____ Musik.",
+    options: ["für", "an", "über", "mit"],
+    correctAnswer: 0,
+    level: "A1",
+  },
+  {
+    id: 82,
+    question: "Er wartet schon lange _____ den Bus.",
+    options: ["für", "auf", "mit", "an"],
+    correctAnswer: 1,
+    level: "A1",
+  },
+  {
+    id: 83,
+    question: "Sie spricht besser Deutsch _____ Englisch.",
+    options: ["wie", "als", "so", "denn"],
+    correctAnswer: 1,
+    level: "A1",
+  },
+  {
+    id: 84,
+    question: "Ich bleibe zu Hause, _____ es regnet.",
+    options: ["weil", "damit", "obwohl", "sonst"],
+    correctAnswer: 0,
+    level: "A1",
+  },
+  {
+    id: 85,
+    question: "Das ist der Mann, _____ ich gestern getroffen habe.",
+    options: ["den", "dem", "der", "dessen"],
+    correctAnswer: 0,
+    level: "A2",
+  },
+  {
+    id: 86,
+    question: "Ich freue mich _____ deinen Besuch.",
+    options: ["auf", "über", "für", "mit"],
+    correctAnswer: 0,
+    level: "A1",
+  },
+  {
+    id: 87,
+    question: "Er hat Angst, _____ er die Prüfung nicht besteht.",
+    options: ["dass", "ob", "weil", "wenn"],
+    correctAnswer: 0,
+    level: "A2",
+  },
+  {
+    id: 88,
+    question: "Kannst du mir bitte _____ helfen?",
+    options: ["etwas", "etwa", "irgend", "nichts"],
+    correctAnswer: 0,
+    level: "A1",
+  },
+  {
+    id: 89,
+    question: "Wir haben _____ Zeit für eine Pause.",
+    options: ["kein", "keine", "nicht", "nichts"],
+    correctAnswer: 1,
+    level: "A1",
+  },
+  {
+    id: 90,
+    question: "Er kommt heute _____ später.",
+    options: [
+      "ein bisschen",
+      "ein bisschenes",
+      "ein bisschenem",
+      "ein bisserl",
+    ],
+    correctAnswer: 0,
+    level: "A1",
+  },
+  {
+    id: 91,
+    question: "Ich habe keine Lust, _____ auszugehen.",
+    options: ["heute", "jetzt", "dann", "noch"],
+    correctAnswer: 0,
+    level: "A1",
+  },
+  {
+    id: 92,
+    question: "Wir fahren morgen _____ Zug.",
+    options: ["mit dem", "mit den", "bei dem", "auf den"],
+    correctAnswer: 0,
+    level: "A1",
+  },
+  {
+    id: 93,
+    question: "Er arbeitet, _____ seine Familie zu unterstützen.",
+    options: ["um", "damit", "weil", "dass"],
+    correctAnswer: 0,
+    level: "A2",
+  },
+  {
+    id: 94,
+    question: "Sie hat das Essen _____ vorbereitet.",
+    options: ["selbst", "selber", "eigen", "eigenen"],
+    correctAnswer: 0,
+    level: "A1",
+  },
+  {
+    id: 95,
+    question: "Ich kann heute nicht kommen, _____ ich krank bin.",
+    options: ["weil", "damit", "obwohl", "sonst"],
+    correctAnswer: 0,
+    level: "A1",
+  },
+  {
+    id: 96,
+    question: "Er liest ein Buch, _____ sehr interessant ist.",
+    options: ["der", "das", "den", "dem"],
+    correctAnswer: 1,
+    level: "A1",
+  },
+  {
+    id: 97,
+    question: "Wir bleiben hier, _____ es dunkel wird.",
+    options: ["bis", "wenn", "nachdem", "während"],
+    correctAnswer: 0,
+    level: "A1",
+  },
+  {
+    id: 98,
+    question: "Ich habe das Auto _____ repariert.",
+    options: ["selbst", "selber", "eigen", "eigenen"],
+    correctAnswer: 0,
+    level: "A1",
+  },
+  {
+    id: 99,
+    question: "Er spricht so leise, _____ man ihn kaum hört.",
+    options: ["dass", "weil", "obwohl", "wenn"],
+    correctAnswer: 0,
+    level: "A2",
+  },
+  {
+    id: 100,
+    question: "Welcher Satz ist richtig?",
+    options: [
+      "Ich habe gestern viel gelernt.",
+      "Ich bin gestern viel gelernt.",
+      "Ich habe gestern viel lernen.",
+      "Ich bin gestern viel lernen.",
+    ],
+    correctAnswer: 0,
+    level: "A1",
   },
 ];
 
