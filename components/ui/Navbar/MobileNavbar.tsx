@@ -41,7 +41,7 @@ export default function MobileNavbar() {
       date: "Dec 29, 2025",
       title: "A1 Demo Class",
       description:
-        "Join our German A1 demo class at 6pm on Dec 29, 2025, to experience our teaching style and curriculum. Our can pay and join our paid classes after the demo.",
+        "Join our German A1 demo class at 6pm on Dec 29, 2025, to experience our teaching style and curriculum. You can pay and join our paid classes after the demo.",
     },
     {
       id: 2,
