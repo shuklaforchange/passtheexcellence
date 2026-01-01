@@ -152,7 +152,7 @@ const studyFaqs = [
 // ];
 const practiceTests = [
   {
-    title: "A1 Mock Exam",
+    title: "A1 Level Test",
     level: "Beginner",
     duration: "30 min",
     link: "/quiz/a1-level-test",

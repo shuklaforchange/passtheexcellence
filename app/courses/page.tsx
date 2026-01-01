@@ -341,7 +341,7 @@ export default function Courses() {
                       href="/enroll"
                       className="flex-1 py-3.5 px-3 bg-gradient-to-r from-[#5227FF] to-purple-600 text-white font-semibold rounded-xl shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 group/btn"
                     >
-                      Enroll Now
+                      Enroll
                       <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                     </Link>
                     <button
