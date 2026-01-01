@@ -21,21 +21,21 @@ export default function DesktopNavbar() {
       date: "Dec 29, 2025",
       title: "A1 Demo Class",
       description:
-        "Join our German A1 demo class at 6pm on Dec 29, 2025, to experience our teaching style and curriculum. Our can pay and join our paid classes after the demo.",
+        "Join our German A1 demo class at 6pm on Dec 29, 2025, to experience our teaching style and curriculum. You can pay and join our paid classes after the demo.",
     },
     {
       id: 2,
       date: "Dec 29, 2025",
       title: "A2 12th Batch Classes starting!",
       description:
-        "We had conducted the demo class for our 12th German A2 classes, More than 25+ students have already enrolled for the classes and the paid classes are starting from today evening.",
+        "We had conducted the demo class for our 12th German A2 classes recently, More than 25+ students have already enrolled for the classes and the paid classes are starting from today evening.",
     },
     {
       id: 3,
       date: "Jan 1, 2026",
       title: "PASS THE EXCELLENCE is Live!",
       description:
-        "Our website is now live on passtheexcellence.com. Explore our courses and enroll today to start your learning journey with us.",
+        "Our website is now live on passtheexcellence.com. Explore our courses and enroll today to start your learning journey with us. Happy New Year 2026!",
     },
     {
       id: 4,

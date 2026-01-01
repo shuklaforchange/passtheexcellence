@@ -139,7 +139,7 @@ export default function Footer() {
                       href="mailto:learngermaninnepali@gmail.com"
                       className="text-xs text-gray-600 dark:text-gray-400 hover:text-[#5227FF]"
                     >
-                      LearnGermanInNepali@gmail.com
+                      passtheexcellence75@gmail.com
                     </a>
                   </div>
                 </li>

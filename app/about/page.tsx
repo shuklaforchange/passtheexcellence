@@ -3,7 +3,7 @@
 import Image from "next/image"
 import MissionVision from "@/components/ui/MiVi";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiCheck, FiPlay, FiX } from "react-icons/fi";
+import { FiPlay, FiX } from "react-icons/fi";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +13,7 @@ const teamMembers = [
     role: "Founder",
     certification: "Goethe B2 Certified",
     image: "/purushottam1.jpg",
-    bio: "Purushottam Shukla is Nepalsese Entrepreneur who loves to share his ideas and help people through his innovative solutions.",
+    bio: "Purushottam Shukla is Nepalese Entrepreneur who loves to share his ideas and help people through his innovative solutions.",
     demoVdo: "",
   },
   {
@@ -50,7 +50,7 @@ const teamMembers = [
     role: "Instructor",
     certification: "Goethe B2 Certified",
     image: "/nirajan1.jpeg",
-    demoVdo: "https://youtu.be/U39CChS-bcQ?si=4jNsSDo_VRkkrHnI",
+    demoVdo: "https://youtu.be/toIbOIL4iCc?si=QXyJiqBCU0hFqMO8",
   },
 ];
 
