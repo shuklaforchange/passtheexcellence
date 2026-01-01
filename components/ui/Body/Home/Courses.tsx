@@ -17,7 +17,7 @@ const CourseData = [
     COurseDuration: "1.5 months",
     ClassDuration: "1 hours/day, 6 days/week",
     price: "रु 4000",
-    demoVdo: "https://youtu.be/l0JC0Agyh3c?si=zTU4tkHaMeKXcMRf",
+    demoVdo: "https://youtu.be/soy-CG4-WHQ?si=D4FMqBtAnZXlrprn",
     popular: true,
   },
   {
@@ -28,7 +28,7 @@ const CourseData = [
     COurseDuration: "2 months",
     ClassDuration: "1.5 hours/day, 6 days/week",
     price: "रु 6000",
-    demoVdo: "https://youtu.be/Hf0O1mGKFZg?si=99MXWbLT1zrs_Lli",
+    demoVdo: "https://youtu.be/WjK3SgxS3mY?si=oZCL9IxwxVqgaN9_",
     popular: false,
   },
   {
@@ -39,7 +39,7 @@ const CourseData = [
     COurseDuration: "2 months",
     ClassDuration: "1.5 hours/day, 6 days/week",
     price: "रु 8000",
-    demoVdo: "https://youtu.be/UY4H0zujVpA?si=7c3WZcvAEeFltmzC",
+    demoVdo: "https://youtu.be/U39CChS-bcQ?si=4jNsSDo_VRkkrHnI",
     popular: false,
   },
   {
@@ -144,7 +144,7 @@ export default function CourseCards() {
                     : "bg-gray-200 dark:bg-gray-800"
                 )}
               >
-                <div className="flex flex-col h-full w-full rounded-[22px] bg-white dark:bg-gray-900 p-6 relative overflow-hidden">
+                <div className="flex flex-col h-full w-full rounded-[20px] bg-white dark:bg-gray-900 p-6 relative overflow-hidden">
                   {/* Badge */}
                   {course.popular && (
                     <div className="absolute top-0 right-0 bg-[#5227FF] text-white text-xs font-bold px-3 py-1 rounded-bl-xl">
@@ -264,7 +264,7 @@ export default function CourseCards() {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="relative w-full max-w-4xl bg-black rounded-2xl overflow-hidden shadow-2xl border border-white/10"
+              className="relative w-full max-w-4xl bg-black rounded-2xl overflow-hidden shadow-2xl border-1 border-white/10"
               onClick={(e) => e.stopPropagation()}
             >
               <button

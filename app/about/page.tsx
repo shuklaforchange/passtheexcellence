@@ -2,44 +2,55 @@
 
 import Image from "next/image"
 import MissionVision from "@/components/ui/MiVi";
+import { motion, AnimatePresence } from "framer-motion";
+import { FiCheck, FiPlay, FiX } from "react-icons/fi";
+import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
 
 const teamMembers = [
   {
     name: "Purushottam Shukla",
     role: "Founder",
+    certification: "Goethe B2 Certified",
     image: "/purushottam1.jpg",
-    bio: "Purushottam Shukla is Nepalsese Entrepreneur who loves to share his ideas and help people through his innovative solutions(Goethe B2 certified) ",
+    bio: "Purushottam Shukla is Nepalsese Entrepreneur who loves to share his ideas and help people through his innovative solutions.",
+    demoVdo: "",
   },
   {
     name: "Unish Timsina",
-    role: "Senior Instructor, Goethe B2 Certified",
+    role: "Senior Instructor",
+    certification: "Goethe B2 Certified",
     image: "/unish1.jpg",
-    bio: "",
+    demoVdo: "https://youtu.be/U39CChS-bcQ?si=4jNsSDo_VRkkrHnI",
   },
   {
     name: "Aarushi Singh",
-    role: "Senior Instructor, Goethe B2 Certified",
+    role: "Senior Instructor",
+    certification: "Goethe B2 Certified",
     image: "/aarushi1.jpg",
-    bio: "",
+    demoVdo: "https://youtu.be/4C-8WMIxsUQ?si=31neVJXYhHdSzOVz",
   },
   {
     name: "Sushant Acharya",
-    role: "Instructor, Goethe B2 Certified",
+    role: "Instructor",
+    certification: "Goethe B2 Certified",
     image: "/sushant1.jpg",
-    bio: "",
+    demoVdo: "https://youtu.be/k3cPtcP6Kq4?si=-eVUa6CLjzUrJrXF",
   },
 
   {
     name: "Shubhechchha Karki",
-    role: "Instructor, Goethe B2 Certified",
+    role: "Instructor",
+    certification: "Goethe B2 Certified",
     image: "/subekshya.jpg",
-    bio: "",
+    demoVdo: "",
   },
   {
     name: "Nirajan Dahal",
-    role: "Instructor, Goethe B2 Certified",
-    image: "/nirajan.jpeg",
-    bio: "",
+    role: "Instructor",
+    certification: "Goethe B2 Certified",
+    image: "/nirajan1.jpeg",
+    demoVdo: "https://youtu.be/U39CChS-bcQ?si=4jNsSDo_VRkkrHnI",
   },
 ];
 
@@ -75,7 +86,58 @@ const milestones = [
   },
 ];
 
+const buildYouTubeEmbedUrl = (url: string) => {
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.toLowerCase();
+    let videoId: string | null = null;
+
+    if (host.includes("youtu.be")) {
+      videoId = parsed.pathname.replace("/", "");
+    } else if (host.includes("youtube.com")) {
+      if (parsed.pathname === "/watch") {
+        videoId = parsed.searchParams.get("v");
+      } else if (parsed.pathname.startsWith("/embed/")) {
+        videoId = parsed.pathname.split("/").pop() ?? null;
+      } else if (parsed.pathname.startsWith("/shorts/")) {
+        videoId = parsed.pathname.split("/")[2] ?? null;
+      }
+    }
+
+    return videoId
+      ? `https://www.youtube.com/embed/${videoId}?autoplay=1`
+      : url;
+  } catch {
+    return url;
+  }
+};
+
 export default function About() {
+
+    const [activeDemoUrl, setActiveDemoUrl] = useState<string | null>(null);
+    const embedUrl = activeDemoUrl ? buildYouTubeEmbedUrl(activeDemoUrl) : null;
+  
+    // Lock Body Scroll When Modal Opens
+    useEffect(() => {
+      if (activeDemoUrl) {
+        document.body.style.overflow = "hidden";
+      } else {
+        document.body.style.overflow = "";
+      }
+      return () => {
+        document.body.style.overflow = "";
+      };
+    }, [activeDemoUrl]);
+  
+    // ESC to close modal
+    useEffect(() => {
+      const close = (e: KeyboardEvent) => {
+        if (e.key === "Escape") setActiveDemoUrl(null);
+      };
+      window.addEventListener("keydown", close);
+      return () => window.removeEventListener("keydown", close);
+    }, []);
+
   return (
     <main className="min-h-screen pt-24 pb-16">
       {/* Hero Section */}
@@ -94,7 +156,7 @@ export default function About() {
           </p>
         </div>
       </section>
-      <MissionVision/>
+      <MissionVision />
 
       {/* Why Choose Us */}
       <section className="bg-gray-50 dark:bg-gray-900/50 py-16">
@@ -206,23 +268,48 @@ export default function About() {
             {teamMembers.map((member, idx) => (
               <div
                 key={idx}
-                className="group p-8 rounded-3xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-center hover:border-[#5227FF] transition-all duration-500 hover:shadow-2xl hover:-translate-y-2"
+                className="group p-8 rounded-3xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-center hover:border-[#5227FF] transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 flex flex-col items-center gap-2"
               >
                 <div className="relative w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden ring-4 ring-[#5227FF]/20 group-hover:ring-[#5227FF]/50 transition-all duration-300">
                   <Image
                     src={member.image}
                     alt={member.name}
                     fill
-                    className="object-cover"
+                    className="object-cover hover:scale-105 transition-transform duration-300"
                   />
                 </div>
+
                 <h3 className="font-bold text-xl text-gray-900 dark:text-white">
                   {member.name}
                 </h3>
+
                 <p className="text-[#5227FF] font-medium mt-1">{member.role}</p>
-                <p className="text-gray-600 dark:text-gray-400 mt-4 text-sm leading-relaxed">
-                  {member.bio}
+                <p className="text-[#5227FF] font-medium mt-1">
+                  {member.certification}
                 </p>
+
+                {/* ✅ CONDITIONAL RENDERING */}
+                {member.demoVdo ? (
+                  <button
+                    type="button"
+                    onClick={() => setActiveDemoUrl(member.demoVdo)}
+                    className={cn(
+                      "flex items-center justify-center gap-2",
+                      "rounded-xl px-4 py-3 text-sm font-semibold",
+                      "border border-gray-200 dark:border-gray-700",
+                      "text-gray-700 dark:text-gray-200",
+                      "hover:border-[#5227FF] hover:text-[#5227FF]",
+                      "hover:bg-[#5227FF]/5",
+                      "transition-all active:scale-95"
+                    )}
+                  >
+                    <FiPlay size={16} /> Demo
+                  </button>
+                ) : (
+                  <p className="mt-4 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                    {member.bio}
+                  </p>
+                )}
               </div>
             ))}
           </div>
@@ -263,6 +350,42 @@ export default function About() {
           </div>
         </div>
       </section>
+      <AnimatePresence>
+        {embedUrl && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm px-4"
+            onClick={() => setActiveDemoUrl(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              className="relative w-full max-w-4xl bg-black rounded-2xl overflow-hidden shadow-2xl border-1 border-white/10"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                onClick={() => setActiveDemoUrl(null)}
+                className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/50 text-white hover:bg-white/20 transition-colors"
+              >
+                <FiX size={24} />
+              </button>
+
+              <div className="aspect-video w-full">
+                <iframe
+                  src={embedUrl}
+                  title="Course demo video"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="w-full h-full"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </main>
   );
 }

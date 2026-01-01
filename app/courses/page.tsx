@@ -57,7 +57,7 @@ const allCourses = [
     ],
     image: "/2pte.png",
     popular: false,
-    demoVdo: "https://youtu.be/Hf0O1mGKFZg?si=99MXWbLT1zrs_Lli",
+    demoVdo: "https://youtu.be/WjK3SgxS3mY?si=oZCL9IxwxVqgaN9_",
     color: "from-purple-500 to-pink-500",
   },
   {
@@ -79,7 +79,7 @@ const allCourses = [
     ],
     image: "/3pte.png",
     popular: false,
-    demoVdo: "https://youtu.be/UY4H0zujVpA?si=7c3WZcvAEeFltmzC",
+    demoVdo: "https://youtu.be/U39CChS-bcQ?si=4jNsSDo_VRkkrHnI",
     color: "from-pink-500 to-rose-500",
   },
   {

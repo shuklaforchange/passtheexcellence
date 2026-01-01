@@ -31,9 +31,9 @@ const contactInfo = [
   },
   {
     icon: <Mail className="w-6 h-6" />,
-    href: "mailto:learngermaninnepali@gmail.com",
+    href: "mailto:passtheexcellence75@gmail.com",
     title: "Email",
-    details: ["info@passtheexcellence.com", "learngermaninnepali@gmail.com"],
+    details: ["passtheexcellence75@gmail.com", "info@passtheexcellence.com"],
     color: "text-purple-500",
   },
   {

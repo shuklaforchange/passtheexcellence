@@ -53,7 +53,10 @@ function Landing() {
           </div>
 
           <div className="w-full  flex justify-center md:justify-end lg:justify-end animate__animated animate__fadeInDown md:basis-[54%] lg:basis-[54%] mt-4">
-            <LandingVdo videoId="41n_ogE64Xs" />
+            <LandingVdo
+              videoSrc="/PTEVideo.mp4"
+              thumbnailSrc="/PTEThumbnail.png"
+            />
           </div>
         </div>
       </div>
