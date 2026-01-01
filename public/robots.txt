@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Sitemap: https://passtheexcellence.com/sitemap.xml
+
+# Disallow sensitive or non-public paths
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
