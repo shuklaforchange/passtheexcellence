@@ -96,6 +96,7 @@ const allCourses = [
       "Flexible schedule",
       "Custom curriculum",
       "Intensive practice",
+      "For Students abroad",
     ],
     image: "/1pte.png",
     popular: false,

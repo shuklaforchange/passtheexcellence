@@ -121,9 +121,12 @@ export default function Footer() {
                     <p className="text-sm font-medium text-gray-900 dark:text-white">
                       Location
                     </p>
-                    <p className="text-xs text-gray-600 dark:text-gray-400">
-                      Kathmandu, Nepal
-                    </p>
+                    <a
+                      href="https://maps.app.goo.gl/jxvvygGg1LHnOTEaY"
+                      className="text-xs text-gray-600 dark:text-gray-400 hover:text-[#5227FF]"
+                    >
+                      New Baneshwor,Kathmandu
+                    </a>
                   </div>
                 </li>
 
