@@ -24,28 +24,28 @@ import Map from "@/components/ui/PTEMap";
 const contactInfo = [
   {
     icon: <MapPin className="w-6 h-6" />,
-    href: "https://share.google/jxvvygGg1LHnOTEaY",
+    href: "https://maps.app.goo.gl/jxvvygGg1LHnOTEaY",
     title: "Location",
     details: ["New Baneshwor, Kathmandu", "Online Classes Worldwide"],
     color: "text-blue-500",
   },
   {
     icon: <Mail className="w-6 h-6" />,
-    href:"mailto:learngermaninnepali@gmail.com",
+    href: "mailto:learngermaninnepali@gmail.com",
     title: "Email",
     details: ["info@passtheexcellence.com", "learngermaninnepali@gmail.com"],
     color: "text-purple-500",
   },
   {
     icon: <Phone className="w-6 h-6" />,
-    href:"tel:+9779808699330",
+    href: "tel:+9779808699330",
     title: "Phone",
-    details: ["+977 9808699330", "+977 9817628971"],
+    details: ["+977 9808699330"],
     color: "text-green-500",
   },
   {
     icon: <Clock className="w-6 h-6" />,
-    href:"https://share.google/jxvvygGg1LHnOTEaY",
+    href: "https://maps.app.goo.gl/jxvvygGg1LHnOTEaY",
     title: "Hours",
     details: ["Available Online 24/7", "Office: Mon-Fri 9am-6pm"],
     color: "text-orange-500",
@@ -78,7 +78,8 @@ export default function Contact() {
       setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
     } catch (err) {
       console.error(err);
-      alert("Failed to send email. Please try again later.");
+      setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
+      
     } finally {
       setIsSubmitting(false);
     }
@@ -103,41 +104,46 @@ export default function Contact() {
       </section>
 
       {/* Contact Info Cards */}
-      <section className="mx-auto max-w-6xl px-4 mb-16">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {contactInfo.map((info, idx) => (
-            <a
-              href={info.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              key={idx}
-              className="group p-8 rounded-lg bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl border-4 dark:border-zinc-800 shadow-[0_8px_30px_rgb(0,0,0,0.1)]  hover:border-[#5227FF]/20 transition-transform duration-300 hover:cursor-pointer"
+<section className="mx-auto max-w-6xl px-4 mb-16">
+  <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    {contactInfo.map((info, idx) => {
+      const isExternal = info.href.startsWith("http");
+      return (
+        <a
+          key={idx}
+          href={info.href}
+          {...(isExternal && {
+            target: "_blank",
+            rel: "noopener noreferrer",
+          })}
+          className="group p-8 rounded-lg bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl border-4 dark:border-zinc-800 shadow-[0_8px_30px_rgb(0,0,0,0.1)] hover:border-[#5227FF]/20 transition-colors transition-transform duration-300 hover:cursor-pointer"
+        >
+          <div className="flex flex-row items-center justify-between">
+            <div
+              className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-6 bg-slate-100 dark:bg-zinc-800 transition-colors ${info.color}`}
             >
-              <div className="flex flex-row items-center justify-between">
-                <div
-                  className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-6 bg-slate-100 dark:bg-zinc-800 transition-colors ${info.color}`}
-                >
-                  {info.icon}
-                </div>
-                <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6  transition-colors group-hover:text-[#5227FF] group-hover:-translate-y-4 group-hover:translate-x-2 transition-transform duration-300">
-                  <GoArrowUpRight className="w-5 h-5" />
-                </div>
-              </div>
-              <h3 className="font-bold text-lg mb-2 text-gray-900 dark:text-white">
-                {info.title}
-              </h3>
-              {info.details.map((detail, i) => (
-                <p
-                  key={i}
-                  className="text-zinc-500 dark:text-zinc-400 text-sm font-medium leading-relaxed"
-                >
-                  {detail}
-                </p>
-              ))}
-            </a>
+              {info.icon}
+            </div>
+            <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 transition-colors group-hover:text-[#5227FF] group-hover:-translate-y-4 group-hover:translate-x-2 transition-transform duration-300">
+              <GoArrowUpRight className="w-5 h-5" />
+            </div>
+          </div>
+          <h3 className="font-bold text-lg mb-2 text-gray-900 dark:text-white">
+            {info.title}
+          </h3>
+          {info.details.map((detail, i) => (
+            <p
+              key={i}
+              className="text-zinc-500 dark:text-zinc-400 text-sm font-medium leading-relaxed"
+            >
+              {detail}
+            </p>
           ))}
-        </div>
-      </section>
+        </a>
+      );
+    })}
+  </div>
+</section>
 
       <section className="mx-auto max-w-7xl px-4">
         <div className="w-full grid sm:grid-cols-1 lg:grid-cols-2 gap-8">

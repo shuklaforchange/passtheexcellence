@@ -135,8 +135,12 @@ export default function Footer() {
                     <p className="text-sm font-medium text-gray-900 dark:text-white">
                       Email
                     </p>
+
                     <a
-                      href="mailto:LearnGermanInNepali@gmail.com"
+                      href="mailto:learngermaninnepali@gmail.com"
+                      onClick={() => {
+                        window.location.href = "another.html";
+                      }}
                       className="text-xs text-gray-600 dark:text-gray-400 hover:text-[#5227FF]"
                     >
                       LearnGermanInNepali@gmail.com
