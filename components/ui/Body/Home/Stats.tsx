@@ -48,6 +48,7 @@ const CountUp = ({ value, suffix }: { value: number; suffix: string }) => {
 export default function Stats() {
   return (
     <section className="relative w-full py-12 sm:py-16 lg:py-20 overflow-hidden">
+      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-8">Our Achievements</h2>
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-10 text-center">
           {stats.map((stat, index) => (
