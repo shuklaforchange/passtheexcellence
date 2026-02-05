@@ -6,7 +6,7 @@ export default function GoogleRating() {
     <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
       <Rating
         name="google-rating"
-        value={4.8}
+        value={5}
         precision={0.1}
         readOnly
         icon={
@@ -28,7 +28,7 @@ export default function GoogleRating() {
           />
         }
       />
-      <span style={{ fontSize: "22px", color: "#FFD700" }}>4.9</span>
+      <span style={{ fontSize: "22px", color: "#FFD700" }}>5</span>
     </div>
   );
 }
