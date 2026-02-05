@@ -1,4 +1,3 @@
-import PASSCard from "@/components/ui/Body/Home/Card";
 import Landing from "@/components/ui/Body/Home/Landing";
 import StatsSection from "@/components/ui/Body/Home/Stats";
 import Community from "@/components/ui/Body/Home/Community";

@@ -210,7 +210,7 @@ export default function SwiperPass() {
         <div className="mt-16 flex flex-col justify-center items-center gap-8">
           <div className="text-center flex flex-col justify-center items-center bg-white/30 dark:bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/20">
             <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-2">
-              4.9 Stars Rating on Google
+              5 Stars Rating on Google
             </h2>
             <div className="p-2">
               <GoogleRating />
