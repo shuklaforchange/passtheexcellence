@@ -31,11 +31,11 @@ const teamMembers = [
     demoVdo: "https://youtu.be/4C-8WMIxsUQ?si=31neVJXYhHdSzOVz",
   },
   {
-    name: "Sushant Acharya",
-    role: "Instructor",
-    certification: "Goethe B2 Certified",
-    image: "/sushant1.jpg",
-    demoVdo: "https://youtu.be/k3cPtcP6Kq4?si=-eVUa6CLjzUrJrXF",
+    name: "Sanjay Shrestha",
+    role: "Senior Instructor",
+    certification: "Native German Speaker",
+    image: "/sanjay.jpeg",
+    demoVdo: "https://youtu.be/gPD0UoqVW2w?si=HbDHX5JPBxNyMEFW",
   },
 
   {
@@ -43,7 +43,7 @@ const teamMembers = [
     role: "Instructor",
     certification: "Goethe B2 Certified",
     image: "/subekshya.jpg",
-    demoVdo: "",
+    demoVdo: "https://youtu.be/6XfRSaSRFZw?si=_JQV4fDFk9uf6l9N",
   },
   {
     name: "Nirajan Dahal",
