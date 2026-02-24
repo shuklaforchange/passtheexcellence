@@ -18,10 +18,10 @@ export default function DesktopNavbar() {
   const NewUpdates = [
     {
       id: 1,
-      date: "Dec 29, 2025",
-      title: "A1 Demo Class",
+      date: "Feb 24, 2025",
+      title: "New Classes Launching Soon!",
       description:
-        "Join our German A1 demo class at 6pm on Dec 29, 2025, to experience our teaching style and curriculum. You can pay and join our paid classes after the demo.",
+        "We are launching New A1, A2, B1 Classes and B1 exam preparation classes from 26th of February",
     },
     {
       id: 2,
