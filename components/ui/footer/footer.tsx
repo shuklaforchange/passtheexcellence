@@ -89,6 +89,7 @@ export default function Footer() {
                 { label: "Home", href: "/" },
                 { label: "About Us", href: "/about" },
                 { label: "Our Courses", href: "/courses" },
+                { label: "Tools", href: "/tools" },
                 { label: "Contact", href: "/contact" },
               ].map((link, index) => (
                 <li key={index}>
