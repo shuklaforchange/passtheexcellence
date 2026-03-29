@@ -1,9 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { jsPDF } from "jspdf";
-import Image from "next/image";
-import { FileImage, FileText, Move, Sparkles } from "lucide-react";
+
+import {
+  FileImage,
+  FileText,
+  Sparkles,
+  AlertCircle,
+  CheckCircle,
+  Loader,
+} from "lucide-react";
 
 const TEMPLATE_PATHS = {
   male: "/male-certificate.pdf",
@@ -12,12 +19,13 @@ const TEMPLATE_PATHS = {
 
 type TemplateType = keyof typeof TEMPLATE_PATHS;
 
-type CertificateForm = {
+type CertificateData = {
   name: string;
   gender: "male" | "female";
   courseLevel: string;
   courseDuration: string;
   completionDate: string;
+  instructor: string;
 };
 
 type PdfJsModule = {
@@ -25,7 +33,10 @@ type PdfJsModule = {
   getDocument: (params: { data: ArrayBuffer; disableWorker?: boolean }) => {
     promise: Promise<{
       getPage: (pageNumber: number) => Promise<{
-        getViewport: (params: { scale: number }) => { width: number; height: number };
+        getViewport: (params: { scale: number }) => {
+          width: number;
+          height: number;
+        };
         render: (params: {
           canvasContext: CanvasRenderingContext2D;
           viewport: { width: number; height: number };
@@ -35,797 +46,620 @@ type PdfJsModule = {
   };
 };
 
-type Alignment = "center" | "left";
-
-type FieldPlacement = {
-  x: number;
-  y: number;
-  maxWidth: number;
-  align: Alignment;
-};
-
-type TemplatePlacement = {
-  name: FieldPlacement;
-  courseLevelSentence: FieldPlacement;
-  courseLevelTable: FieldPlacement;
-  courseDuration: FieldPlacement;
-  completionDate: FieldPlacement;
-};
-
-type PlacementAdjustments = {
-  nameX: number;
-  nameY: number;
-  courseLevelSentenceX: number;
-  courseLevelSentenceY: number;
-  courseLevelTableX: number;
-  courseLevelTableY: number;
-  courseDurationX: number;
-  courseDurationY: number;
-  completionDateX: number;
-  completionDateY: number;
-};
-
-type DragFieldConfig = {
-  id: string;
-  label: string;
-  baseKey: keyof TemplatePlacement;
-  xKey: keyof PlacementAdjustments;
-  yKey: keyof PlacementAdjustments;
-  getValue: (form: CertificateForm) => string;
-};
-
-type DragState = {
-  template: TemplateType;
-  xKey: keyof PlacementAdjustments;
-  yKey: keyof PlacementAdjustments;
-  baseX: number;
-  baseY: number;
-  startClientX: number;
-  startClientY: number;
-  startX: number;
-  startY: number;
-};
-
-const initialForm: CertificateForm = {
+const initialFormData: CertificateData = {
   name: "",
   gender: "male",
   courseLevel: "A1",
   courseDuration: "3 Months",
   completionDate: "",
+  instructor: "",
 };
 
-const emptyPlacementAdjustments = (): PlacementAdjustments => ({
-  nameX: 0,
-  nameY: 0,
-  courseLevelSentenceX: 0,
-  courseLevelSentenceY: 0,
-  courseLevelTableX: 0,
-  courseLevelTableY: 0,
-  courseDurationX: 0,
-  courseDurationY: 0,
-  completionDateX: 0,
-  completionDateY: 0,
-});
-
-const TEMPLATE_PLACEMENTS: Record<TemplateType, TemplatePlacement> = {
+const TEMPLATE_PLACEMENTS = {
   male: {
-    name: { x: 0.5, y: 0.446, maxWidth: 0.62, align: "center" },
-    courseLevelSentence: { x: 0.525, y: 0.57, maxWidth: 0.12, align: "center" },
-    courseLevelTable: { x: 0.365, y: 0.666, maxWidth: 0.19, align: "left" },
-    courseDuration: { x: 0.365, y: 0.699, maxWidth: 0.23, align: "left" },
-    completionDate: { x: 0.703, y: 0.731, maxWidth: 0.23, align: "left" },
+    name: { x: 0.515, y: 0.408, maxWidth: 0.75, align: "center" as const },
+    courseLevelInSentence: {
+      x: 0.513,
+      y: 0.485,
+      maxWidth: 0.12,
+      align: "center" as const,
+    },
+    courseLevelInTable: {
+      x: 0.28,
+      y: 0.669,
+      maxWidth: 0.15,
+      align: "left" as const,
+    },
+    courseDuration: {
+      x: 0.314,
+      y: 0.694,
+      maxWidth: 0.3,
+      align: "left" as const,
+    },
+    completionDate: {
+      x: 0.315,
+      y: 0.718,
+      maxWidth: 0.3,
+      align: "left" as const,
+    },
   },
   female: {
-    name: { x: 0.5, y: 0.448, maxWidth: 0.62, align: "center" },
-    courseLevelSentence: { x: 0.525, y: 0.571, maxWidth: 0.12, align: "center" },
-    courseLevelTable: { x: 0.366, y: 0.667, maxWidth: 0.19, align: "left" },
-    courseDuration: { x: 0.366, y: 0.701, maxWidth: 0.23, align: "left" },
-    completionDate: { x: 0.704, y: 0.732, maxWidth: 0.23, align: "left" },
+    name: { x: 0.518, y: 0.415, maxWidth: 0.75, align: "center" as const },
+    courseLevelInSentence: {
+      x: 0.515,
+      y: 0.485,
+      maxWidth: 0.12,
+      align: "center" as const,
+    },
+    courseLevelInTable: {
+      x: 0.28,
+      y: 0.669,
+      maxWidth: 0.15,
+      align: "left" as const,
+    },
+    courseDuration: {
+      x: 0.31,
+      y: 0.692,
+      maxWidth: 0.3,
+      align: "left" as const,
+    },
+    completionDate: {
+      x: 0.31,
+      y: 0.718,
+      maxWidth: 0.3,
+      align: "left" as const,
+    },
   },
 };
 
-const certificateTextStyle = {
+const certificateStyle = {
   color: "#2f2f2f",
-  nameFontFamily: "Times New Roman, Georgia, serif",
-  fieldFontFamily: "Georgia, Times New Roman, serif",
+  nameFontFamily: "Georgia, 'Times New Roman', serif",
+  detailsFontFamily: "Arial, sans-serif",
 };
 
-const DRAG_FIELDS: DragFieldConfig[] = [
-  {
-    id: "name",
-    label: "Name",
-    baseKey: "name",
-    xKey: "nameX",
-    yKey: "nameY",
-    getValue: (form) => form.name || "Student Name",
-  },
-  {
-    id: "course-level-sentence",
-    label: "Level in Sentence",
-    baseKey: "courseLevelSentence",
-    xKey: "courseLevelSentenceX",
-    yKey: "courseLevelSentenceY",
-    getValue: (form) => form.courseLevel,
-  },
-  {
-    id: "course-level-row",
-    label: "Course Level (Row)",
-    baseKey: "courseLevelTable",
-    xKey: "courseLevelTableX",
-    yKey: "courseLevelTableY",
-    getValue: (form) => form.courseLevel,
-  },
-  {
-    id: "duration",
-    label: "Course Duration",
-    baseKey: "courseDuration",
-    xKey: "courseDurationX",
-    yKey: "courseDurationY",
-    getValue: (form) => form.courseDuration,
-  },
-  {
-    id: "completion-date",
-    label: "Completion Date",
-    baseKey: "completionDate",
-    xKey: "completionDateX",
-    yKey: "completionDateY",
-    getValue: (form) => formatDate(form.completionDate) || "Completion Date",
-  },
-];
-
-function clamp(value: number, min: number, max: number) {
-  return Math.max(min, Math.min(max, value));
+function formatDate(dateStr: string): string {
+  if (!dateStr) return "";
+  try {
+    const date = new Date(dateStr + "T00:00:00Z");
+    if (isNaN(date.getTime())) return dateStr;
+    return new Intl.DateTimeFormat("en-GB", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+    }).format(date);
+  } catch {
+    return dateStr;
+  }
 }
 
-function formatDate(dateValue: string) {
-  if (!dateValue) {
-    return "";
-  }
-
-  const date = new Date(dateValue);
-  if (Number.isNaN(date.getTime())) {
-    return dateValue;
-  }
-
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-  }).format(date);
+async function loadPdfJs(): Promise<PdfJsModule> {
+  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  // Set worker source to the public folder
+  (pdfjs as any).GlobalWorkerOptions.workerSrc = `/pdf.worker.min.js`;
+  return pdfjs as unknown as PdfJsModule;
 }
 
-function triggerBrowserDownload(fileName: string, dataUrl: string) {
-  const link = document.createElement("a");
-  link.href = dataUrl;
-  link.download = fileName;
-  link.click();
-}
+function drawText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  maxWidth: number,
+  fontSize: number,
+  fontFamily: string,
+  align: "left" | "center" = "center",
+  isBold: boolean = false,
+) {
+  if (!text.trim()) return;
 
-function drawFittedText(params: {
-  context: CanvasRenderingContext2D;
-  text: string;
-  x: number;
-  y: number;
-  maxWidth: number;
-  baseFontSize: number;
-  minFontSize: number;
-  fontFamily: string;
-  fontWeight: number;
-  align: Alignment;
-}) {
-  const {
-    context,
-    text,
-    x,
-    y,
-    maxWidth,
-    baseFontSize,
-    minFontSize,
-    fontFamily,
-    fontWeight,
-    align,
-  } = params;
+  ctx.fillStyle = certificateStyle.color;
+  ctx.textAlign = align;
+  ctx.textBaseline = "middle";
 
-  if (!text.trim()) {
-    return;
-  }
+  let size = fontSize;
+  const weight = isBold ? "600" : "400";
+  let finalFont = `${weight} ${size}px ${fontFamily}`;
 
-  context.textAlign = align;
-  let size = baseFontSize;
-
-  while (size > minFontSize) {
-    context.font = `${fontWeight} ${size}px ${fontFamily}`;
-    if (context.measureText(text).width <= maxWidth) {
+  // Test the text width and reduce font size if needed
+  while (size > 10) {
+    ctx.font = finalFont;
+    const metrics = ctx.measureText(text);
+    if (metrics.width <= maxWidth) {
       break;
     }
-    size -= 1;
+    size -= 2;
+    finalFont = `${weight} ${size}px ${fontFamily}`;
   }
 
-  context.fillText(text, x, y);
+  ctx.font = finalFont;
+  ctx.fillText(text, x, y);
 }
 
-function toDownloadBaseFileName(name: string) {
-  return name.trim().replace(/\s+/g, "-").replace(/[^a-zA-Z0-9-_]/g, "").toLowerCase() || "certificate";
-}
-
-function applyPlacement(
-  basePlacement: FieldPlacement,
-  width: number,
-  height: number,
-  adjustmentX: number,
-  adjustmentY: number,
-) {
-  return {
-    x: width * (basePlacement.x + adjustmentX),
-    y: height * (basePlacement.y + adjustmentY),
-    maxWidth: width * basePlacement.maxWidth,
-    align: basePlacement.align,
-  };
-}
-
-async function loadPdfJs() {
-  const pdfjs = (await import("pdfjs-dist/legacy/build/pdf.mjs")) as unknown as PdfJsModule;
-  pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
-  return pdfjs;
-}
-
-async function buildCertificateCanvas(
+async function generateCertificateCanvas(
   template: TemplateType,
-  form: CertificateForm,
-  adjustmentsByTemplate: Record<TemplateType, PlacementAdjustments>,
-) {
-  const templateResponse = await fetch(TEMPLATE_PATHS[template]);
-  if (!templateResponse.ok) {
-    throw new Error("Certificate template could not be loaded.");
-  }
+  data: CertificateData,
+): Promise<HTMLCanvasElement> {
+  const response = await fetch(TEMPLATE_PATHS[template]);
+  if (!response.ok) throw new Error("Failed to load certificate template");
 
-  const templateBytes = await templateResponse.arrayBuffer();
+  const arrayBuffer = await response.arrayBuffer();
   const pdfjs = await loadPdfJs();
-  const pdf = await pdfjs.getDocument({ data: templateBytes, disableWorker: true }).promise;
+
+  const pdf = await pdfjs.getDocument({
+    data: arrayBuffer,
+  }).promise;
   const page = await pdf.getPage(1);
-  const viewport = page.getViewport({ scale: 2.4 });
+  const viewport = page.getViewport({ scale: 2.5 });
 
   const canvas = document.createElement("canvas");
-  canvas.width = Math.floor(viewport.width);
-  canvas.height = Math.floor(viewport.height);
+  canvas.width = viewport.width;
+  canvas.height = viewport.height;
 
-  const context = canvas.getContext("2d");
-  if (!context) {
-    throw new Error("Canvas context is unavailable.");
-  }
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Cannot get canvas context");
 
-  await page.render({ canvasContext: context, viewport }).promise;
+  await page.render({ canvasContext: ctx, viewport }).promise;
 
-  const w = canvas.width;
-  const h = canvas.height;
-  const basePlacement = TEMPLATE_PLACEMENTS[template];
-  const adjustment = adjustmentsByTemplate[template];
+  const positions = TEMPLATE_PLACEMENTS[template];
 
-  context.fillStyle = certificateTextStyle.color;
-  context.textBaseline = "middle";
-
-  const namePlacement = applyPlacement(basePlacement.name, w, h, adjustment.nameX, adjustment.nameY);
-  const courseLevelSentencePlacement = applyPlacement(
-    basePlacement.courseLevelSentence,
-    w,
-    h,
-    adjustment.courseLevelSentenceX,
-    adjustment.courseLevelSentenceY,
-  );
-  const courseLevelTablePlacement = applyPlacement(
-    basePlacement.courseLevelTable,
-    w,
-    h,
-    adjustment.courseLevelTableX,
-    adjustment.courseLevelTableY,
-  );
-  const courseDurationPlacement = applyPlacement(
-    basePlacement.courseDuration,
-    w,
-    h,
-    adjustment.courseDurationX,
-    adjustment.courseDurationY,
-  );
-  const completionDatePlacement = applyPlacement(
-    basePlacement.completionDate,
-    w,
-    h,
-    adjustment.completionDateX,
-    adjustment.completionDateY,
+  // Draw name
+  drawText(
+    ctx,
+    data.name,
+    canvas.width * positions.name.x,
+    canvas.height * positions.name.y,
+    canvas.width * positions.name.maxWidth,
+    Math.max(48, Math.floor(canvas.width * 0.042)),
+    certificateStyle.detailsFontFamily,
+    "center",
+    false,
   );
 
-  drawFittedText({
-    context,
-    text: form.name.trim(),
-    x: namePlacement.x,
-    y: namePlacement.y,
-    maxWidth: namePlacement.maxWidth,
-    baseFontSize: Math.max(44, Math.floor(w * 0.039)),
-    minFontSize: Math.max(24, Math.floor(w * 0.022)),
-    fontFamily: certificateTextStyle.nameFontFamily,
-    fontWeight: 600,
-    align: namePlacement.align,
-  });
+  // Draw course level in sentence (in the dashed area)
+  drawText(
+    ctx,
+    data.courseLevel,
+    canvas.width * positions.courseLevelInSentence.x,
+    canvas.height * positions.courseLevelInSentence.y,
+    canvas.width * positions.courseLevelInSentence.maxWidth,
+    Math.max(28, Math.floor(canvas.width * 0.025)),
+    certificateStyle.detailsFontFamily,
+    "center",
+    false,
+  );
 
-  drawFittedText({
-    context,
-    text: form.courseLevel.trim(),
-    x: courseLevelSentencePlacement.x,
-    y: courseLevelSentencePlacement.y,
-    maxWidth: courseLevelSentencePlacement.maxWidth,
-    baseFontSize: Math.max(31, Math.floor(w * 0.028)),
-    minFontSize: Math.max(20, Math.floor(w * 0.018)),
-    fontFamily: certificateTextStyle.fieldFontFamily,
-    fontWeight: 600,
-    align: courseLevelSentencePlacement.align,
-  });
+  // Draw course level in table (below in the Course Level: row)
+  drawText(
+    ctx,
+    data.courseLevel,
+    canvas.width * positions.courseLevelInTable.x,
+    canvas.height * positions.courseLevelInTable.y,
+    canvas.width * positions.courseLevelInTable.maxWidth,
+    36,
+    certificateStyle.detailsFontFamily,
+    "left",
+    false,
+  );
 
-  drawFittedText({
-    context,
-    text: form.courseLevel.trim(),
-    x: courseLevelTablePlacement.x,
-    y: courseLevelTablePlacement.y,
-    maxWidth: courseLevelTablePlacement.maxWidth,
-    baseFontSize: Math.max(23, Math.floor(w * 0.021)),
-    minFontSize: Math.max(16, Math.floor(w * 0.015)),
-    fontFamily: certificateTextStyle.fieldFontFamily,
-    fontWeight: 500,
-    align: courseLevelTablePlacement.align,
-  });
+  // Draw duration
+  drawText(
+    ctx,
+    data.courseDuration,
+    canvas.width * positions.courseDuration.x,
+    canvas.height * positions.courseDuration.y,
+    canvas.width * positions.courseDuration.maxWidth,
+    36,
+    certificateStyle.detailsFontFamily,
+    "left",
+    false,
+  );
 
-  drawFittedText({
-    context,
-    text: form.courseDuration.trim(),
-    x: courseDurationPlacement.x,
-    y: courseDurationPlacement.y,
-    maxWidth: courseDurationPlacement.maxWidth,
-    baseFontSize: Math.max(23, Math.floor(w * 0.021)),
-    minFontSize: Math.max(16, Math.floor(w * 0.015)),
-    fontFamily: certificateTextStyle.fieldFontFamily,
-    fontWeight: 500,
-    align: courseDurationPlacement.align,
-  });
-
-  drawFittedText({
-    context,
-    text: formatDate(form.completionDate),
-    x: completionDatePlacement.x,
-    y: completionDatePlacement.y,
-    maxWidth: completionDatePlacement.maxWidth,
-    baseFontSize: Math.max(23, Math.floor(w * 0.021)),
-    minFontSize: Math.max(16, Math.floor(w * 0.015)),
-    fontFamily: certificateTextStyle.fieldFontFamily,
-    fontWeight: 500,
-    align: completionDatePlacement.align,
-  });
+  // Draw completion date
+  drawText(
+    ctx,
+    formatDate(data.completionDate),
+    canvas.width * positions.completionDate.x,
+    canvas.height * positions.completionDate.y,
+    canvas.width * positions.completionDate.maxWidth,
+    36,
+    certificateStyle.detailsFontFamily,
+    "left",
+    false,
+  );
 
   return canvas;
 }
 
-export default function CertificateGenerator() {
-  const [form, setForm] = useState<CertificateForm>(initialForm);
-  const [previewTemplate, setPreviewTemplate] = useState<TemplateType>("male");
-  const [previewUrl, setPreviewUrl] = useState<string>("");
-  const [isBusy, setIsBusy] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
-  const [isAutoRendering, setIsAutoRendering] = useState(false);
-  const [placementAdjustments, setPlacementAdjustments] = useState<Record<TemplateType, PlacementAdjustments>>({
-    male: emptyPlacementAdjustments(),
-    female: emptyPlacementAdjustments(),
-  });
-  const [dragState, setDragState] = useState<DragState | null>(null);
-  const [previewSize, setPreviewSize] = useState({ width: 0, height: 0 });
+function downloadFile(
+  canvas: HTMLCanvasElement,
+  filename: string,
+  format: "pdf" | "png",
+) {
+  if (format === "png") {
+    const link = document.createElement("a");
+    link.href = canvas.toDataURL("image/png");
+    link.download = `${filename}.png`;
+    link.click();
+  } else {
+    const width = canvas.width;
+    const height = canvas.height;
+    const orientation = width > height ? "landscape" : "portrait";
+    const pdf = new jsPDF({
+      orientation,
+      unit: "px",
+      format: [width, height],
+    });
+    const imageData = canvas.toDataURL("image/png");
+    pdf.addImage(imageData, "PNG", 0, 0, width, height);
+    pdf.save(`${filename}.pdf`);
+  }
+}
 
-  const previewSurfaceRef = useRef<HTMLDivElement | null>(null);
+function sanitizeFilename(name: string): string {
+  return (
+    name
+      .trim()
+      .replace(/\s+/g, "-")
+      .replace(/[^a-zA-Z0-9-]/g, "")
+      .toLowerCase() || "certificate"
+  );
+}
+
+export default function CertificateGenerator() {
+  const [formData, setFormData] = useState<CertificateData>(initialFormData);
+  const [previewUrl, setPreviewUrl] = useState<string>("");
+  const [selectedTemplate, setSelectedTemplate] =
+    useState<TemplateType>("male");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string>("");
+  const [success, setSuccess] = useState<string>("");
 
   const isFormValid = useMemo(() => {
     return (
-      form.name.trim().length > 1 &&
-      form.courseLevel.trim().length > 0 &&
-      form.courseDuration.trim().length > 0 &&
-      form.completionDate.trim().length > 0
+      formData.name.trim().length > 0 &&
+      formData.courseLevel.trim().length > 0 &&
+      formData.courseDuration.trim().length > 0 &&
+      formData.completionDate.trim().length > 0
     );
-  }, [form]);
+  }, [formData]);
 
-  const activeTemplateAdjustments = placementAdjustments[previewTemplate];
+  const updateField = <K extends keyof CertificateData>(
+    key: K,
+    value: CertificateData[K],
+  ) => {
+    setFormData((prev) => ({ ...prev, [key]: value }));
+    setError("");
+    setSuccess("");
+  };
 
-  useEffect(() => {
-    const node = previewSurfaceRef.current;
-    if (!node) {
+  const generatePreview = useCallback(async () => {
+    if (!isFormValid) {
+      setError("Please fill all required fields");
       return;
     }
 
-    const observer = new ResizeObserver((entries) => {
-      const rect = entries[0]?.contentRect;
-      if (rect) {
-        setPreviewSize({ width: rect.width, height: rect.height });
-      }
-    });
+    setLoading(true);
+    setError("");
 
-    observer.observe(node);
-
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
-
-  const updateField = <K extends keyof CertificateForm>(key: K, value: CertificateForm[K]) => {
-    setForm((prev) => ({ ...prev, [key]: value }));
-  };
-
-  const resetTemplateAdjustments = (template: TemplateType) => {
-    setPlacementAdjustments((prev) => ({ ...prev, [template]: emptyPlacementAdjustments() }));
-  };
-
-  const generateCanvas = useCallback(
-    async (template: TemplateType) => {
-      return buildCertificateCanvas(template, form, placementAdjustments);
-    },
-    [form, placementAdjustments],
-  );
-
-  const generatePreviewForTemplate = useCallback(
-    async (template: TemplateType) => {
-      const canvas = await generateCanvas(template);
-      setPreviewTemplate(template);
+    try {
+      const canvas = await generateCertificateCanvas(
+        selectedTemplate,
+        formData,
+      );
       setPreviewUrl(canvas.toDataURL("image/png"));
-    },
-    [generateCanvas],
-  );
-
-  useEffect(() => {
-    if (!dragState) {
-      return;
+      setSuccess("Preview generated successfully!");
+      setTimeout(() => setSuccess(""), 3000);
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : "Failed to generate preview";
+      setError(message);
+      console.error(err);
+    } finally {
+      setLoading(false);
     }
+  }, [selectedTemplate, formData, isFormValid]);
 
-    const handlePointerMove = (event: PointerEvent) => {
-      if (previewSize.width <= 0 || previewSize.height <= 0) {
+  const handleDownload = useCallback(
+    async (format: "pdf" | "png", gender?: "male" | "female") => {
+      const template: TemplateType = gender || formData.gender;
+
+      if (!isFormValid) {
+        setError("Please fill all required fields");
         return;
       }
 
-      const deltaX = (event.clientX - dragState.startClientX) / previewSize.width;
-      const deltaY = (event.clientY - dragState.startClientY) / previewSize.height;
+      setLoading(true);
+      setError("");
 
-      const nextX = clamp(dragState.startX + deltaX, -dragState.baseX + 0.02, 0.98 - dragState.baseX);
-      const nextY = clamp(dragState.startY + deltaY, -dragState.baseY + 0.02, 0.98 - dragState.baseY);
-
-      setPlacementAdjustments((prev) => ({
-        ...prev,
-        [dragState.template]: {
-          ...prev[dragState.template],
-          [dragState.xKey]: nextX,
-          [dragState.yKey]: nextY,
-        },
-      }));
-    };
-
-    const handlePointerUp = () => {
-      setDragState(null);
-    };
-
-    window.addEventListener("pointermove", handlePointerMove);
-    window.addEventListener("pointerup", handlePointerUp);
-
-    return () => {
-      window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("pointerup", handlePointerUp);
-    };
-  }, [dragState, previewSize.height, previewSize.width]);
-
-  const createPreview = async () => {
-    setIsBusy(true);
-    setErrorMessage("");
-    try {
-      await generatePreviewForTemplate(previewTemplate);
-    } catch (error) {
-      setErrorMessage(error instanceof Error ? error.message : "Could not generate certificate preview.");
-    } finally {
-      setIsBusy(false);
-    }
-  };
-
-  useEffect(() => {
-    if (!previewUrl || !isFormValid || isBusy) {
-      return;
-    }
-
-    const timer = window.setTimeout(async () => {
-      setIsAutoRendering(true);
       try {
-        await generatePreviewForTemplate(previewTemplate);
-      } catch {
-        // Keep the previous preview when auto refresh fails.
+        const canvas = await generateCertificateCanvas(template, formData);
+        const filename = `${sanitizeFilename(formData.name)}-${template}-certificate`;
+        downloadFile(canvas, filename, format);
+        setSuccess(
+          `Certificate downloaded successfully as ${format.toUpperCase()}!`,
+        );
+        setTimeout(() => setSuccess(""), 3000);
+      } catch (err) {
+        const message =
+          err instanceof Error
+            ? err.message
+            : `Failed to download ${format.toUpperCase()}`;
+        setError(message);
+        console.error(err);
       } finally {
-        setIsAutoRendering(false);
+        setLoading(false);
       }
-    }, 150);
+    },
+    [formData, isFormValid],
+  );
 
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, [
-    form,
-    placementAdjustments,
-    previewTemplate,
-    previewUrl,
-    isFormValid,
-    isBusy,
-    generatePreviewForTemplate,
-  ]);
+  // Auto-generate preview when form changes
+  useEffect(() => {
+    if (!previewUrl || !isFormValid) return;
 
-  const exportCertificate = async (template: TemplateType, format: "pdf" | "image") => {
-    const canvas = await generateCanvas(template);
-    const imageData = canvas.toDataURL("image/png");
-    const baseName = toDownloadBaseFileName(form.name);
+    const timer = setTimeout(() => {
+      generatePreview();
+    }, 1000);
 
-    if (format === "image") {
-      triggerBrowserDownload(`${baseName}-${template}.png`, imageData);
-    } else {
-      const orientation = canvas.width > canvas.height ? "landscape" : "portrait";
-      const pdf = new jsPDF({ orientation, unit: "px", format: [canvas.width, canvas.height] });
-      pdf.addImage(imageData, "PNG", 0, 0, canvas.width, canvas.height);
-      pdf.save(`${baseName}-${template}.pdf`);
-    }
-
-    if (template === previewTemplate) {
-      setPreviewUrl(imageData);
-    }
-  };
-
-  const downloadSelected = async (format: "pdf" | "image") => {
-    setIsBusy(true);
-    setErrorMessage("");
-    try {
-      await exportCertificate(form.gender, format);
-    } catch (error) {
-      setErrorMessage(error instanceof Error ? error.message : "Download failed.");
-    } finally {
-      setIsBusy(false);
-    }
-  };
-
-  const downloadBoth = async (format: "pdf" | "image") => {
-    setIsBusy(true);
-    setErrorMessage("");
-    try {
-      await exportCertificate("male", format);
-      await exportCertificate("female", format);
-    } catch (error) {
-      setErrorMessage(error instanceof Error ? error.message : "Batch download failed.");
-    } finally {
-      setIsBusy(false);
-    }
-  };
-
-  const startDragging = (field: DragFieldConfig, event: React.PointerEvent<HTMLButtonElement>) => {
-    if (previewSize.width <= 0 || previewSize.height <= 0) {
-      return;
-    }
-
-    event.preventDefault();
-
-    const template = previewTemplate;
-    const templatePlacement = TEMPLATE_PLACEMENTS[template][field.baseKey];
-    const templateAdjustments = placementAdjustments[template];
-
-    setDragState({
-      template,
-      xKey: field.xKey,
-      yKey: field.yKey,
-      baseX: templatePlacement.x,
-      baseY: templatePlacement.y,
-      startClientX: event.clientX,
-      startClientY: event.clientY,
-      startX: templateAdjustments[field.xKey],
-      startY: templateAdjustments[field.yKey],
-    });
-  };
+    return () => clearTimeout(timer);
+  }, [formData, isFormValid, previewUrl, generatePreview]);
 
   return (
-    <section className="w-full max-w-6xl mx-auto">
-      <div className="rounded-3xl border border-gray-200/70 dark:border-gray-800 bg-white/95 dark:bg-gray-900/90 shadow-xl overflow-hidden">
-        <div className="px-6 sm:px-8 py-7 border-b border-gray-100 dark:border-gray-800 bg-gradient-to-r from-indigo-50 via-blue-50 to-cyan-50 dark:from-gray-900 dark:to-gray-900">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-indigo-200 dark:border-indigo-700 bg-white/90 dark:bg-gray-800 px-3 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
-            <Sparkles size={13} /> Certificate Studio v2
+    <div className="w-full max-w-7xl mx-auto">
+      {/* Header */}
+      <div className="mb-8">
+        <div className="flex items-center gap-3 mb-3">
+          <div className="p-2 bg-gradient-to-br from-indigo-600 to-blue-600 rounded-xl">
+            <Sparkles size={24} className="text-white" />
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">Certificate Generator</h2>
-          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 mt-2 max-w-3xl">
-            Fill details, generate preview, then drag text handles directly on the certificate until everything aligns perfectly.
-          </p>
+          <div>
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
+              Certificate Generator
+            </h2>
+            <p className="text-gray-600 dark:text-gray-300 text-sm mt-1">
+              Create professional certificates for your students with ease
+            </p>
+          </div>
         </div>
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 p-6 sm:p-8">
-          <div className="space-y-5">
-            <div className="rounded-2xl border border-gray-200 dark:border-gray-800 p-4 sm:p-5 bg-gray-50/70 dark:bg-gray-950/40">
-              <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-3">1. Student Details</h3>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Left Column - Form */}
+        <div className="lg:col-span-1 space-y-4">
+          <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 shadow-sm">
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+              Student Information
+            </h3>
 
-              <div>
-                <label htmlFor="student-name" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                  Student Name
-                </label>
-                <input
-                  id="student-name"
-                  type="text"
-                  value={form.name}
-                  onChange={(event) => updateField("name", event.target.value)}
-                  placeholder="Enter full name"
-                  className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#5227FF]"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-                <div>
-                  <label htmlFor="gender" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Gender (Template)
-                  </label>
-                  <select
-                    id="gender"
-                    value={form.gender}
-                    onChange={(event) => {
-                      const selected = event.target.value as "male" | "female";
-                      updateField("gender", selected);
-                      setPreviewTemplate(selected);
-                    }}
-                    className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#5227FF]"
-                  >
-                    <option value="male">Male</option>
-                    <option value="female">Female</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label htmlFor="course-level" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Course Level
-                  </label>
-                  <select
-                    id="course-level"
-                    value={form.courseLevel}
-                    onChange={(event) => updateField("courseLevel", event.target.value)}
-                    className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#5227FF]"
-                  >
-                    <option value="A1">A1</option>
-                    <option value="A2">A2</option>
-                    <option value="B1">B1</option>
-                    <option value="B2">B2</option>
-                    <option value="C1">C1</option>
-                    <option value="C2">C2</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-                <div>
-                  <label htmlFor="course-duration" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Course Duration
-                  </label>
-                  <input
-                    id="course-duration"
-                    type="text"
-                    value={form.courseDuration}
-                    onChange={(event) => updateField("courseDuration", event.target.value)}
-                    placeholder="e.g. 3 Months"
-                    className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#5227FF]"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="completion-date" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
-                    Completion Date
-                  </label>
-                  <input
-                    id="completion-date"
-                    type="date"
-                    value={form.completionDate}
-                    onChange={(event) => updateField("completionDate", event.target.value)}
-                    className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#5227FF]"
-                  />
-                </div>
-              </div>
+            {/* Student Name */}
+            <div className="mb-4">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Full Name *
+              </label>
+              <input
+                type="text"
+                value={formData.name}
+                onChange={(e) => updateField("name", e.target.value)}
+                placeholder="Enter student's full name"
+                className="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+              />
             </div>
 
-            <div className="rounded-2xl border border-gray-200 dark:border-gray-800 p-4 sm:p-5 bg-white dark:bg-gray-950/40">
-              <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2">2. Draggable Placement Editor</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-300">
-                Click Generate Preview first, then drag each label handle directly on the certificate preview. This sets exact export positions.
-              </p>
-
-              <div className="mt-3 flex flex-wrap gap-2">
-                {DRAG_FIELDS.map((field) => (
-                  <span key={field.id} className="inline-flex items-center gap-1 rounded-full border border-gray-300 dark:border-gray-700 px-2.5 py-1 text-xs text-gray-700 dark:text-gray-200">
-                    <Move size={12} /> {field.label}
-                  </span>
+            {/* Gender Selection */}
+            <div className="mb-4">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Gender (Template) *
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                {["male", "female"].map((gender) => (
+                  <button
+                    key={gender}
+                    onClick={() => {
+                      updateField("gender", gender as "male" | "female");
+                      setSelectedTemplate(gender as TemplateType);
+                    }}
+                    className={`py-2 px-3 rounded-lg font-medium transition-all ${
+                      formData.gender === gender
+                        ? "bg-indigo-600 text-white shadow-md"
+                        : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
+                    }`}
+                  >
+                    {gender.charAt(0).toUpperCase() + gender.slice(1)}
+                  </button>
                 ))}
               </div>
-
-              <button
-                type="button"
-                onClick={() => resetTemplateAdjustments(previewTemplate)}
-                className="mt-3 text-xs px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-              >
-                Reset {previewTemplate} Positions
-              </button>
             </div>
 
-            {errorMessage ? (
-              <p className="text-sm text-red-600 dark:text-red-400 rounded-xl border border-red-200 dark:border-red-900/40 bg-red-50 dark:bg-red-900/20 px-3 py-2">
-                {errorMessage}
-              </p>
-            ) : null}
-
-            <div className="rounded-2xl border border-gray-200 dark:border-gray-800 p-4 sm:p-5 bg-gray-50/70 dark:bg-gray-950/40 space-y-3">
-              <h3 className="text-base font-semibold text-gray-900 dark:text-white">3. Preview & Download</h3>
-
-              <button
-                type="button"
-                onClick={createPreview}
-                disabled={!isFormValid || isBusy}
-                className="w-full rounded-xl bg-[#5227FF] text-white font-semibold py-3 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#4218f0] transition-colors"
+            {/* Course Level */}
+            <div className="mb-4">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Language Level *
+              </label>
+              <select
+                value={formData.courseLevel}
+                onChange={(e) => updateField("courseLevel", e.target.value)}
+                className="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
               >
-                {isBusy ? "Generating..." : "Generate Preview"}
-              </button>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => downloadSelected("pdf")}
-                  disabled={!isFormValid || isBusy}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#5227FF] text-[#5227FF] dark:text-indigo-300 dark:border-indigo-400 font-medium py-3 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-indigo-50 dark:hover:bg-indigo-500/10 transition-colors"
-                >
-                  <FileText size={16} /> Download {form.gender === "male" ? "Male" : "Female"} PDF
-                </button>
-                <button
-                  type="button"
-                  onClick={() => downloadSelected("image")}
-                  disabled={!isFormValid || isBusy}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#5227FF] text-[#5227FF] dark:text-indigo-300 dark:border-indigo-400 font-medium py-3 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-indigo-50 dark:hover:bg-indigo-500/10 transition-colors"
-                >
-                  <FileImage size={16} /> Download {form.gender === "male" ? "Male" : "Female"} Image
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => downloadBoth("pdf")}
-                  disabled={!isFormValid || isBusy}
-                  className="rounded-xl border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 font-medium py-3 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-                >
-                  Download Both as PDF
-                </button>
-                <button
-                  type="button"
-                  onClick={() => downloadBoth("image")}
-                  disabled={!isFormValid || isBusy}
-                  className="rounded-xl border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 font-medium py-3 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-                >
-                  Download Both as Image
-                </button>
-              </div>
+                <option value="A1">A1 - Beginner</option>
+                <option value="A2">A2 - Elementary</option>
+                <option value="B1">B1 - Intermediate</option>
+                <option value="B2">B2 - Upper Intermediate</option>
+                <option value="C1">C1 - Advanced</option>
+                <option value="C2">C2 - Mastery</option>
+              </select>
             </div>
+
+            {/* Course Duration */}
+            <div className="mb-4">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Course Duration *
+              </label>
+              <input
+                type="text"
+                value={formData.courseDuration}
+                onChange={(e) => updateField("courseDuration", e.target.value)}
+                placeholder="e.g., 3 Months, 6 Weeks"
+                className="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+              />
+            </div>
+
+            {/* Completion Date */}
+            <div className="mb-4">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Completion Date *
+              </label>
+              <input
+                type="date"
+                value={formData.completionDate}
+                onChange={(e) => updateField("completionDate", e.target.value)}
+                className="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+              />
+            </div>
+
+            {/* Instructor Name (Optional) */}
+            <div className="mb-6">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Instructor Name
+              </label>
+              <input
+                type="text"
+                value={formData.instructor}
+                onChange={(e) => updateField("instructor", e.target.value)}
+                placeholder="Optional instructor name"
+                className="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+              />
+            </div>
+
+            {/* Generate Preview Button */}
+            <button
+              onClick={generatePreview}
+              disabled={!isFormValid || loading}
+              className="w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-semibold hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            >
+              {loading ? (
+                <>
+                  <Loader size={16} className="animate-spin" />
+                  Generating...
+                </>
+              ) : (
+                <>
+                  <Sparkles size={16} />
+                  Generate Preview
+                </>
+              )}
+            </button>
           </div>
 
-          <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-gray-50/70 dark:bg-gray-950/50 p-4 sm:p-5 lg:sticky lg:top-24 h-fit">
-            <div className="flex flex-wrap gap-2 items-center justify-between mb-3">
-              <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">Preview ({previewTemplate})</h3>
-              <div className="inline-flex rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+          {/* Status Messages */}
+          {error && (
+            <div className="rounded-lg border border-red-200 dark:border-red-900/40 bg-red-50 dark:bg-red-900/20 p-4 flex gap-3">
+              <AlertCircle
+                size={18}
+                className="text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5"
+              />
+              <p className="text-sm text-red-800 dark:text-red-300">{error}</p>
+            </div>
+          )}
+
+          {success && (
+            <div className="rounded-lg border border-green-200 dark:border-green-900/40 bg-green-50 dark:bg-green-900/20 p-4 flex gap-3">
+              <CheckCircle
+                size={18}
+                className="text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5"
+              />
+              <p className="text-sm text-green-800 dark:text-green-300">
+                {success}
+              </p>
+            </div>
+          )}
+
+          {/* Download Buttons */}
+          {previewUrl && (
+            <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 shadow-sm space-y-3">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                Download Certificate
+              </h3>
+
+              <button
+                onClick={() => handleDownload("png", formData.gender)}
+                disabled={loading}
+                className="w-full py-2.5 px-4 rounded-lg border-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 dark:border-indigo-500 font-semibold hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              >
+                <FileImage size={16} />
+                Download as PNG
+              </button>
+
+              <button
+                onClick={() => handleDownload("pdf", formData.gender)}
+                disabled={loading}
+                className="w-full py-2.5 px-4 rounded-lg border-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 dark:border-indigo-500 font-semibold hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              >
+                <FileText size={16} />
+                Download as PDF
+              </button>
+
+              <div className="pt-3 border-t border-gray-200 dark:border-gray-800 space-y-2">
+                <p className="text-xs font-medium text-gray-600 dark:text-gray-400">
+                  Download Both Templates:
+                </p>
                 <button
-                  type="button"
-                  onClick={() => setPreviewTemplate("male")}
-                  className={`px-3 py-1.5 text-xs font-medium transition-colors ${
-                    previewTemplate === "male"
-                      ? "bg-[#5227FF] text-white"
-                      : "bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200"
+                  onClick={() => handleDownload("png", "male")}
+                  disabled={loading}
+                  className="w-full py-2 px-3 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  Male Template (PNG)
+                </button>
+                <button
+                  onClick={() => handleDownload("pdf", "male")}
+                  disabled={loading}
+                  className="w-full py-2 px-3 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  Male Template (PDF)
+                </button>
+                <button
+                  onClick={() => handleDownload("png", "female")}
+                  disabled={loading}
+                  className="w-full py-2 px-3 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  Female Template (PNG)
+                </button>
+                <button
+                  onClick={() => handleDownload("pdf", "female")}
+                  disabled={loading}
+                  className="w-full py-2 px-3 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  Female Template (PDF)
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Right Column - Preview */}
+        <div className="lg:col-span-2">
+          <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 shadow-sm sticky top-24">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                Certificate Preview
+              </h3>
+              <div className="flex gap-2">
+                <button
+                  onClick={() => setSelectedTemplate("male")}
+                  className={`px-4 py-2 rounded-lg font-medium transition-all ${
+                    selectedTemplate === "male"
+                      ? "bg-indigo-600 text-white"
+                      : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
                   }`}
                 >
                   Male
                 </button>
                 <button
-                  type="button"
-                  onClick={() => setPreviewTemplate("female")}
-                  className={`px-3 py-1.5 text-xs font-medium transition-colors ${
-                    previewTemplate === "female"
-                      ? "bg-[#5227FF] text-white"
-                      : "bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200"
+                  onClick={() => setSelectedTemplate("female")}
+                  className={`px-4 py-2 rounded-lg font-medium transition-all ${
+                    selectedTemplate === "female"
+                      ? "bg-indigo-600 text-white"
+                      : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
                   }`}
                 >
                   Female
@@ -833,77 +667,38 @@ export default function CertificateGenerator() {
               </div>
             </div>
 
-            <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
-              Drag the floating field handles to fix misalignment precisely.
-            </p>
-
-            {isAutoRendering ? (
-              <p className="text-xs text-indigo-600 dark:text-indigo-300 mb-3">Updating preview automatically...</p>
-            ) : null}
-
-            <div
-              ref={previewSurfaceRef}
-              className={`aspect-[1.414/1] w-full rounded-xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-white dark:bg-black/20 flex items-center justify-center relative ${dragState ? "select-none" : ""}`}
-            >
+            <div className="rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 p-4 min-h-96 flex items-center justify-center overflow-auto">
               {previewUrl ? (
-                <>
-                  <Image src={previewUrl} alt="Generated certificate preview" fill unoptimized className="object-contain" />
-
-                  <div className="absolute inset-0">
-                    {DRAG_FIELDS.map((field) => {
-                      const base = TEMPLATE_PLACEMENTS[previewTemplate][field.baseKey];
-                      const x = base.x + activeTemplateAdjustments[field.xKey];
-                      const y = base.y + activeTemplateAdjustments[field.yKey];
-
-                      return (
-                        <button
-                          key={field.id}
-                          type="button"
-                          onPointerDown={(event) => startDragging(field, event)}
-                          className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#5227FF] text-white text-[10px] px-2.5 py-1 shadow-lg border border-white/70 cursor-move active:scale-95"
-                          style={{ left: `${x * 100}%`, top: `${y * 100}%` }}
-                          title={`Drag ${field.label}`}
-                        >
-                          <span className="inline-flex items-center gap-1">
-                            <Move size={11} /> {field.label}: {field.getValue(form)}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </>
+                <div className="relative w-full">
+                  <img
+                    src={previewUrl}
+                    alt="Certificate preview"
+                    className="w-full h-auto rounded-lg shadow-lg"
+                  />
+                </div>
               ) : (
-                <p className="text-sm text-gray-500 dark:text-gray-400 px-4 text-center">
-                  Fill details and generate preview to start drag editing.
-                </p>
+                <div className="text-center">
+                  <FileImage size={48} className="mx-auto text-gray-400 mb-3" />
+                  <p className="text-gray-600 dark:text-gray-400">
+                    Fill in all details and click
+                    <br />
+                    <strong>"Generate Preview"</strong> to see the certificate
+                  </p>
+                </div>
               )}
             </div>
 
-            <button
-              type="button"
-              onClick={async () => {
-                if (!isFormValid || isBusy) {
-                  return;
-                }
-
-                setIsBusy(true);
-                setErrorMessage("");
-                try {
-                  await generatePreviewForTemplate(previewTemplate);
-                } catch (error) {
-                  setErrorMessage(error instanceof Error ? error.message : "Could not refresh preview.");
-                } finally {
-                  setIsBusy(false);
-                }
-              }}
-              disabled={!isFormValid || isBusy}
-              className="w-full mt-3 rounded-xl border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-200 font-medium py-2.5 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-            >
-              Refresh Preview
-            </button>
+            {previewUrl && (
+              <div className="mt-4 p-4 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-900/40">
+                <p className="text-sm text-blue-900 dark:text-blue-200">
+                  ✓ Preview is ready. You can now download the certificate in
+                  PNG or PDF format.
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
