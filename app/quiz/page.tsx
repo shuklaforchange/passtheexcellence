@@ -32,6 +32,20 @@ const practiceTests = [
     noOfQuestions: "25 Questions",
   },
   {
+    title: "C1 Level Test",
+    level: "Advanced",
+    duration: "30 min",
+    link: "/quiz/c1-level-quiz",
+    noOfQuestions: "25 Questions",
+  },
+  {
+    title: "C2 Level Test",
+    level: "Advanced",
+    duration: "30 min",
+    link: "/quiz/c2-level-test",
+    noOfQuestions: "25 Questions",
+  },
+  {
     title: "Practice Set 1",
     level: "Advanced",
     duration: "30 min",

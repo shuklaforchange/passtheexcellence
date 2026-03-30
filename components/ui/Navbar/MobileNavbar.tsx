@@ -32,6 +32,7 @@ export default function MobileNavbar() {
     { name: "Courses", href: "/courses" },
     { name: "Enroll", href: "/enroll" },
     { name: "Study", href: "/study" },
+    { name: "Quiz", href: "/quiz" },
     { name: "About Us", href: "/about" },
     { name: "Contact", href: "/contact" },
   ];

@@ -20,9 +20,24 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.passtheexcellence.com"),
   title: "Pass The Excellence | Online German Language Classes in Nepal",
   description:
     "Pass The Excellence is Nepal's most affordable and effective online German language institute. Join our A1, A2, B1, and personalized German courses, taught by certified instructors. Start your journey to study or work in Germany today!",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
   keywords: [
     "German language classes Nepal",
     "Online German course in Nepal",
@@ -39,13 +54,13 @@ export const metadata: Metadata = {
     "Affordable German classes",
     "German language instructor Nepal",
     "Pass The Excellence",
-    "Learn German in Nepali"
+    "Learn German in Nepali",
   ],
   openGraph: {
     title: "Pass The Excellence | Online German Language Classes in Nepal",
     description:
       "Nepal's most affordable and effective online German language institute. Certified instructors, live and recorded classes, and exam preparation for A1, A2, B1 levels.",
-    url: "https://passtheexcellence.com/",
+    url: "https://www.passtheexcellence.com/",
     siteName: "Pass The Excellence",
     images: [
       {

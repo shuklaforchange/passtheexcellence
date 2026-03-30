@@ -12,13 +12,12 @@ const studyFaqs = [
     answer:
       "While it is possible to go to Germany without knowing German, it is highly recommended to have at least basic proficiency in the language. Knowing German will greatly enhance your experience, improve your job prospects, and help you integrate into the local community.",
   },
-{
-  no: 2,
-  question: "What is the cost to apply for Ausbildung?",
-  answer:
-    "Applying for an Ausbildung program is generally free. There is no application fee when you apply directly to companies, and Ausbildung training itself does not require tuition fees. In fact, companies provide a monthly stipend (salary) during the training period. However, candidates may need to cover personal expenses such as language courses, document preparation, visa fees, and travel costs, if applicable.",
-}
-,
+  {
+    no: 2,
+    question: "What is the cost to apply for Ausbildung?",
+    answer:
+      "Applying for an Ausbildung program is generally free. There is no application fee when you apply directly to companies, and Ausbildung training itself does not require tuition fees. In fact, companies provide a monthly stipend (salary) during the training period. However, candidates may need to cover personal expenses such as language courses, document preparation, visa fees, and travel costs, if applicable.",
+  },
   {
     no: 3,
     question:
@@ -183,7 +182,7 @@ const practiceTests = [
     title: "C1 Level Test",
     level: "Advanced",
     duration: "30 min",
-    link: "/quiz/c1-level-test",
+    link: "/quiz/c1-level-quiz",
     noOfQuestions: "25 Questions",
   },
   {
