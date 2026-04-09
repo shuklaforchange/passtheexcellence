@@ -13,19 +13,33 @@ import {
 } from "lucide-react";
 
 const TEMPLATE_PATHS = {
-  male: "/male-certificate.pdf",
-  female: "/female-certificate.pdf",
+  nirajan: {
+    male: "/nmale.pdf",
+    female: "/nfemale.pdf",
+  },
+  shubhechchha: {
+    male: "/smale.pdf",
+    female: "/sfemale.pdf",
+  },
 } as const;
 
-type TemplateType = keyof typeof TEMPLATE_PATHS;
+const INSTRUCTOR_OPTIONS = [
+  { value: "nirajan", label: "Nirajan Dahal" },
+  { value: "shubhechchha", label: "Shubhechchha Karki" },
+] as const;
+
+const GENDER_OPTIONS = ["male", "female"] as const;
+
+type StudentGender = (typeof GENDER_OPTIONS)[number];
+type InstructorType = (typeof INSTRUCTOR_OPTIONS)[number]["value"];
 
 type CertificateData = {
   name: string;
-  gender: "male" | "female";
+  gender: StudentGender;
   courseLevel: string;
   courseDuration: string;
   completionDate: string;
-  instructor: string;
+  instructor: InstructorType;
 };
 
 type PdfJsModule = {
@@ -52,7 +66,7 @@ const initialFormData: CertificateData = {
   courseLevel: "A1",
   courseDuration: "3 Months",
   completionDate: "",
-  instructor: "",
+  instructor: "nirajan",
 };
 
 const TEMPLATE_PLACEMENTS = {
@@ -114,14 +128,13 @@ const TEMPLATE_PLACEMENTS = {
 
 const certificateStyle = {
   color: "#2f2f2f",
-  nameFontFamily: "Georgia, 'Times New Roman', serif",
   detailsFontFamily: "Arial, sans-serif",
 };
 
 function formatDate(dateStr: string): string {
   if (!dateStr) return "";
   try {
-    const date = new Date(dateStr + "T00:00:00Z");
+    const date = new Date(`${dateStr}T00:00:00Z`);
     if (isNaN(date.getTime())) return dateStr;
     return new Intl.DateTimeFormat("en-GB", {
       day: "2-digit",
@@ -133,10 +146,13 @@ function formatDate(dateStr: string): string {
   }
 }
 
+function normalizeText(value: string, maxLength = 120): string {
+  return value.replace(/\s+/g, " ").trim().slice(0, maxLength);
+}
+
 async function loadPdfJs(): Promise<PdfJsModule> {
   const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
-  // Set worker source to the public folder
-  (pdfjs as any).GlobalWorkerOptions.workerSrc = `/pdf.worker.min.js`;
+  (pdfjs as any).GlobalWorkerOptions.workerSrc = "/pdf.worker.min.js";
   return pdfjs as unknown as PdfJsModule;
 }
 
@@ -149,7 +165,7 @@ function drawText(
   fontSize: number,
   fontFamily: string,
   align: "left" | "center" = "center",
-  isBold: boolean = false,
+  isBold = false,
 ) {
   if (!text.trim()) return;
 
@@ -161,13 +177,10 @@ function drawText(
   const weight = isBold ? "600" : "400";
   let finalFont = `${weight} ${size}px ${fontFamily}`;
 
-  // Test the text width and reduce font size if needed
   while (size > 10) {
     ctx.font = finalFont;
     const metrics = ctx.measureText(text);
-    if (metrics.width <= maxWidth) {
-      break;
-    }
+    if (metrics.width <= maxWidth) break;
     size -= 2;
     finalFont = `${weight} ${size}px ${fontFamily}`;
   }
@@ -176,19 +189,21 @@ function drawText(
   ctx.fillText(text, x, y);
 }
 
+function resolveTemplatePath(instructor: InstructorType, gender: StudentGender) {
+  return TEMPLATE_PATHS[instructor][gender];
+}
+
 async function generateCertificateCanvas(
-  template: TemplateType,
+  templatePath: string,
   data: CertificateData,
 ): Promise<HTMLCanvasElement> {
-  const response = await fetch(TEMPLATE_PATHS[template]);
+  const response = await fetch(templatePath);
   if (!response.ok) throw new Error("Failed to load certificate template");
 
   const arrayBuffer = await response.arrayBuffer();
   const pdfjs = await loadPdfJs();
 
-  const pdf = await pdfjs.getDocument({
-    data: arrayBuffer,
-  }).promise;
+  const pdf = await pdfjs.getDocument({ data: arrayBuffer }).promise;
   const page = await pdf.getPage(1);
   const viewport = page.getViewport({ scale: 2.5 });
 
@@ -201,71 +216,67 @@ async function generateCertificateCanvas(
 
   await page.render({ canvasContext: ctx, viewport }).promise;
 
-  const positions = TEMPLATE_PLACEMENTS[template];
+  const positions = TEMPLATE_PLACEMENTS[data.gender];
+  const normalizedData = {
+    ...data,
+    name: normalizeText(data.name, 80),
+    courseLevel: normalizeText(data.courseLevel, 20),
+    courseDuration: normalizeText(data.courseDuration, 40),
+  };
 
-  // Draw name
   drawText(
     ctx,
-    data.name,
+    normalizedData.name,
     canvas.width * positions.name.x,
     canvas.height * positions.name.y,
     canvas.width * positions.name.maxWidth,
     Math.max(48, Math.floor(canvas.width * 0.042)),
     certificateStyle.detailsFontFamily,
     "center",
-    false,
   );
 
-  // Draw course level in sentence (in the dashed area)
   drawText(
     ctx,
-    data.courseLevel,
+    normalizedData.courseLevel,
     canvas.width * positions.courseLevelInSentence.x,
     canvas.height * positions.courseLevelInSentence.y,
     canvas.width * positions.courseLevelInSentence.maxWidth,
     Math.max(28, Math.floor(canvas.width * 0.025)),
     certificateStyle.detailsFontFamily,
     "center",
-    false,
   );
 
-  // Draw course level in table (below in the Course Level: row)
   drawText(
     ctx,
-    data.courseLevel,
+    normalizedData.courseLevel,
     canvas.width * positions.courseLevelInTable.x,
     canvas.height * positions.courseLevelInTable.y,
     canvas.width * positions.courseLevelInTable.maxWidth,
     36,
     certificateStyle.detailsFontFamily,
     "left",
-    false,
   );
 
-  // Draw duration
   drawText(
     ctx,
-    data.courseDuration,
+    normalizedData.courseDuration,
     canvas.width * positions.courseDuration.x,
     canvas.height * positions.courseDuration.y,
     canvas.width * positions.courseDuration.maxWidth,
     36,
     certificateStyle.detailsFontFamily,
     "left",
-    false,
   );
 
-  // Draw completion date
   drawText(
     ctx,
-    formatDate(data.completionDate),
+    formatDate(normalizedData.completionDate),
     canvas.width * positions.completionDate.x,
     canvas.height * positions.completionDate.y,
     canvas.width * positions.completionDate.maxWidth,
     36,
     certificateStyle.detailsFontFamily,
     "left",
-    false,
   );
 
   return canvas;
@@ -281,19 +292,20 @@ function downloadFile(
     link.href = canvas.toDataURL("image/png");
     link.download = `${filename}.png`;
     link.click();
-  } else {
-    const width = canvas.width;
-    const height = canvas.height;
-    const orientation = width > height ? "landscape" : "portrait";
-    const pdf = new jsPDF({
-      orientation,
-      unit: "px",
-      format: [width, height],
-    });
-    const imageData = canvas.toDataURL("image/png");
-    pdf.addImage(imageData, "PNG", 0, 0, width, height);
-    pdf.save(`${filename}.pdf`);
+    return;
   }
+
+  const width = canvas.width;
+  const height = canvas.height;
+  const orientation = width > height ? "landscape" : "portrait";
+  const pdf = new jsPDF({
+    orientation,
+    unit: "px",
+    format: [width, height],
+  });
+  const imageData = canvas.toDataURL("image/png");
+  pdf.addImage(imageData, "PNG", 0, 0, width, height);
+  pdf.save(`${filename}.pdf`);
 }
 
 function sanitizeFilename(name: string): string {
@@ -309,18 +321,28 @@ function sanitizeFilename(name: string): string {
 export default function CertificateGenerator() {
   const [formData, setFormData] = useState<CertificateData>(initialFormData);
   const [previewUrl, setPreviewUrl] = useState<string>("");
-  const [selectedTemplate, setSelectedTemplate] =
-    useState<TemplateType>("male");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>("");
   const [success, setSuccess] = useState<string>("");
 
+  const selectedTemplatePath = useMemo(() => {
+    return resolveTemplatePath(formData.instructor, formData.gender);
+  }, [formData.instructor, formData.gender]);
+
+  const selectedTemplateLabel = useMemo(() => {
+    const instructorLabel =
+      INSTRUCTOR_OPTIONS.find((option) => option.value === formData.instructor)
+        ?.label ?? "Instructor";
+    const genderLabel = formData.gender === "male" ? "Male" : "Female";
+    return `${instructorLabel} · ${genderLabel} Template`;
+  }, [formData.instructor, formData.gender]);
+
   const isFormValid = useMemo(() => {
     return (
-      formData.name.trim().length > 0 &&
-      formData.courseLevel.trim().length > 0 &&
-      formData.courseDuration.trim().length > 0 &&
-      formData.completionDate.trim().length > 0
+      normalizeText(formData.name).length > 0 &&
+      normalizeText(formData.courseLevel).length > 0 &&
+      normalizeText(formData.courseDuration).length > 0 &&
+      normalizeText(formData.completionDate).length > 0
     );
   }, [formData]);
 
@@ -343,10 +365,7 @@ export default function CertificateGenerator() {
     setError("");
 
     try {
-      const canvas = await generateCertificateCanvas(
-        selectedTemplate,
-        formData,
-      );
+      const canvas = await generateCertificateCanvas(selectedTemplatePath, formData);
       setPreviewUrl(canvas.toDataURL("image/png"));
       setSuccess("Preview generated successfully!");
       setTimeout(() => setSuccess(""), 3000);
@@ -358,12 +377,10 @@ export default function CertificateGenerator() {
     } finally {
       setLoading(false);
     }
-  }, [selectedTemplate, formData, isFormValid]);
+  }, [selectedTemplatePath, formData, isFormValid]);
 
   const handleDownload = useCallback(
-    async (format: "pdf" | "png", gender?: "male" | "female") => {
-      const template: TemplateType = gender || formData.gender;
-
+    async (format: "pdf" | "png") => {
       if (!isFormValid) {
         setError("Please fill all required fields");
         return;
@@ -373,8 +390,8 @@ export default function CertificateGenerator() {
       setError("");
 
       try {
-        const canvas = await generateCertificateCanvas(template, formData);
-        const filename = `${sanitizeFilename(formData.name)}-${template}-certificate`;
+        const canvas = await generateCertificateCanvas(selectedTemplatePath, formData);
+        const filename = `${sanitizeFilename(formData.name)}-${formData.instructor}-${formData.gender}-certificate`;
         downloadFile(canvas, filename, format);
         setSuccess(
           `Certificate downloaded successfully as ${format.toUpperCase()}!`,
@@ -391,10 +408,9 @@ export default function CertificateGenerator() {
         setLoading(false);
       }
     },
-    [formData, isFormValid],
+    [formData, isFormValid, selectedTemplatePath],
   );
 
-  // Auto-generate preview when form changes
   useEffect(() => {
     if (!previewUrl || !isFormValid) return;
 
@@ -407,10 +423,9 @@ export default function CertificateGenerator() {
 
   return (
     <div className="w-full max-w-7xl mx-auto">
-      {/* Header */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-3">
-          <div className="p-2 bg-gradient-to-br from-indigo-600 to-blue-600 rounded-xl">
+          <div className="p-2 bg-linear-to-br from-indigo-600 to-blue-600 rounded-xl">
             <Sparkles size={24} className="text-white" />
           </div>
           <div>
@@ -418,21 +433,42 @@ export default function CertificateGenerator() {
               Certificate Generator
             </h2>
             <p className="text-gray-600 dark:text-gray-300 text-sm mt-1">
-              Create professional certificates for your students with ease
+              Choose instructor and student details, then download the correct template instantly.
             </p>
           </div>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left Column - Form */}
         <div className="lg:col-span-1 space-y-4">
           <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 shadow-sm">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
               Student Information
             </h3>
 
-            {/* Student Name */}
+            <div className="mb-4">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Student Gender *
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                {GENDER_OPTIONS.map((gender) => (
+                  <button
+                    key={gender}
+                    type="button"
+                    onClick={() => updateField("gender", gender)}
+                    className={`py-2 px-3 rounded-lg font-medium transition-all ${
+                      formData.gender === gender
+                        ? "bg-indigo-600 text-white shadow-md"
+                        : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
+                    }`}
+                    aria-pressed={formData.gender === gender}
+                  >
+                    {gender.charAt(0).toUpperCase() + gender.slice(1)}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <div className="mb-4">
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                 Full Name *
@@ -442,36 +478,11 @@ export default function CertificateGenerator() {
                 value={formData.name}
                 onChange={(e) => updateField("name", e.target.value)}
                 placeholder="Enter student's full name"
+                maxLength={80}
                 className="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
               />
             </div>
 
-            {/* Gender Selection */}
-            <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Gender (Template) *
-              </label>
-              <div className="grid grid-cols-2 gap-2">
-                {["male", "female"].map((gender) => (
-                  <button
-                    key={gender}
-                    onClick={() => {
-                      updateField("gender", gender as "male" | "female");
-                      setSelectedTemplate(gender as TemplateType);
-                    }}
-                    className={`py-2 px-3 rounded-lg font-medium transition-all ${
-                      formData.gender === gender
-                        ? "bg-indigo-600 text-white shadow-md"
-                        : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
-                    }`}
-                  >
-                    {gender.charAt(0).toUpperCase() + gender.slice(1)}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Course Level */}
             <div className="mb-4">
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                 Language Level *
@@ -490,7 +501,6 @@ export default function CertificateGenerator() {
               </select>
             </div>
 
-            {/* Course Duration */}
             <div className="mb-4">
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                 Course Duration *
@@ -500,11 +510,11 @@ export default function CertificateGenerator() {
                 value={formData.courseDuration}
                 onChange={(e) => updateField("courseDuration", e.target.value)}
                 placeholder="e.g., 3 Months, 6 Weeks"
+                maxLength={40}
                 className="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
               />
             </div>
 
-            {/* Completion Date */}
             <div className="mb-4">
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                 Completion Date *
@@ -517,25 +527,40 @@ export default function CertificateGenerator() {
               />
             </div>
 
-            {/* Instructor Name (Optional) */}
             <div className="mb-6">
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Instructor Name
+                Instructor *
               </label>
-              <input
-                type="text"
+              <select
                 value={formData.instructor}
-                onChange={(e) => updateField("instructor", e.target.value)}
-                placeholder="Optional instructor name"
+                onChange={(e) =>
+                  updateField("instructor", e.target.value as InstructorType)
+                }
                 className="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
-              />
+              >
+                {INSTRUCTOR_OPTIONS.map((instructor) => (
+                  <option key={instructor.value} value={instructor.value}>
+                    {instructor.label}
+                  </option>
+                ))}
+              </select>
             </div>
 
-            {/* Generate Preview Button */}
+            <div className="mb-6">
+              <div className="rounded-lg border border-indigo-200 dark:border-indigo-900/50 bg-indigo-50 dark:bg-indigo-900/20 p-3">
+                <p className="text-sm text-indigo-900 dark:text-indigo-200 font-medium">
+                  Active Template
+                </p>
+                <p className="text-sm text-indigo-700 dark:text-indigo-300 mt-1">
+                  {selectedTemplateLabel}
+                </p>
+              </div>
+            </div>
+
             <button
               onClick={generatePreview}
               disabled={!isFormValid || loading}
-              className="w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-semibold hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-4 rounded-lg bg-linear-to-r from-indigo-600 to-blue-600 text-white font-semibold hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {loading ? (
                 <>
@@ -551,12 +576,11 @@ export default function CertificateGenerator() {
             </button>
           </div>
 
-          {/* Status Messages */}
           {error && (
             <div className="rounded-lg border border-red-200 dark:border-red-900/40 bg-red-50 dark:bg-red-900/20 p-4 flex gap-3">
               <AlertCircle
                 size={18}
-                className="text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5"
+                className="text-red-600 dark:text-red-400 shrink-0 mt-0.5"
               />
               <p className="text-sm text-red-800 dark:text-red-300">{error}</p>
             </div>
@@ -566,7 +590,7 @@ export default function CertificateGenerator() {
             <div className="rounded-lg border border-green-200 dark:border-green-900/40 bg-green-50 dark:bg-green-900/20 p-4 flex gap-3">
               <CheckCircle
                 size={18}
-                className="text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5"
+                className="text-green-600 dark:text-green-400 shrink-0 mt-0.5"
               />
               <p className="text-sm text-green-800 dark:text-green-300">
                 {success}
@@ -574,7 +598,6 @@ export default function CertificateGenerator() {
             </div>
           )}
 
-          {/* Download Buttons */}
           {previewUrl && (
             <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 shadow-sm space-y-3">
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
@@ -582,7 +605,7 @@ export default function CertificateGenerator() {
               </h3>
 
               <button
-                onClick={() => handleDownload("png", formData.gender)}
+                onClick={() => handleDownload("png")}
                 disabled={loading}
                 className="w-full py-2.5 px-4 rounded-lg border-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 dark:border-indigo-500 font-semibold hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
@@ -591,7 +614,7 @@ export default function CertificateGenerator() {
               </button>
 
               <button
-                onClick={() => handleDownload("pdf", formData.gender)}
+                onClick={() => handleDownload("pdf")}
                 disabled={loading}
                 className="w-full py-2.5 px-4 rounded-lg border-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 dark:border-indigo-500 font-semibold hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
@@ -599,72 +622,22 @@ export default function CertificateGenerator() {
                 Download as PDF
               </button>
 
-              <div className="pt-3 border-t border-gray-200 dark:border-gray-800 space-y-2">
-                <p className="text-xs font-medium text-gray-600 dark:text-gray-400">
-                  Download Both Templates:
-                </p>
-                <button
-                  onClick={() => handleDownload("png", "male")}
-                  disabled={loading}
-                  className="w-full py-2 px-3 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  Male Template (PNG)
-                </button>
-                <button
-                  onClick={() => handleDownload("pdf", "male")}
-                  disabled={loading}
-                  className="w-full py-2 px-3 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  Male Template (PDF)
-                </button>
-                <button
-                  onClick={() => handleDownload("png", "female")}
-                  disabled={loading}
-                  className="w-full py-2 px-3 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  Female Template (PNG)
-                </button>
-                <button
-                  onClick={() => handleDownload("pdf", "female")}
-                  disabled={loading}
-                  className="w-full py-2 px-3 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  Female Template (PDF)
-                </button>
-              </div>
+              <p className="text-xs text-gray-500 dark:text-gray-400 pt-1">
+                Downloads the selected instructor + student gender template.
+              </p>
             </div>
           )}
         </div>
 
-        {/* Right Column - Preview */}
         <div className="lg:col-span-2">
           <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-6 shadow-sm sticky top-24">
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center justify-between mb-4 gap-3">
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
                 Certificate Preview
               </h3>
-              <div className="flex gap-2">
-                <button
-                  onClick={() => setSelectedTemplate("male")}
-                  className={`px-4 py-2 rounded-lg font-medium transition-all ${
-                    selectedTemplate === "male"
-                      ? "bg-indigo-600 text-white"
-                      : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
-                  }`}
-                >
-                  Male
-                </button>
-                <button
-                  onClick={() => setSelectedTemplate("female")}
-                  className={`px-4 py-2 rounded-lg font-medium transition-all ${
-                    selectedTemplate === "female"
-                      ? "bg-indigo-600 text-white"
-                      : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
-                  }`}
-                >
-                  Female
-                </button>
-              </div>
+              <span className="text-xs font-medium px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 text-center">
+                {selectedTemplateLabel}
+              </span>
             </div>
 
             <div className="rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 p-4 min-h-96 flex items-center justify-center overflow-auto">
@@ -682,7 +655,7 @@ export default function CertificateGenerator() {
                   <p className="text-gray-600 dark:text-gray-400">
                     Fill in all details and click
                     <br />
-                    <strong>"Generate Preview"</strong> to see the certificate
+                    <strong>Generate Preview</strong> to see the certificate.
                   </p>
                 </div>
               )}
@@ -691,8 +664,7 @@ export default function CertificateGenerator() {
             {previewUrl && (
               <div className="mt-4 p-4 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-900/40">
                 <p className="text-sm text-blue-900 dark:text-blue-200">
-                  ✓ Preview is ready. You can now download the certificate in
-                  PNG or PDF format.
+                  Preview is ready. Download in PNG or PDF format.
                 </p>
               </div>
             )}

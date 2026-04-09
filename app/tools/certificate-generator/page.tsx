@@ -7,7 +7,7 @@ import { ErrorBoundary } from "@/components/ui/tools/ErrorBoundary";
 export const metadata: Metadata = {
   title: "Certificate Generator | Pass The Excellence",
   description:
-    "Generate professional male and female German language course completion certificates. Download as PNG or PDF with custom student details.",
+    "Generate professional German language course completion certificates using instructor and student gender-based templates. Download as PNG or PDF.",
   keywords: [
     "certificate generator",
     "course completion",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function CertificateGeneratorPage() {
   return (
-    <main className="w-full min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-950 dark:to-gray-900">
+    <main className="w-full min-h-screen bg-linear-to-b from-gray-50 to-gray-100 dark:from-gray-950 dark:to-gray-900">
       {/* Header with Breadcrumb */}
       <section className="w-full px-3 sm:px-4 md:px-8 lg:px-16 xl:px-24 py-6 md:py-8 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/50">
         <div className="max-w-7xl mx-auto">
@@ -43,7 +43,8 @@ export default function CertificateGeneratorPage() {
           </h1>
           <p className="mt-2 text-gray-600 dark:text-gray-400">
             Create professional German language course completion certificates
-            for male and female students. Download as PNG or PDF.
+            with instructor and student gender-based templates. Download as PNG
+            or PDF.
           </p>
         </div>
       </section>
@@ -77,11 +78,12 @@ export default function CertificateGeneratorPage() {
             {/* Tip 2 */}
             <div className="bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 rounded-xl p-6">
               <h3 className="font-bold text-gray-900 dark:text-white mb-2">
-                👥 Male & Female Templates
+                👥 Instructor + Gender Templates
               </h3>
               <p className="text-sm text-gray-700 dark:text-gray-300">
-                Select from separate male and female certificate templates
-                specifically designed for Pass The Excellence.
+                Choose between Nirajan Dahal and Shubhechchha Karki, then pick
+                student gender to use the correct certificate template
+                automatically.
               </p>
             </div>
 
