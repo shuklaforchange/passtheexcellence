@@ -24,9 +24,6 @@ export const metadata: Metadata = {
   title: "Pass The Excellence | Online German Language Classes in Nepal",
   description:
     "Pass The Excellence is Nepal's most affordable and effective online German language institute. Join our A1, A2, B1, and personalized German courses, taught by certified instructors. Start your journey to study or work in Germany today!",
-  alternates: {
-    canonical: "/",
-  },
   robots: {
     index: true,
     follow: true,
