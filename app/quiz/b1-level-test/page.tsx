@@ -1,5 +1,3 @@
-"use client";
-
 import GermanQuiz from "@/components/ui/QuizComponent";
 
 const germanQuizB1 = [
@@ -219,13 +217,170 @@ export default function GermanTestPage() {
   const quizTitle = "B1 Level German Test";
   return (
     <main className="min-h-[80vh] py-12 px-4 bg-white dark:bg-slate-900 transition-colors duration-300 mt-15  ">
-      <div className="flex flex-col items-center justify-center mt-15">
+      <div className="flex flex-col items-center justify-center mt-12">
         <GermanQuiz
           questions={germanQuizB1}
           quizTitle={quizTitle}
           timeLimit={30}
         />
       </div>
+
+      <article className="max-w-4xl mx-auto mt-14 space-y-6">
+        <header className="text-center space-y-4">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            B1 German Level Guide: Reaching True Independent Communication
+          </h1>
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed">
+            B1 is a major milestone in German learning. At this level, you are
+            expected to handle real conversations, explain your opinions, and
+            understand clear standard language on familiar topics. If A2 is
+            survival German, B1 is independent German.
+          </p>
+        </header>
+
+        <section className="grid md:grid-cols-2 gap-5">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-slate-50 dark:bg-slate-800/60">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">
+              What B1 Means in Practice
+            </h2>
+            <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+              B1 learners can deal with travel situations, discuss familiar
+              themes, produce connected text on experiences, and describe goals
+              and reasons. This level is widely required for vocational tracks,
+              integration pathways, and stronger exam progression.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-slate-900">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">
+              Who Benefits Most from This B1 Test
+            </h2>
+            <ul className="space-y-2 text-slate-600 dark:text-slate-300 list-disc pl-5">
+              <li>Learners transitioning from A2 to intermediate German</li>
+              <li>Students preparing for Goethe B1 style questions</li>
+              <li>Job seekers needing stronger practical communication</li>
+              <li>Anyone wanting a realistic B1 checkpoint</li>
+            </ul>
+          </div>
+        </section>
+
+        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 sm:p-7 bg-white dark:bg-slate-900">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
+            B1 Skills That Matter Most
+          </h2>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4">
+              <h3 className="font-semibold text-slate-900 dark:text-white mb-2">
+                Sentence Complexity
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Better control of connectors, dependent clauses, and structure
+                in statements, explanations, and comparisons.
+              </p>
+            </div>
+            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4">
+              <h3 className="font-semibold text-slate-900 dark:text-white mb-2">
+                Precision in Grammar
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Correct use of cases, reflexive verbs, tense patterns, and
+                sentence transformations found in intermediate exams.
+              </p>
+            </div>
+            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4">
+              <h3 className="font-semibold text-slate-900 dark:text-white mb-2">
+                Contextual Reading
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Understanding intent, tone, and logic in announcements,
+                messages, and short informative passages.
+              </p>
+            </div>
+            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4">
+              <h3 className="font-semibold text-slate-900 dark:text-white mb-2">
+                Practical Fluency
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Expressing personal viewpoints, giving reasons, and handling
+                everyday social and workplace communication.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 sm:p-7 bg-slate-50 dark:bg-slate-800/60">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
+            About This B1 Quiz
+          </h2>
+          <div className="grid sm:grid-cols-3 gap-4 mb-4">
+            <div className="rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-700">
+              <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                Questions
+              </p>
+              <p className="text-xl font-bold text-slate-900 dark:text-white">
+                25 MCQs
+              </p>
+            </div>
+            <div className="rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-700">
+              <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                Time Limit
+              </p>
+              <p className="text-xl font-bold text-slate-900 dark:text-white">
+                30 Minutes
+              </p>
+            </div>
+            <div className="rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-700">
+              <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                Focus
+              </p>
+              <p className="text-xl font-bold text-slate-900 dark:text-white">
+                Intermediate Logic
+              </p>
+            </div>
+          </div>
+          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+            This B1 quiz emphasizes grammar in context, sentence flow, and
+            practical comprehension rather than isolated memorization. Use your
+            result to identify weak points and then revise with level-specific
+            reading and writing exercises.
+          </p>
+        </section>
+
+        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 sm:p-7 bg-white dark:bg-slate-900">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
+            Quick B1 FAQ
+          </h2>
+          <div className="space-y-4 text-slate-600 dark:text-slate-300">
+            <div>
+              <h3 className="font-semibold text-slate-900 dark:text-white">
+                Is B1 considered conversational German?
+              </h3>
+              <p>
+                Yes. B1 typically indicates independent communication in many
+                real-world situations, though advanced nuance still needs work.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-slate-900 dark:text-white">
+                How much vocabulary should I know at B1?
+              </h3>
+              <p>
+                Learners often work with around 2000 words, but active usage and
+                context understanding are more important than raw numbers.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-slate-900 dark:text-white">
+                What score suggests I am close to B2?
+              </h3>
+              <p>
+                Reaching 75 percent or higher consistently under timed
+                conditions is a strong sign of B1 stability.
+              </p>
+            </div>
+          </div>
+        </section>
+      </article>
+
     </main>
   );
 }

@@ -1,4 +1,3 @@
-"use client";
 import GermanQuiz from "@/components/ui/QuizComponent";
 
 const germanQuizA1 = [
@@ -185,13 +184,174 @@ export default function GermanTestPage() {
   const quizTitle = "A1 Level German Test";
   return (
     <main className="min-h-[80vh] py-12 px-4 bg-white dark:bg-slate-900 transition-colors duration-300 mt-15">
-      <div className="flex flex-col items-center justify-center mt-15">
+      <div className="flex flex-col items-center justify-center mt-12">
         <GermanQuiz
           questions={germanQuizA1}
           quizTitle={quizTitle}
           timeLimit={30}
         />
       </div>
+
+      <article className="max-w-4xl mx-auto mt-14 space-y-6">
+        <header className="text-center space-y-4">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            A1 German Level Guide: Your First Real Step Into German
+          </h1>
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed">
+            A1 is the beginner stage of German, but it is not &quot;easy German.&quot;
+            It is where you build the foundation for everything that comes
+            later: introducing yourself, asking basic questions, understanding
+            signs, and handling simple daily conversations. This page gives you
+            a complete A1 roadmap and a timed quiz so you can test your level
+            immediately.
+          </p>
+        </header>
+
+        <section className="grid md:grid-cols-2 gap-5">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-slate-50 dark:bg-slate-800/60">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">
+              What A1 Means in CEFR
+            </h2>
+            <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+              At A1, you can understand and use everyday expressions, talk
+              about personal details, and communicate in familiar situations as
+              long as the other person speaks slowly and clearly. It is ideal
+              for complete beginners preparing for Goethe A1, language school
+              entry checks, or a first structured learning plan.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-slate-900">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">
+              Who Should Take This A1 Quiz
+            </h2>
+            <ul className="space-y-2 text-slate-600 dark:text-slate-300 list-disc pl-5">
+              <li>Absolute beginners in German</li>
+              <li>Students restarting after a long break</li>
+              <li>Learners preparing for Goethe or TELC A1 basics</li>
+              <li>Anyone checking if they are ready for A2</li>
+            </ul>
+          </div>
+        </section>
+
+        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 sm:p-7 bg-white dark:bg-slate-900">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
+            Core Skills You Should Master at A1
+          </h2>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4">
+              <h3 className="font-semibold text-slate-900 dark:text-white mb-2">
+                Grammar Basics
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Present tense verb forms, nominative and accusative, simple word
+                order, modal verbs like konnen and mussen, and essential
+                articles.
+              </p>
+            </div>
+            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4">
+              <h3 className="font-semibold text-slate-900 dark:text-white mb-2">
+                Everyday Vocabulary
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Greetings, numbers, family, food, transport, home, health, and
+                common verbs for daily tasks and routines.
+              </p>
+            </div>
+            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4">
+              <h3 className="font-semibold text-slate-900 dark:text-white mb-2">
+                Reading and Listening
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Understanding simple notices, short messages, and routine
+                questions in predictable real-life contexts.
+              </p>
+            </div>
+            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4">
+              <h3 className="font-semibold text-slate-900 dark:text-white mb-2">
+                Speaking and Writing
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Introducing yourself, asking basic personal questions, and
+                writing short forms or simple personal notes.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 sm:p-7 bg-slate-50 dark:bg-slate-800/60">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
+            About This A1 Quiz
+          </h2>
+          <div className="grid sm:grid-cols-3 gap-4 mb-4">
+            <div className="rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-700">
+              <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                Questions
+              </p>
+              <p className="text-xl font-bold text-slate-900 dark:text-white">
+                25 MCQs
+              </p>
+            </div>
+            <div className="rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-700">
+              <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                Time Limit
+              </p>
+              <p className="text-xl font-bold text-slate-900 dark:text-white">
+                30 Minutes
+              </p>
+            </div>
+            <div className="rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-700">
+              <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                Focus
+              </p>
+              <p className="text-xl font-bold text-slate-900 dark:text-white">
+                Grammar + Usage
+              </p>
+            </div>
+          </div>
+          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+            The A1 quiz checks practical beginner German: articles, pronouns,
+            sentence patterns, essential verbs, and basic comprehension. Treat
+            your score as a diagnostic tool. If you make repeated mistakes in
+            one grammar area, review that topic first before attempting A2.
+          </p>
+        </section>
+
+        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 sm:p-7 bg-white dark:bg-slate-900">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
+            Quick A1 FAQ
+          </h2>
+          <div className="space-y-4 text-slate-600 dark:text-slate-300">
+            <div>
+              <h3 className="font-semibold text-slate-900 dark:text-white">
+                What score is good for A1?
+              </h3>
+              <p>
+                Aiming for at least 70 percent is a healthy benchmark before
+                moving to A2-level material.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-slate-900 dark:text-white">
+                How often should I take this quiz?
+              </h3>
+              <p>
+                Once a week is ideal. Use your incorrect answers to build your
+                weekly revision list.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-slate-900 dark:text-white">
+                Is this useful for Goethe A1 preparation?
+              </h3>
+              <p>
+                Yes. It helps reinforce core grammar and vocabulary required for
+                A1 exam-style communication tasks.
+              </p>
+            </div>
+          </div>
+        </section>
+      </article>
+
     </main>
   );
 }
