@@ -341,13 +341,64 @@ export default function GermanTestPage() {
   const quizTitle = "Practice Set 1";
   return (
     <main className="min-h-[80vh] py-12 px-4 bg-white dark:bg-slate-900 transition-colors duration-300 mt-15">
-      <div className="flex flex-col items-center justify-center mt-15">
+      <div className="flex flex-col items-center justify-center mt-12">
         <GermanQuiz
           questions={practiceQuiz1}
           quizTitle={quizTitle}
           timeLimit={30}
         />
       </div>
+
+      <article className="max-w-4xl mx-auto mt-14 space-y-6">
+        <header className="space-y-3 text-center">
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+            German Practice Set 1: Mixed-Level Accuracy Training
+          </h1>
+          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Practice Set 1 is designed to help you transition smoothly across
+            levels from A1 to C1. Instead of focusing on a single level, this
+            set tests how well you can switch grammar logic, vocabulary, and
+            sentence interpretation under timed conditions.
+          </p>
+        </header>
+
+        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-slate-900">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-3">
+            What This Practice Set Builds
+          </h2>
+          <ul className="list-disc pl-5 space-y-2 text-slate-600 dark:text-slate-300">
+            <li>Fast decision-making across mixed CEFR levels</li>
+            <li>Better control of core grammar patterns in context</li>
+            <li>Stronger awareness of similar-looking answer choices</li>
+            <li>Confidence for real exam-style transitions between topics</li>
+          </ul>
+        </section>
+
+        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-slate-50 dark:bg-slate-800/60">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-3">
+            How To Use Your Result
+          </h2>
+          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Review incorrect answers by level tag. If most mistakes cluster in
+            one level range, spend one revision cycle there before taking the
+            next practice set. This approach makes your score meaningful, not
+            just numerical.
+          </p>
+        </section>
+
+        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-slate-900">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-3">
+            Quick Notes
+          </h2>
+          <div className="space-y-2 text-slate-600 dark:text-slate-300">
+            <p>25 questions • 30 minutes • mixed A1 to C1</p>
+            <p>
+              Recommended target: 70 percent or higher before moving to
+              Practice Set 2.
+            </p>
+          </div>
+        </section>
+      </article>
     </main>
   );
 }

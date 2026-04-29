@@ -213,13 +213,61 @@ export default function GermanTestPage() {
   const quizTitle = "Practice Set 4";
   return (
     <main className="min-h-[80vh] py-12 px-4 bg-white dark:bg-slate-900 transition-colors duration-300 mt-15">
-      <div className="flex flex-col items-center justify-center mt-15">
+      <div className="flex flex-col items-center justify-center mt-12">
         <GermanQuiz
           questions={practiceQuiz4}
           quizTitle={quizTitle}
           timeLimit={30}
         />
       </div>
+
+      <article className="max-w-4xl mx-auto mt-14 space-y-6">
+        <header className="space-y-3 text-center">
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+            German Practice Set 4: Final Mixed-Level Readiness Check
+          </h1>
+          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Practice Set 4 functions as a final mixed checkpoint before you move
+            into targeted level preparation. It combines familiar and tricky
+            structures to test your concentration, control, and consistency.
+          </p>
+        </header>
+
+        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-slate-900">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-3">
+            What This Final Set Evaluates
+          </h2>
+          <ul className="list-disc pl-5 space-y-2 text-slate-600 dark:text-slate-300">
+            <li>Accuracy under continuous timed pressure</li>
+            <li>Grammar flexibility across multiple CEFR bands</li>
+            <li>Reading attention to detail and distractors</li>
+            <li>Overall readiness for focused exam-level practice</li>
+          </ul>
+        </section>
+
+        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-slate-50 dark:bg-slate-800/60">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-3">
+            Next Step After This Quiz
+          </h2>
+          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Use your result as a placement signal. If your mistakes are mostly
+            in beginner items, return to A-level revision. If errors are mostly
+            in complex structures, shift to B2 and C1 focused drills.
+          </p>
+        </section>
+
+        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-slate-900">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-3">
+            Quick Notes
+          </h2>
+          <div className="space-y-2 text-slate-600 dark:text-slate-300">
+            <p>25 questions • 30 minutes • mixed A1 to A2 with revision value</p>
+            <p>
+              Recommended target: maintain 75 percent plus across two attempts.
+            </p>
+          </div>
+        </section>
+      </article>
     </main>
   );
 }
