@@ -19,14 +19,14 @@ export default function DesktopNavbar() {
   const NewUpdates = [
     {
       id: 1,
-      date: "Feb 24, 2025",
+      date: "April 29, 2026",
       title: "Demo Class for New Batches!",
       description:
-        "We are conductiong demo classes for out new A2, B1, and B2 classes on 29th of April, 2025. ",
+        "We are conductiong demo classes for out new A2, B1, and B2 classes on 29th of April, 2026. ",
     },
         {
       id: 2,
-      date: "Feb 24, 2025",
+      date: "May 1, 2026",
       title: "New Batches Starting Soon!",
       description:
         "We are launching our new A2, B1 and B2 classes from 1st of May, 2026. You can joing the demo clas on 29th of April and enroll for the paid classes starting from 1st of May.",
