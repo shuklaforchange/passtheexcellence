@@ -132,6 +132,27 @@ export default function Home() {
               displayOverlayContent
               overlayContent={<span>⭐ B1 Passed</span>}
             />
+            <ResultCard
+              imageSrc="/aarati.png"
+              altText="Student Result"
+              captionText="Our recent results"
+              displayOverlayContent
+              overlayContent={<span>⭐ A1 Passed</span>}
+            />
+            <ResultCard
+              imageSrc="/gourav.png"
+              altText="Student Result"
+              captionText="Our recent results"
+              displayOverlayContent
+              overlayContent={<span>⭐ B2 Passed</span>}
+            />
+            <ResultCard
+              imageSrc="/bikash.png"
+              altText="Student Result"
+              captionText="Our recent results"
+              displayOverlayContent
+              overlayContent={<span>⭐ B1 Passed</span>}
+            />
           </div>
           <h2 className="text-lg text-gray-600 text-center mt-6 p-2 ">
             +Many More

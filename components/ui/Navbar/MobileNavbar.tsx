@@ -39,31 +39,38 @@ export default function MobileNavbar() {
   const NewUpdates = [
     {
       id: 1,
-      date: "Dec 29, 2025",
+      date: "July 23, 2026",
       title: "A1 Demo Class",
       description:
-        "Join our German A1 demo class at 6pm on Dec 29, 2025, to experience our teaching style and curriculum. You can pay and join our paid classes after the demo.",
+        "Join our German A1 demo class at 6pm on July 23, 2026, to experience our teaching style and curriculum. You can pay and join our paid classes after the demo.",
     },
     {
       id: 2,
-      date: "Dec 29, 2025",
-      title: "A2 12th Batch Classes starting!",
+      date: "April 29, 2026",
+      title: "Demo Class for New Batches!",
       description:
-        "We had conducted the demo class for our 12th German A2 classes, More than 25+ students have already enrolled for the classes and the paid classes are starting from today evening.",
+        "We are conductiong demo classes for out new A2, B1, and B2 classes on 29th of April, 2026. ",
     },
     {
       id: 3,
-      date: "Jan 1, 2026",
-      title: "PASS THE EXCELLENCE is Live!",
+      date: "May 1, 2026",
+      title: "New Batches Starting Soon!",
       description:
-        "Our website is now live on passtheexcellence.com. Explore our courses and enroll today to start your learning journey with us.",
+        "We are launching our new A2, B1 and B2 classes from 1st of May, 2026. You can joing the demo clas on 29th of April and enroll for the paid classes starting from 1st of May.",
     },
     {
       id: 4,
-      date: "Dec 30, 2025",
-      title: "2000+ active Students in Our Community",
+      date: "Feb 24, 2025",
+      title: "New Classes Launching Soon!",
       description:
-        "We are now a community of over 2000 active german learners. You too can be a part of this thriving community, just drop a message on our WhatsApp.",
+        "We are launching New A1, A2, B1 Classes and B1 exam preparation classes from 26th of February",
+    },
+    {
+      id: 5,
+      date: "Dec 29, 2025",
+      title: "A2 12th Batch Classes starting!",
+      description:
+        "We had conducted the demo class for our 12th German A2 classes recently, More than 25+ students have already enrolled for the classes and the paid classes are starting from today evening.",
     },
   ];
   return (
