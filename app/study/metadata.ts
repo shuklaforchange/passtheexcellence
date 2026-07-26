@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Study | Pass The Excellence - German Study Resources",
+  title: "Learn German in Nepal: Study Plan, A1-B2 Roadmap and Free Quizzes",
   description:
-    "Access free and premium German study resources, practice sets, and tips to help you succeed in your language learning journey at Pass The Excellence.",
+    "Follow a practical German study roadmap for learners in Nepal. Understand A1, A2, B1 and B2 goals, build better habits, and take free German quizzes.",
   alternates: {
     canonical: "/study",
   },
+  keywords: [
+    "learn German in Nepal",
+    "A1 German language course",
+    "German study resources Nepal",
+    "German language classes Nepal",
+    "study in Germany from Nepal",
+    "Ausbildung German preparation",
+  ],
 };

@@ -1,4 +1,4 @@
-import GermanQuiz from "@/components/ui/QuizComponent";
+import { QuizLearningPage } from "../QuizLearningPage";
 
 const practiceQuiz1 = [
   {
@@ -340,65 +340,48 @@ const practiceQuiz1 = [
 export default function GermanTestPage() {
   const quizTitle = "Practice Set 1";
   return (
-    <main className="min-h-[80vh] py-12 px-4 bg-white dark:bg-slate-900 transition-colors duration-300 mt-15">
-      <div className="flex flex-col items-center justify-center mt-12">
-        <GermanQuiz
-          questions={practiceQuiz1}
-          quizTitle={quizTitle}
-          timeLimit={30}
-        />
-      </div>
-
-      <article className="max-w-4xl mx-auto mt-14 space-y-6">
-        <header className="space-y-3 text-center">
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
-            German Practice Set 1: Mixed-Level Accuracy Training
-          </h1>
-          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Practice Set 1 is designed to help you transition smoothly across
-            levels from A1 to C1. Instead of focusing on a single level, this
-            set tests how well you can switch grammar logic, vocabulary, and
-            sentence interpretation under timed conditions.
-          </p>
-        </header>
-
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-slate-900">
-          <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-3">
-            What This Practice Set Builds
-          </h2>
-          <ul className="list-disc pl-5 space-y-2 text-slate-600 dark:text-slate-300">
-            <li>Fast decision-making across mixed CEFR levels</li>
-            <li>Better control of core grammar patterns in context</li>
-            <li>Stronger awareness of similar-looking answer choices</li>
-            <li>Confidence for real exam-style transitions between topics</li>
-          </ul>
-        </section>
-
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-slate-50 dark:bg-slate-800/60">
-          <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-3">
-            How To Use Your Result
-          </h2>
-          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Review incorrect answers by level tag. If most mistakes cluster in
-            one level range, spend one revision cycle there before taking the
-            next practice set. This approach makes your score meaningful, not
-            just numerical.
-          </p>
-        </section>
-
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-slate-900">
-          <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-3">
-            Quick Notes
-          </h2>
-          <div className="space-y-2 text-slate-600 dark:text-slate-300">
-            <p>25 questions • 30 minutes • mixed A1 to C1</p>
-            <p>
-              Recommended target: 70 percent or higher before moving to
-              Practice Set 2.
-            </p>
-          </div>
-        </section>
-      </article>
-    </main>
+    <QuizLearningPage
+      quizTitle={quizTitle}
+      eyebrow="German Practice Set 1"
+      title="Mixed German Grammar Practice for A1 to C1 Learners"
+      description="Start mixed German practice with questions across beginner, intermediate, and advanced grammar so you can find weak points before choosing a focused level."
+      questions={practiceQuiz1}
+      level="mixed A1 to C1"
+      focus="accuracy training"
+      sections={[
+        {
+          title: "Why Mixed Practice Helps",
+          body: "Mixed practice forces you to switch grammar logic quickly. This is useful for learners in Nepal who have studied multiple German levels but are unsure which topics are still weak.",
+          items: [
+            "Fast decision-making across CEFR levels",
+            "Better control of articles, verbs, word order, and cases",
+            "Awareness of similar-looking answer choices",
+            "Confidence for exam-style topic switching",
+          ],
+        },
+        {
+          title: "How to Review Your Result",
+          body: "Review incorrect answers by level tag. If your mistakes cluster around A1 or A2, repair the foundation first. If they appear in B2 or C1 questions, focus on advanced connectors, passive voice, and formal structures.",
+        },
+        {
+          title: "Recommended Target",
+          body: "Aim for 70 percent or higher before moving to Practice Set 2. A lower score is still useful because it shows exactly where your revision should begin.",
+        },
+      ]}
+      faqs={[
+        {
+          question: "Who should take Practice Set 1?",
+          answer: "It is best for learners who want a broad diagnostic test before choosing A1, A2, B1, B2, C1, or C2 focused practice.",
+        },
+        {
+          question: "Is this practice set for Goethe exam preparation?",
+          answer: "It supports grammar and vocabulary revision, but official exam preparation should also include listening, writing, reading, and speaking tasks.",
+        },
+        {
+          question: "How often should I retake it?",
+          answer: "Retake it after revising your weak topics, not immediately. A three to seven day gap usually makes the second attempt more meaningful.",
+        },
+      ]}
+    />
   );
 }

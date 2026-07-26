@@ -1,122 +1,205 @@
 import Link from "next/link";
-import { GoArrowUpRight } from "react-icons/go";
-import { Clock } from "lucide-react";
+import { ArrowUpRight, Clock, Layers, Target } from "lucide-react";
 
-const practiceTests = [
+const levelTests = [
   {
-    title: "A1 Mock Exam",
+    title: "A1 German Level Test",
+    href: "/quiz/a1-level-test",
     level: "Beginner",
-    duration: "30 min",
-    link: "/quiz/a1-level-test",
-    noOfQuestions: "25 Questions",
+    description:
+      "Check your foundation before starting or completing an A1 German language course in Nepal.",
   },
   {
-    title: "A2 Level Test",
-    level: "Beginner",
-    duration: "30 min",
-    link: "/quiz/a2-level-test",
-    noOfQuestions: "25 Questions",
+    title: "A2 German Level Test",
+    href: "/quiz/a2-level-test",
+    level: "Elementary",
+    description:
+      "Measure everyday communication, sentence order, connectors, and practical grammar.",
   },
   {
-    title: "B1 Level Test",
+    title: "B1 German Level Test",
+    href: "/quiz/b1-level-test",
     level: "Intermediate",
-    duration: "30 min",
-    link: "/quiz/b1-level-test",
-    noOfQuestions: "25 Questions",
+    description:
+      "Test independent German skills useful for Ausbildung preparation and stronger daily life communication.",
   },
   {
-    title: "B2 Level Test",
-    level: "Intermediate",
-    duration: "30 min",
-    link: "/quiz/b2-level-test",
-    noOfQuestions: "25 Questions",
+    title: "B2 German Level Test",
+    href: "/quiz/b2-level-test",
+    level: "Upper Intermediate",
+    description:
+      "Evaluate advanced grammar, argument structure, formal usage, and C1 readiness.",
   },
   {
-    title: "C1 Level Test",
+    title: "C1 German Level Test",
+    href: "/quiz/c1-level-quiz",
     level: "Advanced",
-    duration: "30 min",
-    link: "/quiz/c1-level-quiz",
-    noOfQuestions: "25 Questions",
+    description:
+      "Challenge your academic and professional German with precision-focused questions.",
   },
   {
-    title: "C2 Level Test",
-    level: "Advanced",
-    duration: "30 min",
-    link: "/quiz/c2-level-test",
-    noOfQuestions: "25 Questions",
+    title: "C2 German Level Test",
+    href: "/quiz/c2-level-test",
+    level: "Proficiency",
+    description:
+      "Test near-native German nuance, high-register vocabulary, and expert-level interpretation.",
   },
+];
+
+const practiceSets = [
   {
     title: "Practice Set 1",
-    level: "Advanced",
-    duration: "30 min",
-    link: "/quiz/practice-set-1",
-    noOfQuestions: "25 Questions",
+    href: "/quiz/practice-set-1",
+    description: "A broad mixed-level diagnostic for learners unsure where to focus.",
   },
   {
     title: "Practice Set 2",
-    level: "Advanced",
-    duration: "30 min",
-    link: "/quiz/practice-set-2",
-    noOfQuestions: "25 Questions",
+    href: "/quiz/practice-set-2",
+    description: "Timed practice for grammar consistency and sentence logic.",
   },
   {
     title: "Practice Set 3",
-    level: "Advanced",
-    duration: "30 min",
-    link: "/quiz/practice-set-3",
-    noOfQuestions: "25 Questions",
+    href: "/quiz/practice-set-3",
+    description: "Retention-focused practice for core A-level grammar control.",
   },
   {
     title: "Practice Set 4",
-    level: "Advanced",
-    duration: "30 min",
-    link: "/quiz/practice-set-4",
-    noOfQuestions: "25 Questions",
+    href: "/quiz/practice-set-4",
+    description: "A final mixed readiness check before focused level revision.",
   },
 ];
 
 export default function QuizPage() {
   return (
-    <main className="min-h-[80vh] py-12 px-4 bg-white dark:bg-slate-900 transition-colors duration-300 mt-15">
-      <div className="max-w-5xl mx-auto">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-center mb-8 text-gray-900 dark:text-white tracking-tight">
-          Choose Your Quiz
-        </h1>
-        <p className="text-center text-gray-500 dark:text-gray-300 mb-12 max-w-2xl mx-auto">
-          Select a quiz below to test your German skills. Each quiz is designed
-          for a specific level or practice set. Good luck!
-        </p>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-          {practiceTests.map((test, idx) => (
-            <Link
-              key={idx}
-              href={test.link || "/"}
-              className="flex flex-col items-center justify-center bg-gray-200 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 p-4 rounded-2xl mb-4 transition-all duration-300 hover:border-[#5227FF] group"
-            >
-              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
-                {test.title}
-              </h3>
-              <div className="flex items-start justify-between mb-4">
-                <span className="px-3 py-1 text-sm font-semibold rounded-lg bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
-                  {test.noOfQuestions || "25 Questions"}
-                </span>
-              </div>
+    <main className="min-h-screen bg-[#fbfaf8] pt-24 pb-20 text-stone-900 dark:bg-slate-950 dark:text-slate-100">
+      <section className="mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8 [font-family:var(--font-inter)]">
+        <header className="max-w-3xl">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#5227FF]">
+            German Quizzes and Level Tests
+          </p>
+          <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight text-stone-950 dark:text-white sm:text-6xl">
+            Free German level tests for learners in Nepal.
+          </h1>
+          <p className="mt-5 text-lg leading-8 text-stone-600 dark:text-slate-300">
+            Use these German quizzes to check A1, A2, B1, B2, C1, and C2
+            readiness, identify weak grammar areas, and choose the right next
+            step for learning German in Nepal.
+          </p>
+        </header>
 
-              <div className="flex items-center gap-2 px-3 py-1 rounded-lg font-mono font-bold text-sm transition-colors duration-50 bg-gray-100 text-gray-600 border border-gray-200">
-                <Clock />
-                <span>{test.duration}</span>
-              </div>
-
-              <div className="w-full py-2.5 rounded-xl flex items-center justify-center font-bold  group-hover:text-[#5227FF] group-hover:translate-x-1 mt-4 transition-all duration-300">
-                <span>Start Test</span>
-                <span className="group-hover:-translate-y-1 group-hover:translate-x-1 ml-2 transition-transform duration-400">
-                  <GoArrowUpRight />
-                </span>
-              </div>
-            </Link>
-          ))}
+        <div className="mt-10 grid gap-4 border-y border-stone-200 py-6 dark:border-slate-800 sm:grid-cols-3">
+          <div className="flex gap-3">
+            <Target className="mt-1 h-5 w-5 text-[#5227FF]" />
+            <div>
+              <h2 className="font-semibold text-stone-950 dark:text-white">
+                Level-specific
+              </h2>
+              <p className="mt-1 text-sm leading-6 text-stone-600 dark:text-slate-300">
+                Pick one CEFR level or start with mixed practice.
+              </p>
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <Clock className="mt-1 h-5 w-5 text-[#5227FF]" />
+            <div>
+              <h2 className="font-semibold text-stone-950 dark:text-white">
+                30-minute tests
+              </h2>
+              <p className="mt-1 text-sm leading-6 text-stone-600 dark:text-slate-300">
+                Practice with realistic time pressure.
+              </p>
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <Layers className="mt-1 h-5 w-5 text-[#5227FF]" />
+            <div>
+              <h2 className="font-semibold text-stone-950 dark:text-white">
+                Revision-focused
+              </h2>
+              <p className="mt-1 text-sm leading-6 text-stone-600 dark:text-slate-300">
+                Use scores to plan targeted grammar review.
+              </p>
+            </div>
+          </div>
         </div>
-      </div>
+
+        <section className="mt-12">
+          <h2 className="text-3xl font-semibold tracking-tight text-stone-950 dark:text-white">
+            Choose a German Level Test
+          </h2>
+          <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {levelTests.map((test) => (
+              <Link
+                key={test.href}
+                href={test.href}
+                className="group border-t border-stone-200 pt-5 transition-colors hover:border-[#5227FF] dark:border-slate-800"
+              >
+                <p className="text-sm font-medium text-[#5227FF]">{test.level}</p>
+                <h3 className="mt-2 text-xl font-semibold text-stone-950 group-hover:text-[#5227FF] dark:text-white">
+                  {test.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-stone-600 dark:text-slate-300">
+                  {test.description}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-stone-950 dark:text-white">
+                  Start test <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-16 border-t border-stone-200 pt-10 dark:border-slate-800">
+          <h2 className="text-3xl font-semibold tracking-tight text-stone-950 dark:text-white">
+            Mixed German Practice Sets
+          </h2>
+          <p className="mt-3 max-w-3xl text-lg leading-8 text-stone-600 dark:text-slate-300">
+            Mixed practice is useful when you have studied German before but are
+            unsure which level is weak. These sets combine grammar, vocabulary,
+            and sentence logic from different CEFR stages.
+          </p>
+          <div className="mt-6 divide-y divide-stone-200 dark:divide-slate-800">
+            {practiceSets.map((set) => (
+              <Link
+                key={set.href}
+                href={set.href}
+                className="group flex items-start justify-between gap-4 py-5"
+              >
+                <div>
+                  <h3 className="text-xl font-semibold text-stone-950 group-hover:text-[#5227FF] dark:text-white">
+                    {set.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-stone-600 dark:text-slate-300">
+                    {set.description}
+                  </p>
+                </div>
+                <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-stone-400 group-hover:text-[#5227FF]" />
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-16 border-t border-stone-200 pt-10 dark:border-slate-800">
+          <h2 className="text-3xl font-semibold tracking-tight text-stone-950 dark:text-white">
+            How to Use These Tests for Better Ranking and Real Learning
+          </h2>
+          <div className="mt-5 space-y-5 text-[1.03rem] leading-8 text-stone-700 dark:text-slate-300">
+            <p>
+              If you want to learn German in Nepal, do not treat a quiz score as
+              a final label. Treat it as a map. A low A1 score means you need
+              basic sentence structure, pronunciation, articles, and daily
+              vocabulary. A weak B1 score usually means you need more
+              connectors, case control, and practical speaking practice.
+            </p>
+            <p>
+              For A1 German language course preparation, start with the A1 test,
+              revise every wrong answer, then retake it after one week. For
+              Ausbildung or study in Germany, continue toward B1 and B2 because
+              real success depends on communication, not only passing a quiz.
+            </p>
+          </div>
+        </section>
+      </section>
     </main>
   );
 }

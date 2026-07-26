@@ -1,4 +1,4 @@
-import GermanQuiz from "@/components/ui/QuizComponent";
+import { QuizLearningPage } from "../QuizLearningPage";
 
 const germanQuizC1 = [
   {
@@ -206,170 +206,48 @@ const germanQuizC1 = [
 export default function GermanTestPage() {
   const quizTitle = "C1 Level German Test";
   return (
-    <main className="min-h-[80vh] py-12 px-4 bg-white dark:bg-slate-900 transition-colors duration-300 mt-15  ">
-      <div className="flex flex-col items-center justify-center mt-12">
-        <GermanQuiz
-          questions={germanQuizC1}
-          quizTitle={quizTitle}
-          timeLimit={30}
-        />
-      </div>
-
-      <article className="max-w-4xl mx-auto mt-14 space-y-6">
-        <header className="text-center space-y-4">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            C1 German Level Guide: Advanced Precision for Real Academic and Professional Contexts
-          </h1>
-          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed">
-            C1 marks advanced command of German. You can process demanding
-            texts, follow subtle arguments, and express yourself fluently with
-            structured clarity. This page helps you understand C1 expectations
-            and includes a timed quiz to test your high-level accuracy.
-          </p>
-        </header>
-
-        <section className="grid md:grid-cols-2 gap-5">
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-slate-50 dark:bg-slate-800/60">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">
-              What C1 Represents
-            </h2>
-            <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-              At C1, you are expected to use language flexibly and effectively
-              for social, academic, and professional purposes. The emphasis is
-              on precision, coherence, and style rather than simple correctness.
-            </p>
-          </div>
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-slate-900">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">
-              Who Should Use This C1 Page
-            </h2>
-            <ul className="space-y-2 text-slate-600 dark:text-slate-300 list-disc pl-5">
-              <li>B2 learners preparing for advanced certifications</li>
-              <li>Applicants for German-medium higher education</li>
-              <li>Professionals requiring formal language confidence</li>
-              <li>Students aiming for high-precision language performance</li>
-            </ul>
-          </div>
-        </section>
-
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 sm:p-7 bg-white dark:bg-slate-900">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
-            Critical Competencies at C1
-          </h2>
-          <div className="grid sm:grid-cols-2 gap-4">
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4">
-              <h3 className="font-semibold text-slate-900 dark:text-white mb-2">
-                Advanced Text Processing
-              </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Following layered arguments, identifying implication, and
-                understanding rhetorical choices across sophisticated materials.
-              </p>
-            </div>
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4">
-              <h3 className="font-semibold text-slate-900 dark:text-white mb-2">
-                Precision in Expression
-              </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Selecting exact vocabulary, controlling tone, and presenting
-                nuanced positions with linguistic confidence.
-              </p>
-            </div>
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4">
-              <h3 className="font-semibold text-slate-900 dark:text-white mb-2">
-                Structural Coherence
-              </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Organizing ideas logically across longer responses, using smooth
-                transitions and context-appropriate connectors.
-              </p>
-            </div>
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4">
-              <h3 className="font-semibold text-slate-900 dark:text-white mb-2">
-                Error Sensitivity
-              </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Detecting subtle inaccuracies in collocation, register, and
-                grammar choices that change meaning quality.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 sm:p-7 bg-slate-50 dark:bg-slate-800/60">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
-            About This C1 Quiz
-          </h2>
-          <div className="grid sm:grid-cols-3 gap-4 mb-4">
-            <div className="rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-700">
-              <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                Questions
-              </p>
-              <p className="text-xl font-bold text-slate-900 dark:text-white">
-                25 MCQs
-              </p>
-            </div>
-            <div className="rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-700">
-              <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                Time Limit
-              </p>
-              <p className="text-xl font-bold text-slate-900 dark:text-white">
-                30 Minutes
-              </p>
-            </div>
-            <div className="rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-700">
-              <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                Focus
-              </p>
-              <p className="text-xl font-bold text-slate-900 dark:text-white">
-                Nuance + Logic
-              </p>
-            </div>
-          </div>
-          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-            The C1 test challenges you with subtle distinctions, formal
-            structures, and context-heavy interpretation. A strong result means
-            your language system is stable enough for higher-order communication
-            tasks, not just textbook exercises.
-          </p>
-        </section>
-
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 sm:p-7 bg-white dark:bg-slate-900">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
-            Quick C1 FAQ
-          </h2>
-          <div className="space-y-4 text-slate-600 dark:text-slate-300">
-            <div>
-              <h3 className="font-semibold text-slate-900 dark:text-white">
-                Is C1 close to fluency?
-              </h3>
-              <p>
-                Yes. C1 usually reflects advanced functional fluency with strong
-                flexibility across complex communication scenarios.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-slate-900 dark:text-white">
-                Can I move from B2 to C1 quickly?
-              </h3>
-              <p>
-                It is possible with intensive, structured practice, but C1 often
-                requires sustained exposure to formal and abstract German.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-slate-900 dark:text-white">
-                What is a strong C1 target score?
-              </h3>
-              <p>
-                Around 80 percent under timed conditions is a strong signal of
-                reliable C1-level command.
-              </p>
-            </div>
-          </div>
-        </section>
-      </article>
-
-    </main>
+    <QuizLearningPage
+      quizTitle={quizTitle}
+      eyebrow="C1 German Test for Academic and Professional Precision"
+      title="C1 German Level Test for Advanced Learners"
+      description="Measure advanced German accuracy, formal expression, text logic, register control, and readiness for demanding academic or professional communication."
+      questions={germanQuizC1}
+      level="C1 advanced"
+      focus="nuance and logic"
+      sections={[
+        {
+          title: "What C1 German Represents",
+          body: "C1 means you can use German flexibly and effectively for academic, social, and professional purposes. The goal is no longer basic correctness; it is precision, coherence, tone, and the ability to handle complex ideas.",
+          items: [
+            "Follow layered arguments and identify implication",
+            "Use formal vocabulary and exact word choice",
+            "Organize long responses with clear structure",
+            "Communicate fluently in advanced study or work contexts",
+          ],
+        },
+        {
+          title: "What This C1 Quiz Challenges",
+          body: "The questions focus on subtle distinctions, advanced collocations, formal structures, and context-heavy interpretation. A strong result suggests that your German system is stable enough for higher-order communication tasks.",
+        },
+        {
+          title: "How to Strengthen C1 German",
+          body: "Read editorials, academic texts, and professional reports. Practice summarizing arguments, rewriting sentences in a more formal style, and explaining complex ideas without losing clarity.",
+        },
+      ]}
+      faqs={[
+        {
+          question: "Is C1 close to fluency?",
+          answer: "Yes. C1 usually reflects advanced functional fluency with strong flexibility across complex communication situations.",
+        },
+        {
+          question: "Can I move from B2 to C1 quickly?",
+          answer: "It is possible with intensive practice, but C1 usually requires sustained exposure to formal, abstract, and high-register German.",
+        },
+        {
+          question: "What is a strong C1 target score?",
+          answer: "Around 80 percent under timed conditions is a strong signal of reliable C1-level command.",
+        },
+      ]}
+    />
   );
 }

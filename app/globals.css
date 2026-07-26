@@ -352,3 +352,11 @@
 .blog-reading-flow li + li {
   margin-top: 0.55rem;
 }
+
+.quiz-reading-flow {
+  text-wrap: pretty;
+}
+
+.quiz-reading-flow > * + * {
+  margin-top: 2.5rem;
+}

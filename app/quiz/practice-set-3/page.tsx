@@ -1,4 +1,4 @@
-import GermanQuiz from "@/components/ui/QuizComponent";
+import { QuizLearningPage } from "../QuizLearningPage";
 
 const practiceQuiz3 = [
   {
@@ -209,63 +209,48 @@ const practiceQuiz3 = [
 export default function GermanTestPage() {
   const quizTitle = "Practice Set 3";
   return (
-    <main className="min-h-[80vh] py-12 px-4 bg-white dark:bg-slate-900 transition-colors duration-300 mt-15">
-      <div className="flex flex-col items-center justify-center mt-12">
-        <GermanQuiz
-          questions={practiceQuiz3}
-          quizTitle={quizTitle}
-          timeLimit={30}
-        />
-      </div>
-
-      <article className="max-w-4xl mx-auto mt-14 space-y-6">
-        <header className="space-y-3 text-center">
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
-            German Practice Set 3: Improve Retention and Context Control
-          </h1>
-          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Practice Set 3 is built for learners who already have foundations
-            and want better retention. The mixed format checks whether you can
-            apply rules reliably, not just remember them temporarily.
-          </p>
-        </header>
-
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-slate-900">
-          <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-3">
-            Value You Get from This Set
-          </h2>
-          <ul className="list-disc pl-5 space-y-2 text-slate-600 dark:text-slate-300">
-            <li>Better long-term recall of key grammar structures</li>
-            <li>Improved ability to detect subtle wrong options</li>
-            <li>Stronger transition from memorization to application</li>
-            <li>Higher confidence in timed exam environments</li>
-          </ul>
-        </section>
-
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-slate-50 dark:bg-slate-800/60">
-          <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-3">
-            Smart Strategy
-          </h2>
-          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Keep an error journal with the question number, topic, and correct
-            rule. Revisit that journal before your next attempt. This simple
-            habit usually improves both speed and accuracy faster than repeated
-            blind retakes.
-          </p>
-        </section>
-
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-slate-900">
-          <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-3">
-            Quick Notes
-          </h2>
-          <div className="space-y-2 text-slate-600 dark:text-slate-300">
-            <p>25 questions • 30 minutes • mixed A1 to A2 heavy practice</p>
-            <p>
-              Recommended target: 75 percent or higher before Practice Set 4.
-            </p>
-          </div>
-        </section>
-      </article>
-    </main>
+    <QuizLearningPage
+      quizTitle={quizTitle}
+      eyebrow="German Practice Set 3"
+      title="German Practice for Retention and Context Control"
+      description="Use Practice Set 3 to strengthen long-term retention, spot subtle wrong options, and apply A1-A2 grammar rules in real sentence context."
+      questions={practiceQuiz3}
+      level="mixed A1 to A2"
+      focus="retention and context"
+      sections={[
+        {
+          title: "Why Retention Matters",
+          body: "Many learners understand German grammar during class but forget it during quizzes or conversation. Practice Set 3 helps move rules from short-term memory into active control.",
+          items: [
+            "Recall core grammar without notes",
+            "Detect subtle distractors in answer options",
+            "Move from memorization to application",
+            "Improve accuracy in timed exam environments",
+          ],
+        },
+        {
+          title: "Smart Error Journal Method",
+          body: "Keep an error journal with the question number, topic, and correct rule. Review that journal before your next attempt instead of retaking the quiz blindly.",
+        },
+        {
+          title: "Recommended Target",
+          body: "Aim for 75 percent or higher before Practice Set 4. If you miss many A1 questions, review the foundation before adding harder material.",
+        },
+      ]}
+      faqs={[
+        {
+          question: "Why is this set mostly A1 and A2?",
+          answer: "A strong German foundation depends on reliable beginner grammar. Weak A1-A2 control creates problems in every higher level.",
+        },
+        {
+          question: "How can I improve retention?",
+          answer: "Use spaced repetition, short daily revision, and sentence writing instead of only rereading notes.",
+        },
+        {
+          question: "Should I time myself strictly?",
+          answer: "Yes. Timing helps reveal whether you can apply rules automatically or only when you have unlimited time.",
+        },
+      ]}
+    />
   );
 }

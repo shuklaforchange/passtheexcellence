@@ -1,4 +1,4 @@
-import GermanQuiz from "@/components/ui/QuizComponent";
+import { QuizLearningPage } from "../QuizLearningPage";
 
 const practiceQuiz4 = [
   {
@@ -212,62 +212,48 @@ const practiceQuiz4 = [
 export default function GermanTestPage() {
   const quizTitle = "Practice Set 4";
   return (
-    <main className="min-h-[80vh] py-12 px-4 bg-white dark:bg-slate-900 transition-colors duration-300 mt-15">
-      <div className="flex flex-col items-center justify-center mt-12">
-        <GermanQuiz
-          questions={practiceQuiz4}
-          quizTitle={quizTitle}
-          timeLimit={30}
-        />
-      </div>
-
-      <article className="max-w-4xl mx-auto mt-14 space-y-6">
-        <header className="space-y-3 text-center">
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
-            German Practice Set 4: Final Mixed-Level Readiness Check
-          </h1>
-          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Practice Set 4 functions as a final mixed checkpoint before you move
-            into targeted level preparation. It combines familiar and tricky
-            structures to test your concentration, control, and consistency.
-          </p>
-        </header>
-
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-slate-900">
-          <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-3">
-            What This Final Set Evaluates
-          </h2>
-          <ul className="list-disc pl-5 space-y-2 text-slate-600 dark:text-slate-300">
-            <li>Accuracy under continuous timed pressure</li>
-            <li>Grammar flexibility across multiple CEFR bands</li>
-            <li>Reading attention to detail and distractors</li>
-            <li>Overall readiness for focused exam-level practice</li>
-          </ul>
-        </section>
-
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-slate-50 dark:bg-slate-800/60">
-          <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-3">
-            Next Step After This Quiz
-          </h2>
-          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Use your result as a placement signal. If your mistakes are mostly
-            in beginner items, return to A-level revision. If errors are mostly
-            in complex structures, shift to B2 and C1 focused drills.
-          </p>
-        </section>
-
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-700 p-6 bg-white dark:bg-slate-900">
-          <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-3">
-            Quick Notes
-          </h2>
-          <div className="space-y-2 text-slate-600 dark:text-slate-300">
-            <p>25 questions • 30 minutes • mixed A1 to A2 with revision value</p>
-            <p>
-              Recommended target: maintain 75 percent plus across two attempts.
-            </p>
-          </div>
-        </section>
-      </article>
-    </main>
+    <QuizLearningPage
+      quizTitle={quizTitle}
+      eyebrow="German Practice Set 4"
+      title="Final Mixed German Readiness Check"
+      description="Use Practice Set 4 as a final mixed checkpoint before choosing a focused German level test or moving into structured exam preparation."
+      questions={practiceQuiz4}
+      level="mixed beginner review"
+      focus="readiness check"
+      sections={[
+        {
+          title: "What This Final Set Evaluates",
+          body: "Practice Set 4 checks whether your core German remains accurate across familiar and tricky structures. It is useful before joining a course, starting exam prep, or deciding which level to revise.",
+          items: [
+            "Accuracy under continuous timed pressure",
+            "Grammar flexibility across multiple CEFR bands",
+            "Attention to detail in similar answer options",
+            "Readiness for focused level-specific practice",
+          ],
+        },
+        {
+          title: "Next Step After This Quiz",
+          body: "Use your result as a placement signal. If mistakes are mostly in beginner items, return to A-level revision. If errors are mostly in complex structures, shift to B2 or C1 focused drills.",
+        },
+        {
+          title: "Recommended Target",
+          body: "Maintain 75 percent or higher across two attempts before relying on this as a stable readiness score.",
+        },
+      ]}
+      faqs={[
+        {
+          question: "Is Practice Set 4 a placement test?",
+          answer: "It can act as an informal placement signal, but a full placement decision should also consider speaking, listening, and writing.",
+        },
+        {
+          question: "What should I do after Practice Set 4?",
+          answer: "Choose the level test that matches your weak area, then build a revision plan around repeated mistakes.",
+        },
+        {
+          question: "Can beginners take this set?",
+          answer: "Yes, but complete beginners may find it challenging. If your score is low, begin with A1 foundations first.",
+        },
+      ]}
+    />
   );
 }
