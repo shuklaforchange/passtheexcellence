@@ -320,3 +320,35 @@
   animation: none;
   mix-blend-mode: normal;
 }
+
+.blog-reading-flow {
+  text-wrap: pretty;
+}
+
+.blog-reading-flow > * + * {
+  margin-top: 2.5rem;
+}
+
+.blog-reading-flow a {
+  color: #5227ff;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.blog-reading-flow ul,
+.blog-reading-flow ol {
+  padding-left: 1.35rem;
+}
+
+.blog-reading-flow ul {
+  list-style: disc;
+}
+
+.blog-reading-flow ol {
+  list-style: decimal;
+}
+
+.blog-reading-flow li + li {
+  margin-top: 0.55rem;
+}

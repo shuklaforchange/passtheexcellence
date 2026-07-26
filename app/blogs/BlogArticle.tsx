@@ -1,0 +1,218 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+type JsonLd = Record<string, unknown>;
+
+type BlogArticleProps = {
+  category: string;
+  title: string;
+  description: string;
+  publishedAt: string;
+  readTime: string;
+  updatedAt?: string;
+  jsonLd: JsonLd[];
+  children: ReactNode;
+};
+
+type CtaProps = {
+  title: string;
+  description: string;
+  primaryHref?: string;
+  primaryLabel?: string;
+};
+
+export function BlogArticle({
+  category,
+  title,
+  description,
+  publishedAt,
+  readTime,
+  updatedAt,
+  jsonLd,
+  children,
+}: BlogArticleProps) {
+  return (
+    <main className="min-h-screen bg-[#fbfaf8] pt-24 pb-20 text-stone-900 dark:bg-slate-950 dark:text-slate-100">
+      {jsonLd.map((item, index) => (
+        <script
+          key={index}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(item) }}
+        />
+      ))}
+
+      <article className="mx-auto w-full max-w-3xl px-5 sm:px-6 lg:px-0 [font-family:var(--font-inter)]">
+        <Link
+          href="/blogs"
+          className="text-sm font-medium text-stone-500 transition-colors hover:text-[#5227FF] dark:text-slate-400"
+        >
+          Back to blogs
+        </Link>
+
+        <header className="mt-10 border-b border-stone-200 pb-10 dark:border-slate-800">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#5227FF]">
+            {category}
+          </p>
+          <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight text-stone-950 dark:text-white sm:text-5xl">
+            {title}
+          </h1>
+          <p className="mt-5 text-lg leading-8 text-stone-600 dark:text-slate-300">
+            {description}
+          </p>
+          <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-stone-500 dark:text-slate-400">
+            <span>{publishedAt}</span>
+            {updatedAt ? <span>Updated {updatedAt}</span> : null}
+            <span>{readTime}</span>
+          </div>
+        </header>
+
+        <div className="blog-reading-flow mt-10">{children}</div>
+      </article>
+    </main>
+  );
+}
+
+export function Lead({ children }: { children: ReactNode }) {
+  return (
+    <p className="text-xl leading-9 text-stone-700 dark:text-slate-300">
+      {children}
+    </p>
+  );
+}
+
+export function Section({
+  id,
+  title,
+  children,
+}: {
+  id?: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} className="border-t border-stone-200 pt-10 dark:border-slate-800">
+      <h2 className="text-3xl font-semibold leading-tight tracking-tight text-stone-950 dark:text-white">
+        {title}
+      </h2>
+      <div className="mt-5 space-y-5 text-[1.03rem] leading-8 text-stone-700 dark:text-slate-300">
+        {children}
+      </div>
+    </section>
+  );
+}
+
+export function Callout({
+  title,
+  children,
+}: {
+  title?: string;
+  children: ReactNode;
+}) {
+  return (
+    <aside className="my-8 border-l-2 border-[#5227FF] bg-white/60 py-4 pl-5 pr-4 text-stone-700 shadow-sm dark:bg-slate-900/60 dark:text-slate-300">
+      {title ? (
+        <h3 className="mb-2 text-base font-semibold text-stone-950 dark:text-white">
+          {title}
+        </h3>
+      ) : null}
+      <div className="space-y-3 leading-7">{children}</div>
+    </aside>
+  );
+}
+
+export function SimpleTable({
+  headers,
+  rows,
+}: {
+  headers: string[];
+  rows: string[][];
+}) {
+  return (
+    <div className="my-7 overflow-x-auto border-y border-stone-200 dark:border-slate-800">
+      <table className="min-w-full text-left text-sm">
+        <thead>
+          <tr className="border-b border-stone-200 text-stone-950 dark:border-slate-800 dark:text-white">
+            {headers.map((header) => (
+              <th key={header} className="py-3 pr-6 font-semibold">
+                {header}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-stone-200 dark:divide-slate-800">
+          {rows.map((row) => (
+            <tr key={row.join("-")}>
+              {row.map((cell, index) => (
+                <td
+                  key={`${cell}-${index}`}
+                  className="py-3 pr-6 text-stone-700 dark:text-slate-300"
+                >
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export function BlogCta({
+  title,
+  description,
+  primaryHref = "/courses",
+  primaryLabel = "View Courses",
+}: CtaProps) {
+  return (
+    <section className="mt-14 border-t border-stone-200 pt-10 dark:border-slate-800">
+      <h2 className="text-3xl font-semibold tracking-tight text-stone-950 dark:text-white">
+        {title}
+      </h2>
+      <p className="mt-3 max-w-2xl text-lg leading-8 text-stone-600 dark:text-slate-300">
+        {description}
+      </p>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Link
+          href={primaryHref}
+          className="inline-flex items-center justify-center rounded-full bg-stone-950 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#5227FF] dark:bg-white dark:text-slate-950"
+        >
+          {primaryLabel}
+        </Link>
+        <Link
+          href="/enroll"
+          className="inline-flex items-center justify-center rounded-full border border-stone-300 px-5 py-2.5 text-sm font-semibold text-stone-800 transition-colors hover:border-[#5227FF] hover:text-[#5227FF] dark:border-slate-700 dark:text-slate-200"
+        >
+          Enroll Now
+        </Link>
+        <Link
+          href="/contact"
+          className="inline-flex items-center justify-center rounded-full border border-stone-300 px-5 py-2.5 text-sm font-semibold text-stone-800 transition-colors hover:border-[#5227FF] hover:text-[#5227FF] dark:border-slate-700 dark:text-slate-200"
+        >
+          Contact Team
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+export function FaqList({
+  faqs,
+}: {
+  faqs: { question: string; answer: string }[];
+}) {
+  return (
+    <div className="divide-y divide-stone-200 dark:divide-slate-800">
+      {faqs.map((faq) => (
+        <div key={faq.question} className="py-5">
+          <h3 className="text-lg font-semibold text-stone-950 dark:text-white">
+            {faq.question}
+          </h3>
+          <p className="mt-2 leading-8 text-stone-700 dark:text-slate-300">
+            {faq.answer}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}

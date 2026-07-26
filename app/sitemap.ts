@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { blogPosts } from "./blogs/blogPosts";
 
 const BASE_URL = "https://www.passtheexcellence.com";
 
@@ -12,6 +13,7 @@ const routes = [
   "/study",
   "/tools",
   "/tools/certificate-generator",
+  "/blogs",
   "/quiz",
   "/quiz/a1-level-test",
   "/quiz/a2-level-test",
@@ -27,8 +29,9 @@ const routes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
+  const blogRoutes = blogPosts.map((post) => `/blogs/${post.slug}`);
 
-  return routes.map((path) => ({
+  return [...routes, ...blogRoutes].map((path) => ({
     url: `${BASE_URL}${path}`,
     lastModified,
     changeFrequency: path === "" ? "weekly" : "monthly",
