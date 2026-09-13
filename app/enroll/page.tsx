@@ -1,5 +1,4 @@
 "use client";
-import axios from "axios";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -19,78 +18,25 @@ import {
 } from "lucide-react";
 import { MdWhatsapp } from "react-icons/md";
 
-const courses = [
-  {
-    id: "A1",
-    title: "A1 Blended Intensive",
-    price: "रु 4000",
-    duration: "1.5 Months",
-    schedule: "1 hr/day, 6 days/week",
-    features: [
-      "Basic vocabulary & grammar",
-      "Conversational foundations",
-      "Recorded sessions & Study materials",
-      "Certificate of completion",
-      "Exam preparation included",
-    ],
-    color: "from-blue-400 to-purple-500",
-    bg: "bg-blue-500/10",
-    border: "border-blue-200 dark:border-blue-800",
-  },
-  {
-    id: "A2",
-    title: "A2 Blended Intensive",
-    price: "रु 6000",
-    duration: "2 Months",
-    schedule: "1.5 hrs/day, 6 days/week",
-    features: [
-      "A1 revision",
-      "Advanced vocabulary",
-      "Complex grammar structures",
-      "Interactive conversations",
-      "Study materials",
-      "Certificate of completion",
-      "Exam preparation included",
-    ],
-    color: "from-purple-500 to-pink-500",
-    bg: "bg-purple-500/10",
-    border: "border-purple-200 dark:border-purple-800",
-  },
-  {
-    id: "B1",
-    title: "B1 Blended Intensive",
-    price: "रु 8000",
-    duration: "2 Months",
-    schedule: "1.5 hrs/day, 6 days/week",
-    features: [
-      "A2 revision",
-      "Professional communication",
-      "Cultural immersion",
-      "Certificate of completion",
-      "Exam preparation included",
-      "Speaking Practice through group activities",
-    ],
-    color: "from-pink-500 to-rose-500",
-    bg: "bg-pink-500/10",
-    border: "border-pink-200 dark:border-pink-800",
-  },
-  {
-    id: "Custom",
-    title: "Personalized Tutoring",
-    price: "रु Custom",
-    duration: "Flexible",
-    schedule: "Flexible",
-    features: [
-      "Personalized sessions",
-      "Flexible schedule",
-      "Custom curriculum",
-      "Intensive practice",
-    ],
-    color: "from-orange-400 to-red-500",
-    bg: "bg-orange-500/10",
-    border: "border-orange-200 dark:border-orange-800",
-  },
-];
+import { COURSES } from "@/lib/data/courses";
+import { submitForm } from "@/lib/submit-form";
+
+/**
+ * Adapts the shared catalogue to the shape this page renders. The course list
+ * used to be duplicated here, so prices could drift from the homepage.
+ */
+const courses = COURSES.map((course) => ({
+  id: course.id,
+  title: course.shortTitle,
+  price: course.enrollPrice,
+  duration: course.enrollDuration,
+  schedule: course.enrollSchedule,
+  features: course.features,
+  color: course.theme.gradient,
+  bg: course.theme.bg,
+  border: course.theme.border,
+}));
+
 
 export default function Enroll() {
   const [selectedCourse, setSelectedCourse] = useState(courses[0]);
@@ -98,12 +44,16 @@ export default function Enroll() {
     name: "",
     email: "",
     phone: "",
-    course: "",
+    // Seeded from the pre-selected course. This was an empty string, so a
+    // visitor who never touched the course picker submitted a request with no
+    // course at all - and the notification email read "Willing to enroll in ".
+    course: courses[0].title,
     schedule: "morning",
     message: `I want to enroll in ${courses[0].title}. Can I get more details about it?`,
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const handleCourseChange = (course: (typeof courses)[0]) => {
     setSelectedCourse(course);
@@ -115,33 +65,34 @@ export default function Enroll() {
     }));
   };
 
-const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
-  setIsSubmitting(true);
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setErrorMessage(null);
 
-  try {
-    await axios.post("/api/enroll", formData);
+    const result = await submitForm("/api/enroll", formData);
+    setIsSubmitting(false);
 
-    // ✅ success
+    if (!result.ok) {
+      // Keep everything the visitor typed so they can simply retry.
+      setErrorMessage(result.message);
+      return;
+    }
+
     setSubmitted(true);
     setFormData({
       name: "",
       email: "",
       phone: "",
-      course: "",
-      schedule: "",
+      course: selectedCourse.title,
+      schedule: "morning",
       message: "",
     });
-  } catch (err) {
-    console.error("Enrollment submission error:", err);
-  } finally {
-    setIsSubmitting(false);
-  }
-};
+  };
 
 
   return (
-    <main className="min-h-screen relative overflow-hidden bg-gray-50 dark:bg-[#0a0a0a] selection:bg-[#5227FF] selection:text-white">
+    <main className="min-h-screen relative overflow-hidden bg-gray-50 dark:bg-[#0a0a0a] selection:bg-brand selection:text-white">
       {/* Animated Background Blobs */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-[-10%] left-[-10%] w-[40rem] h-[40rem] bg-purple-400/20 dark:bg-purple-600/10 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[80px] animate-blob" />
@@ -157,13 +108,13 @@ const handleSubmit = async (e: React.FormEvent) => {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-12"
         >
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/50 dark:bg-white/5 border border-white/20 backdrop-blur-md text-sm font-medium text-[#5227FF] dark:text-purple-300 shadow-sm mb-6">
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/50 dark:bg-white/5 border border-white/20 backdrop-blur-md text-sm font-medium text-brand dark:text-purple-300 shadow-sm mb-6">
             <Sparkles className="w-4 h-4" />
             Start Your Journey
           </span>
           <h1 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight text-gray-900 dark:text-white">
             Enroll in{" "}
-            <span className="bg-gradient-to-r from-[#5227FF] to-purple-500 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-brand to-purple-500 bg-clip-text text-transparent">
               Excellence
             </span>
           </h1>
@@ -197,7 +148,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                     {selectedCourse.id === course.id && (
                       <motion.div
                         layoutId="activeCourse"
-                        className={`absolute inset-0 rounded-2xl bg-gradient-to-r ${course.color}`}
+                        className={`absolute inset-0 rounded-2xl bg-linear-to-r ${course.color}`}
                       />
                     )}
                     <span className="relative z-10">{course.id}</span>
@@ -215,13 +166,25 @@ const handleSubmit = async (e: React.FormEvent) => {
             >
               {!submitted ? (
                 /* ================= FORM ================= */
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+                  <p
+                    role="alert"
+                    aria-live="polite"
+                    className={
+                      errorMessage
+                        ? "rounded-2xl border border-red-300 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+                        : "sr-only"
+                    }
+                  >
+                    {errorMessage}
+                  </p>
+
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-gray-700 dark:text-gray-300 ml-1">
                       Select Course
                     </label>
                     <div className="relative group">
-                      <BookOpen className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-[#5227FF] transition-colors" />
+                      <BookOpen className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-brand transition-colors" />
                       <select
                         value={selectedCourse.id}
                         name="course"
@@ -230,7 +193,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                           const course = courses.find((c) => c.id === courseId);
                           if (course) handleCourseChange(course);
                         }}
-                        className="w-full pl-12 pr-10 py-4 bg-white/50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#5227FF]/50 transition-all appearance-none cursor-pointer text-gray-700 dark:text-gray-200"
+                        className="w-full pl-12 pr-10 py-4 bg-white/50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand/50 transition-all appearance-none cursor-pointer text-gray-700 dark:text-gray-200"
                       >
                         {courses.map((course) => (
                           <option
@@ -253,11 +216,11 @@ const handleSubmit = async (e: React.FormEvent) => {
                         Full Name
                       </label>
                       <div className="relative group">
-                        <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-[#5227FF] transition-colors" />
+                        <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-brand transition-colors" />
                         <input
                           type="text"
                           required
-                          className="w-full pl-12 pr-4 py-4 bg-white/50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#5227FF]/50 transition-all placeholder:text-gray-400 dark:placeholder:text-gray-600"
+                          className="w-full pl-12 pr-4 py-4 bg-white/50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand/50 transition-all placeholder:text-gray-400 dark:placeholder:text-gray-600"
                           placeholder="Ram Thapa"
                           value={formData.name}
                           onChange={(e) =>
@@ -271,11 +234,11 @@ const handleSubmit = async (e: React.FormEvent) => {
                         Phone Number
                       </label>
                       <div className="relative group">
-                        <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-[#5227FF] transition-colors" />
+                        <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-brand transition-colors" />
                         <input
                           type="tel"
                           required
-                          className="w-full pl-12 pr-4 py-4 bg-white/50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#5227FF]/50 transition-all placeholder:text-gray-400 dark:placeholder:text-gray-600"
+                          className="w-full pl-12 pr-4 py-4 bg-white/50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand/50 transition-all placeholder:text-gray-400 dark:placeholder:text-gray-600"
                           placeholder="+977 9800000000"
                           value={formData.phone}
                           onChange={(e) =>
@@ -291,11 +254,11 @@ const handleSubmit = async (e: React.FormEvent) => {
                       Email Address
                     </label>
                     <div className="relative group">
-                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-[#5227FF] transition-colors" />
+                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-brand transition-colors" />
                       <input
                         type="email"
                         required
-                        className="w-full pl-12 pr-4 py-4 bg-white/50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#5227FF]/50 transition-all placeholder:text-gray-400 dark:placeholder:text-gray-600"
+                        className="w-full pl-12 pr-4 py-4 bg-white/50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand/50 transition-all placeholder:text-gray-400 dark:placeholder:text-gray-600"
                         placeholder="ramthapa@gmail.com"
                         value={formData.email}
                         onChange={(e) =>
@@ -322,8 +285,8 @@ const handleSubmit = async (e: React.FormEvent) => {
                           }
                           className={`py-3 px-4 rounded-2xl text-sm font-medium border transition-all duration-300 ${
                             formData.schedule === time.toLowerCase()
-                              ? "bg-[#5227FF] text-white border-[#5227FF] shadow-lg shadow-[#5227FF]/20"
-                              : "bg-white/50 dark:bg-black/20 border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:border-[#5227FF]/50"
+                              ? "bg-brand text-white border-brand shadow-lg shadow-brand/20"
+                              : "bg-white/50 dark:bg-black/20 border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400 hover:border-brand/50"
                           }`}
                         >
                           {time}
@@ -337,9 +300,9 @@ const handleSubmit = async (e: React.FormEvent) => {
                       Message (Optional)
                     </label>
                     <div className="relative group">
-                      <MessageSquare className="absolute left-4 top-4 w-5 h-5 text-gray-400 group-focus-within:text-[#5227FF] transition-colors" />
+                      <MessageSquare className="absolute left-4 top-4 w-5 h-5 text-gray-400 group-focus-within:text-brand transition-colors" />
                       <textarea
-                        className="w-full pl-12 pr-4 py-4 bg-white/50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#5227FF]/50 transition-all placeholder:text-gray-400 dark:placeholder:text-gray-600 min-h-[120px] resize-none"
+                        className="w-full pl-12 pr-4 py-4 bg-white/50 dark:bg-black/20 border border-gray-200 dark:border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand/50 transition-all placeholder:text-gray-400 dark:placeholder:text-gray-600 min-h-[120px] resize-none"
                         placeholder="Any specific goals or questions?"
                         value={formData.message}
                         onChange={(e) =>
@@ -352,7 +315,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 bg-gradient-to-r from-[#5227FF] to-purple-600 text-white font-bold rounded-2xl shadow-xl shadow-purple-500/20 hover:shadow-purple-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full py-4 bg-linear-to-r from-brand to-purple-600 text-white font-bold rounded-2xl shadow-xl shadow-purple-500/20 hover:shadow-purple-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {isSubmitting ? (
                       <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -403,7 +366,7 @@ const handleSubmit = async (e: React.FormEvent) => {
               <div className="relative overflow-hidden rounded-xl bg-white/40 dark:bg-white/5 backdrop-blur-xl border border-white/20 shadow-2xl p-8 w-full">
                 {/* Gradient Background */}
                 <div
-                  className={`absolute inset-0 bg-gradient-to-br ${selectedCourse.color} opacity-5`}
+                  className={`absolute inset-0 bg-linear-to-br ${selectedCourse.color} opacity-5`}
                 />
 
                 <div className="relative z-10">
@@ -423,7 +386,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                   </h3>
                   <div className="flex items-baseline gap-1 mb-8">
                     <span
-                      className={`text-4xl font-extrabold bg-gradient-to-r ${selectedCourse.color} bg-clip-text text-transparent`}
+                      className={`text-4xl font-extrabold bg-linear-to-r ${selectedCourse.color} bg-clip-text text-transparent`}
                     >
                       {selectedCourse.price}
                     </span>

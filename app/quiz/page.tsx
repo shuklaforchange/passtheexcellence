@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { ArrowUpRight, Clock, Layers, Target } from "lucide-react";
 
+import JsonLd from "@/components/shared/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
+
 const levelTests = [
   {
     title: "A1 German Level Test",
@@ -72,9 +75,15 @@ const practiceSets = [
 export default function QuizPage() {
   return (
     <main className="min-h-screen bg-[#fbfaf8] pt-24 pb-20 text-stone-900 dark:bg-slate-950 dark:text-slate-100">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "German Level Tests", path: "/quiz" },
+        ])}
+      />
       <section className="mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8 [font-family:var(--font-inter)]">
         <header className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#5227FF]">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">
             German Quizzes and Level Tests
           </p>
           <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight text-stone-950 dark:text-white sm:text-6xl">
@@ -89,7 +98,7 @@ export default function QuizPage() {
 
         <div className="mt-10 grid gap-4 border-y border-stone-200 py-6 dark:border-slate-800 sm:grid-cols-3">
           <div className="flex gap-3">
-            <Target className="mt-1 h-5 w-5 text-[#5227FF]" />
+            <Target className="mt-1 h-5 w-5 text-brand" />
             <div>
               <h2 className="font-semibold text-stone-950 dark:text-white">
                 Level-specific
@@ -100,7 +109,7 @@ export default function QuizPage() {
             </div>
           </div>
           <div className="flex gap-3">
-            <Clock className="mt-1 h-5 w-5 text-[#5227FF]" />
+            <Clock className="mt-1 h-5 w-5 text-brand" />
             <div>
               <h2 className="font-semibold text-stone-950 dark:text-white">
                 30-minute tests
@@ -111,7 +120,7 @@ export default function QuizPage() {
             </div>
           </div>
           <div className="flex gap-3">
-            <Layers className="mt-1 h-5 w-5 text-[#5227FF]" />
+            <Layers className="mt-1 h-5 w-5 text-brand" />
             <div>
               <h2 className="font-semibold text-stone-950 dark:text-white">
                 Revision-focused
@@ -132,10 +141,10 @@ export default function QuizPage() {
               <Link
                 key={test.href}
                 href={test.href}
-                className="group border-t border-stone-200 pt-5 transition-colors hover:border-[#5227FF] dark:border-slate-800"
+                className="group border-t border-stone-200 pt-5 transition-colors hover:border-brand dark:border-slate-800"
               >
-                <p className="text-sm font-medium text-[#5227FF]">{test.level}</p>
-                <h3 className="mt-2 text-xl font-semibold text-stone-950 group-hover:text-[#5227FF] dark:text-white">
+                <p className="text-sm font-medium text-brand">{test.level}</p>
+                <h3 className="mt-2 text-xl font-semibold text-stone-950 group-hover:text-brand dark:text-white">
                   {test.title}
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-stone-600 dark:text-slate-300">
@@ -166,14 +175,14 @@ export default function QuizPage() {
                 className="group flex items-start justify-between gap-4 py-5"
               >
                 <div>
-                  <h3 className="text-xl font-semibold text-stone-950 group-hover:text-[#5227FF] dark:text-white">
+                  <h3 className="text-xl font-semibold text-stone-950 group-hover:text-brand dark:text-white">
                     {set.title}
                   </h3>
                   <p className="mt-2 text-sm leading-6 text-stone-600 dark:text-slate-300">
                     {set.description}
                   </p>
                 </div>
-                <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-stone-400 group-hover:text-[#5227FF]" />
+                <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-stone-400 group-hover:text-brand" />
               </Link>
             ))}
           </div>

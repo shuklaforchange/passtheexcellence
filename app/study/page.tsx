@@ -45,7 +45,7 @@ export default function StudyPage() {
     <main className="min-h-screen bg-[#fbfaf8] pt-24 pb-20 text-stone-900 dark:bg-slate-950 dark:text-slate-100">
       <section className="mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8 [font-family:var(--font-inter)]">
         <header className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#5227FF]">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">
             German Study Resources Nepal
           </p>
           <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight text-stone-950 dark:text-white sm:text-6xl">
@@ -61,7 +61,7 @@ export default function StudyPage() {
 
         <div className="mt-10 grid gap-4 border-y border-stone-200 py-6 dark:border-slate-800 sm:grid-cols-3">
           <div className="flex gap-3">
-            <BookOpen className="mt-1 h-5 w-5 text-[#5227FF]" />
+            <BookOpen className="mt-1 h-5 w-5 text-brand" />
             <div>
               <h2 className="font-semibold text-stone-950 dark:text-white">
                 Level roadmap
@@ -72,7 +72,7 @@ export default function StudyPage() {
             </div>
           </div>
           <div className="flex gap-3">
-            <GraduationCap className="mt-1 h-5 w-5 text-[#5227FF]" />
+            <GraduationCap className="mt-1 h-5 w-5 text-brand" />
             <div>
               <h2 className="font-semibold text-stone-950 dark:text-white">
                 Germany goals
@@ -83,7 +83,7 @@ export default function StudyPage() {
             </div>
           </div>
           <div className="flex gap-3">
-            <CheckCircle2 className="mt-1 h-5 w-5 text-[#5227FF]" />
+            <CheckCircle2 className="mt-1 h-5 w-5 text-brand" />
             <div>
               <h2 className="font-semibold text-stone-950 dark:text-white">
                 Free quizzes
@@ -134,14 +134,14 @@ export default function StudyPage() {
                 className="group flex items-start justify-between gap-4 py-5"
               >
                 <div>
-                  <h3 className="text-xl font-semibold text-stone-950 group-hover:text-[#5227FF] dark:text-white">
+                  <h3 className="text-xl font-semibold text-stone-950 group-hover:text-brand dark:text-white">
                     {title}
                   </h3>
                   <p className="mt-2 text-sm leading-6 text-stone-600 dark:text-slate-300">
                     {text}
                   </p>
                 </div>
-                <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-stone-400 group-hover:text-[#5227FF]" />
+                <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-stone-400 group-hover:text-brand" />
               </Link>
             ))}
           </div>
@@ -154,7 +154,7 @@ export default function StudyPage() {
           <ul className="mt-5 grid gap-3 text-stone-700 dark:text-slate-300 md:grid-cols-2">
             {habits.map((habit) => (
               <li key={habit} className="flex gap-3 leading-7">
-                <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[#5227FF]" />
+                <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-brand" />
                 <span>{habit}</span>
               </li>
             ))}
@@ -174,13 +174,13 @@ export default function StudyPage() {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/courses"
-              className="inline-flex rounded-full bg-stone-950 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#5227FF] dark:bg-white dark:text-slate-950"
+              className="inline-flex rounded-full bg-stone-950 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand dark:bg-white dark:text-slate-950"
             >
               View German Courses
             </Link>
             <Link
               href="/quiz"
-              className="inline-flex rounded-full border border-stone-300 px-5 py-2.5 text-sm font-semibold text-stone-800 transition-colors hover:border-[#5227FF] hover:text-[#5227FF] dark:border-slate-700 dark:text-slate-200"
+              className="inline-flex rounded-full border border-stone-300 px-5 py-2.5 text-sm font-semibold text-stone-800 transition-colors hover:border-brand hover:text-brand dark:border-slate-700 dark:text-slate-200"
             >
               Take Free Quizzes
             </Link>

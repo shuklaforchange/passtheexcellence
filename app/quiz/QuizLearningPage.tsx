@@ -1,5 +1,8 @@
-import GermanQuiz from "@/components/ui/QuizComponent";
 import Link from "next/link";
+
+import GermanQuiz from "@/components/shared/Quiz";
+import JsonLd from "@/components/shared/JsonLd";
+import { breadcrumbJsonLd, faqJsonLd, quizJsonLd } from "@/lib/seo/json-ld";
 
 type Question = {
   id: number;
@@ -32,6 +35,11 @@ type QuizLearningPageProps = {
   faqs: Faq[];
   ctaTitle?: string;
   ctaDescription?: string;
+  /**
+   * Route path for this quiz, e.g. "/quiz/a1-level-test". Used to build the
+   * canonical URL inside the Quiz and BreadcrumbList structured data.
+   */
+  path?: string;
 };
 
 export function QuizLearningPage({
@@ -46,12 +54,42 @@ export function QuizLearningPage({
   faqs,
   ctaTitle = "Build German with a clear study path",
   ctaDescription = "Use your quiz result as a diagnostic, then improve with structured German classes, guided practice, and level-wise revision.",
+  path,
 }: QuizLearningPageProps) {
+  // Every level test renders through this component, so emitting the schema
+  // here gives all ten quiz routes rich-result coverage at once.
+  const structuredData = [
+    faqJsonLd(
+      faqs.map((faq, index) => ({
+        no: index + 1,
+        question: faq.question,
+        answer: faq.answer,
+      }))
+    ),
+    ...(path
+      ? [
+          quizJsonLd({
+            name: quizTitle,
+            description,
+            path,
+            level,
+            questionCount: questions.length,
+          }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "German Level Tests", path: "/quiz" },
+            { name: title, path },
+          ]),
+        ]
+      : []),
+  ];
+
   return (
     <main className="min-h-screen bg-[#fbfaf8] pt-24 pb-20 text-stone-900 dark:bg-slate-950 dark:text-slate-100">
+      <JsonLd data={structuredData} />
       <section className="mx-auto w-full max-w-5xl px-5 sm:px-6 lg:px-8 [font-family:var(--font-inter)]">
         <header className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#5227FF]">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">
             {eyebrow}
           </p>
           <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight text-stone-950 dark:text-white sm:text-5xl">
@@ -137,13 +175,13 @@ export function QuizLearningPage({
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/courses"
-                className="inline-flex rounded-full bg-stone-950 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#5227FF] dark:bg-white dark:text-slate-950"
+                className="inline-flex rounded-full bg-stone-950 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand dark:bg-white dark:text-slate-950"
               >
                 View German Courses
               </Link>
               <Link
                 href="/study"
-                className="inline-flex rounded-full border border-stone-300 px-5 py-2.5 text-sm font-semibold text-stone-800 transition-colors hover:border-[#5227FF] hover:text-[#5227FF] dark:border-slate-700 dark:text-slate-200"
+                className="inline-flex rounded-full border border-stone-300 px-5 py-2.5 text-sm font-semibold text-stone-800 transition-colors hover:border-brand hover:text-brand dark:border-slate-700 dark:text-slate-200"
               >
                 More Study Resources
               </Link>

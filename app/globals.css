@@ -3,6 +3,43 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ---------------------------------------------------------------------------
+   Entrance animations
+   Replaces the animate.css dependency (~70KB) with only the three keyframes
+   the hero actually used. Kept CSS-only so they never block hydration, and
+   composited (transform/opacity) so they do not trigger layout.
+--------------------------------------------------------------------------- */
+@keyframes fade-in-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -1.25rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-1.25rem, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-in-down {
+  animation: fade-in-down 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in-left {
+  animation: fade-in-left 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+
 @keyframes premiumPulse {
   0%,
   100% {
@@ -198,8 +235,13 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Brand palette. Prefer these utilities over hard-coded hex values. */
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-foreground: var(--brand-foreground);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-geist-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -237,6 +279,11 @@
 
 :root {
   --radius: 0.625rem;
+  /* Brand — PASS The Excellence violet. Single source of truth. */
+  --brand: #5227ff;
+  --brand-hover: #4520d4;
+  --brand-soft: #8a5cff;
+  --brand-foreground: #ffffff;
   --background: oklch(1 0 0);
   --foreground: oklch(0.141 0.005 285.823);
   --card: oklch(1 0 0);
@@ -309,10 +356,66 @@
     border-color: var(--border);
     outline-color: color-mix(in oklch, var(--ring) 50%, transparent);
   }
+
+  html {
+    /* The navbar is fixed; keep in-page anchor targets clear of it. */
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     background-color: var(--background);
     color: var(--foreground);
+    /* Guarantees a single vertical scrollbar even with fixed-position UI. */
+    overflow-x: hidden;
   }
+
+  /* A visible, consistent focus ring for every keyboard user. Several
+     components previously set `focus:outline-none` with no replacement,
+     which made the site unusable without a mouse. */
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Media should never overflow its container. */
+  img,
+  video,
+  svg {
+    max-width: 100%;
+  }
+}
+
+/* Respect the OS "reduce motion" setting across every animation on the site,
+   including third-party ones (Swiper, Framer Motion transitions, marquees). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Skip link — visually hidden until focused. */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100%;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  background-color: var(--brand);
+  color: var(--brand-foreground);
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  top: 1rem;
 }
 
 ::view-transition-old(root),

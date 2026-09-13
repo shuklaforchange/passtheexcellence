@@ -57,11 +57,11 @@ const tools: Tool[] = [
 
 export default function ToolsPage() {
   return (
-    <main className="w-full min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-950 dark:to-gray-900">
+    <main className="w-full min-h-screen bg-linear-to-b from-gray-50 to-gray-100 dark:from-gray-950 dark:to-gray-900">
       {/* Hero Section */}
       <section className="w-full px-3 sm:px-4 md:px-8 lg:px-16 xl:px-24 py-12 md:py-16 lg:py-20">
         <div className="max-w-5xl mx-auto">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 dark:from-indigo-700 dark:via-blue-700 dark:to-cyan-600 text-white p-8 sm:p-10 lg:p-12">
+          <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-indigo-600 via-blue-600 to-cyan-500 dark:from-indigo-700 dark:via-blue-700 dark:to-cyan-600 text-white p-8 sm:p-10 lg:p-12">
             {/* Gradient Blobs */}
             <div className="absolute -top-20 -right-16 w-64 h-64 rounded-full bg-white/20 blur-3xl" />
             <div className="absolute -bottom-24 -left-20 w-72 h-72 rounded-full bg-indigo-900/30 blur-3xl" />
@@ -118,7 +118,7 @@ export default function ToolsPage() {
             Need More Tools?
           </h3>
           <p className="text-gray-600 dark:text-gray-300 mb-6">
-            We're constantly building new tools to help manage your institute
+            We&apos;re constantly building new tools to help manage your institute
             better. Suggestions are welcome!
           </p>
           <Link

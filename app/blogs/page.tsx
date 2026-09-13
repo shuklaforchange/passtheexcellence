@@ -62,7 +62,7 @@ export default function BlogsPage() {
 
       <section className="mx-auto w-full max-w-5xl px-5 sm:px-6 lg:px-8 [font-family:var(--font-inter)]">
         <header className="border-b border-stone-200 pb-12 dark:border-slate-800">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#5227FF]">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">
             Pass The Excellence Blogs
           </p>
           <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight text-stone-950 dark:text-white sm:text-6xl">
@@ -81,13 +81,13 @@ export default function BlogsPage() {
                 <div className="text-sm text-stone-500 dark:text-slate-400">
                   <p>{formatDate(post.publishedAt)}</p>
                   <p className="mt-1">{post.readTime}</p>
-                  <p className="mt-3 font-medium text-[#5227FF]">
+                  <p className="mt-3 font-medium text-brand">
                     {post.category}
                   </p>
                 </div>
 
                 <div>
-                  <h2 className="text-2xl font-semibold leading-snug tracking-tight text-stone-950 transition-colors group-hover:text-[#5227FF] dark:text-white sm:text-3xl">
+                  <h2 className="text-2xl font-semibold leading-snug tracking-tight text-stone-950 transition-colors group-hover:text-brand dark:text-white sm:text-3xl">
                     <Link href={`/blogs/${post.slug}`}>{post.title}</Link>
                   </h2>
                   <p className="mt-3 max-w-2xl text-base leading-8 text-stone-600 dark:text-slate-300">
@@ -95,7 +95,7 @@ export default function BlogsPage() {
                   </p>
                   <Link
                     href={`/blogs/${post.slug}`}
-                    className="mt-5 inline-flex text-sm font-semibold text-stone-950 underline decoration-stone-300 underline-offset-4 transition-colors hover:text-[#5227FF] dark:text-slate-100 dark:decoration-slate-700"
+                    className="mt-5 inline-flex text-sm font-semibold text-stone-950 underline decoration-stone-300 underline-offset-4 transition-colors hover:text-brand dark:text-slate-100 dark:decoration-slate-700"
                   >
                     Read article
                   </Link>

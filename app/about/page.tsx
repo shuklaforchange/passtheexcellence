@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image"
-import MissionVision from "@/components/ui/MiVi";
+import MissionVision from "@/components/shared/MissionVision";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiPlay, FiX } from "react-icons/fi";
 import { useEffect, useState } from "react";
@@ -143,10 +143,10 @@ export default function About() {
       {/* Hero Section */}
       <section className="relative overflow-hidden">
         <div className="relative mx-auto max-w-6xl px-4 py-16 text-center">
-          <span className="inline-block mb-4 px-4 py-1.5 text-sm font-medium text-[#5227FF] bg-[#5227FF]/10 rounded-full animate-fade-in">
+          <span className="inline-block mb-4 px-4 py-1.5 text-sm font-medium text-brand bg-brand/10 rounded-full animate-fade-in">
             Our Story
           </span>
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-6 bg-gradient-to-r from-gray-900 via-[#5227FF] to-[#8A5CFF] dark:from-white dark:via-[#a68bff] dark:to-[#c4b5fd] bg-clip-text text-transparent animate-fade-in">
+          <h1 className="text-4xl md:text-6xl font-extrabold mb-6 bg-linear-to-r from-gray-900 via-brand to-brand-soft dark:from-white dark:via-[#a68bff] dark:to-[#c4b5fd] bg-clip-text text-transparent animate-fade-in">
             About Pass The Excellence
           </h1>
           <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed animate-fade-in-up">
@@ -162,7 +162,7 @@ export default function About() {
       <section className="bg-gray-50 dark:bg-gray-900/50 py-16">
         <div className="mx-auto max-w-6xl px-4">
           <div className="text-center mb-12">
-            <span className="text-[#5227FF] font-semibold uppercase tracking-wider text-sm">
+            <span className="text-brand font-semibold uppercase tracking-wider text-sm">
               Why Us
             </span>
             <h2 className="text-3xl md:text-4xl font-bold mt-2 text-gray-900 dark:text-white">
@@ -194,7 +194,7 @@ export default function About() {
             ].map((item, idx) => (
               <div
                 key={idx}
-                className="group p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-[#5227FF] transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
+                className="group p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-brand transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
               >
                 <span className="text-4xl mb-4 block group-hover:scale-110 transition-transform duration-300">
                   {item.icon}
@@ -214,7 +214,7 @@ export default function About() {
       {/* Timeline */}
       <section className="mx-auto max-w-6xl px-4 py-16">
         <div className="text-center mb-12">
-          <span className="text-[#5227FF] font-semibold uppercase tracking-wider text-sm">
+          <span className="text-brand font-semibold uppercase tracking-wider text-sm">
             Milestones in Our Story
           </span>
           <h2 className="text-3xl md:text-4xl font-bold mt-2 text-gray-900 dark:text-white">
@@ -222,7 +222,7 @@ export default function About() {
           </h2>
         </div>
         <div className="relative">
-          <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-[#5227FF] to-[#8A5CFF]" />
+          <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-linear-to-b from-brand to-brand-soft" />
           <div className="space-y-12">
             {milestones.map((m, idx) => (
               <div
@@ -237,7 +237,7 @@ export default function About() {
                   }`}
                 >
                   <div className="inline-block p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-lg hover:shadow-xl transition-shadow duration-300">
-                    <span className="text-[#5227FF] font-bold text-xl">
+                    <span className="text-brand font-bold text-xl">
                       {m.year}
                     </span>
                     <p className="text-gray-700 dark:text-gray-300 mt-1">
@@ -245,7 +245,7 @@ export default function About() {
                     </p>
                   </div>
                 </div>
-                <div className="w-4 h-4 rounded-full bg-[#5227FF] border-4 border-white dark:border-gray-900 shadow-lg z-10" />
+                <div className="w-4 h-4 rounded-full bg-brand border-4 border-white dark:border-gray-900 shadow-lg z-10" />
                 <div className="flex-1" />
               </div>
             ))}
@@ -257,7 +257,7 @@ export default function About() {
       <section className="bg-gray-50 dark:bg-gray-900/50 py-16">
         <div className="mx-auto max-w-6xl px-4">
           <div className="text-center mb-12">
-            <span className="text-[#5227FF] font-semibold uppercase tracking-wider text-sm">
+            <span className="text-brand font-semibold uppercase tracking-wider text-sm">
               Team
             </span>
             <h2 className="text-3xl md:text-4xl font-bold mt-2 text-gray-900 dark:text-white">
@@ -268,9 +268,9 @@ export default function About() {
             {teamMembers.map((member, idx) => (
               <div
                 key={idx}
-                className="group p-8 rounded-3xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-center hover:border-[#5227FF] transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 flex flex-col items-center gap-2"
+                className="group p-8 rounded-3xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-center hover:border-brand transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 flex flex-col items-center gap-2"
               >
-                <div className="relative w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden ring-4 ring-[#5227FF]/20 group-hover:ring-[#5227FF]/50 transition-all duration-300">
+                <div className="relative w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden ring-4 ring-brand/20 group-hover:ring-brand/50 transition-all duration-300">
                   <Image
                     src={member.image}
                     alt={member.name}
@@ -283,8 +283,8 @@ export default function About() {
                   {member.name}
                 </h3>
 
-                <p className="text-[#5227FF] font-medium mt-1">{member.role}</p>
-                <p className="text-[#5227FF] font-medium mt-1">
+                <p className="text-brand font-medium mt-1">{member.role}</p>
+                <p className="text-brand font-medium mt-1">
                   {member.certification}
                 </p>
 
@@ -298,8 +298,8 @@ export default function About() {
                       "rounded-xl px-4 py-3 text-sm font-semibold",
                       "border border-gray-200 dark:border-gray-700",
                       "text-gray-700 dark:text-gray-200",
-                      "hover:border-[#5227FF] hover:text-[#5227FF]",
-                      "hover:bg-[#5227FF]/5",
+                      "hover:border-brand hover:text-brand",
+                      "hover:bg-brand/5",
                       "transition-all active:scale-95"
                     )}
                   >
@@ -318,7 +318,7 @@ export default function About() {
 
       {/* CTA Section */}
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#5227FF] to-[#8A5CFF] p-12 text-center text-white">
+        <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-brand to-brand-soft p-12 text-center text-white">
           <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-20" />
           <div className="relative z-10">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
@@ -330,7 +330,7 @@ export default function About() {
             </p>
             <a
               href="/courses"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-[#5227FF] font-bold rounded-full hover:bg-gray-100 transition-all duration-300 hover:scale-105 shadow-xl"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-brand font-bold rounded-full hover:bg-gray-100 transition-all duration-300 hover:scale-105 shadow-xl"
             >
               Explore Courses
               <svg

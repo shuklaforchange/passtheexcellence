@@ -184,6 +184,7 @@ export default function GermanTestPage() {
   const quizTitle = "A1 Level German Test";
   return (
     <QuizLearningPage
+      path="/quiz/a1-level-test"
       quizTitle={quizTitle}
       eyebrow="A1 German Language Course Readiness"
       title="A1 German Level Test for Beginners in Nepal"

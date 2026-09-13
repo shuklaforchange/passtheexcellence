@@ -213,6 +213,7 @@ export default function GermanTestPage() {
   const quizTitle = "Practice Set 4";
   return (
     <QuizLearningPage
+      path="/quiz/practice-set-4"
       quizTitle={quizTitle}
       eyebrow="German Practice Set 4"
       title="Final Mixed German Readiness Check"

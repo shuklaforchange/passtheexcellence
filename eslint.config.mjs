@@ -5,15 +5,18 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // Override default ignores of eslint-config-next.
   globalIgnores([
-    // Default ignores of eslint-config-next:
+    // Default ignores of eslint-config-next.
     ".next/**",
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Third-party generated worker copied for local PDF.js usage.
-    "public/pdf.worker.min.mjs",
+    // Nothing under public/ is authored here - it is static assets plus the
+    // PDF.js worker copied verbatim from the package. The previous pattern
+    // named a .mjs file that does not exist, so ESLint spent every run
+    // reporting ~1700 warnings inside a 1.2MB minified vendor bundle.
+    "public/**",
+    "node_modules/**",
   ]),
 ]);
 

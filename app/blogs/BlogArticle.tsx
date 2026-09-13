@@ -44,13 +44,13 @@ export function BlogArticle({
       <article className="mx-auto w-full max-w-3xl px-5 sm:px-6 lg:px-0 [font-family:var(--font-inter)]">
         <Link
           href="/blogs"
-          className="text-sm font-medium text-stone-500 transition-colors hover:text-[#5227FF] dark:text-slate-400"
+          className="text-sm font-medium text-stone-500 transition-colors hover:text-brand dark:text-slate-400"
         >
           Back to blogs
         </Link>
 
         <header className="mt-10 border-b border-stone-200 pb-10 dark:border-slate-800">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#5227FF]">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">
             {category}
           </p>
           <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight text-stone-950 dark:text-white sm:text-5xl">
@@ -109,7 +109,7 @@ export function Callout({
   children: ReactNode;
 }) {
   return (
-    <aside className="my-8 border-l-2 border-[#5227FF] bg-white/60 py-4 pl-5 pr-4 text-stone-700 shadow-sm dark:bg-slate-900/60 dark:text-slate-300">
+    <aside className="my-8 border-l-2 border-brand bg-white/60 py-4 pl-5 pr-4 text-stone-700 shadow-sm dark:bg-slate-900/60 dark:text-slate-300">
       {title ? (
         <h3 className="mb-2 text-base font-semibold text-stone-950 dark:text-white">
           {title}
@@ -175,19 +175,19 @@ export function BlogCta({
       <div className="mt-6 flex flex-wrap gap-3">
         <Link
           href={primaryHref}
-          className="inline-flex items-center justify-center rounded-full bg-stone-950 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#5227FF] dark:bg-white dark:text-slate-950"
+          className="inline-flex items-center justify-center rounded-full bg-stone-950 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand dark:bg-white dark:text-slate-950"
         >
           {primaryLabel}
         </Link>
         <Link
           href="/enroll"
-          className="inline-flex items-center justify-center rounded-full border border-stone-300 px-5 py-2.5 text-sm font-semibold text-stone-800 transition-colors hover:border-[#5227FF] hover:text-[#5227FF] dark:border-slate-700 dark:text-slate-200"
+          className="inline-flex items-center justify-center rounded-full border border-stone-300 px-5 py-2.5 text-sm font-semibold text-stone-800 transition-colors hover:border-brand hover:text-brand dark:border-slate-700 dark:text-slate-200"
         >
           Enroll Now
         </Link>
         <Link
           href="/contact"
-          className="inline-flex items-center justify-center rounded-full border border-stone-300 px-5 py-2.5 text-sm font-semibold text-stone-800 transition-colors hover:border-[#5227FF] hover:text-[#5227FF] dark:border-slate-700 dark:text-slate-200"
+          className="inline-flex items-center justify-center rounded-full border border-stone-300 px-5 py-2.5 text-sm font-semibold text-stone-800 transition-colors hover:border-brand hover:text-brand dark:border-slate-700 dark:text-slate-200"
         >
           Contact Team
         </Link>

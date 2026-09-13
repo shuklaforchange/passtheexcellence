@@ -159,7 +159,6 @@ export default function Courses() {
   const [activeDemoUrl, setActiveDemoUrl] = useState<string | null>(null);
   const embedUrl = activeDemoUrl ? buildYouTubeEmbedUrl(activeDemoUrl) : null;
   const [activeLevel, setActiveLevel] = useState("All");
-  const [hoveredCourse, setHoveredCourse] = useState<number | null>(null);
 
   const filteredCourses =
     activeLevel === "All"
@@ -167,7 +166,7 @@ export default function Courses() {
       : allCourses.filter((c) => c.level === activeLevel);
 
   return (
-    <main className="min-h-screen relative overflow-hidden bg-gray-50 dark:bg-[#0a0a0a] selection:bg-[#5227FF] selection:text-white">
+    <main className="min-h-screen relative overflow-hidden bg-gray-50 dark:bg-[#0a0a0a] selection:bg-brand selection:text-white">
       {/* Animated Background Blobs */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-[-10%] left-[-10%] w-[40rem] h-[40rem] bg-purple-400/20 dark:bg-purple-600/10 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[80px] animate-blob" />
@@ -184,13 +183,13 @@ export default function Courses() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/50 dark:bg-white/5 border border-white/20 backdrop-blur-md text-sm font-medium text-[#5227FF] dark:text-purple-300 shadow-sm mb-6">
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/50 dark:bg-white/5 border border-white/20 backdrop-blur-md text-sm font-medium text-brand dark:text-purple-300 shadow-sm mb-6">
             <Sparkles className="w-4 h-4" />
             World-Class German Education
           </span>
           <h1 className="text-5xl md:text-7xl font-bold mb-6 tracking-tight">
             Choose Your <br className="hidden md:block" />
-            <span className="bg-gradient-to-r from-[#5227FF] via-purple-500 to-pink-500 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-brand via-purple-500 to-pink-500 bg-clip-text text-transparent">
               Learning Path
             </span>
           </h1>
@@ -220,7 +219,7 @@ export default function Courses() {
               {activeLevel === level && (
                 <motion.div
                   layoutId="activeTab"
-                  className="absolute inset-0 bg-gradient-to-r from-[#5227FF] to-purple-600"
+                  className="absolute inset-0 bg-linear-to-r from-brand to-purple-600"
                 />
               )}
               <span className="relative z-10">
@@ -246,16 +245,14 @@ export default function Courses() {
                 initial="hidden"
                 animate="visible"
                 exit={{ opacity: 0, scale: 0.9 }}
-                onMouseEnter={() => setHoveredCourse(course.id)}
-                onMouseLeave={() => setHoveredCourse(null)}
-                className="group relative rounded-[2.5rem] p-1 bg-gradient-to-br from-white/40 to-white/10 dark:from-white/10 dark:to-white/5 backdrop-blur-xl border border-white/20 dark:border-white/10 shadow-xl hover:shadow-2xl hover:shadow-purple-500/10 transition-all duration-500"
+                className="group relative rounded-[2.5rem] p-1 bg-linear-to-br from-white/40 to-white/10 dark:from-white/10 dark:to-white/5 backdrop-blur-xl border border-white/20 dark:border-white/10 shadow-xl hover:shadow-2xl hover:shadow-purple-500/10 transition-all duration-500"
               >
-                <div className="absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-white/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 rounded-[2.5rem] bg-linear-to-br from-white/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                 <div className="relative h-full bg-white/50 dark:bg-[#121212]/80 rounded-[2.3rem] p-8 overflow-hidden">
                   {/* Popular Badge */}
                   {course.popular && (
-                    <div className="absolute top-0 right-0 bg-gradient-to-bl from-[#5227FF] to-purple-600 text-white text-xs font-bold px-6 py-3 rounded-bl-3xl shadow-lg z-20">
+                    <div className="absolute top-0 right-0 bg-linear-to-bl from-brand to-purple-600 text-white text-xs font-bold px-6 py-3 rounded-bl-3xl shadow-lg z-20">
                       <div className="flex items-center gap-1">
                         <Star className="w-3 h-3 fill-current" />
                         MOST POPULAR
@@ -267,7 +264,7 @@ export default function Courses() {
                     {/* Image Container */}
                     <div className="relative w-full md:w-40 aspect-square rounded-3xl overflow-hidden shadow-lg group-hover:shadow-purple-500/20 transition-all duration-500">
                       <div
-                        className={`absolute inset-0 bg-gradient-to-br ${course.color} opacity-10 group-hover:opacity-20 transition-opacity duration-500`}
+                        className={`absolute inset-0 bg-linear-to-br ${course.color} opacity-10 group-hover:opacity-20 transition-opacity duration-500`}
                       />
                       <Image
                         src={course.image}
@@ -281,18 +278,18 @@ export default function Courses() {
                     <div className="flex-1 space-y-4">
                       <div className="flex items-center gap-3">
                         <span
-                          className={`px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r ${course.color} bg-clip-text text-transparent bg-opacity-10 border border-purple-200 dark:border-purple-800`}
+                          className={`px-3 py-1 rounded-full text-xs font-bold bg-linear-to-r ${course.color} bg-clip-text text-transparent bg-opacity-10 border border-purple-200 dark:border-purple-800`}
                         >
                           LEVEL {course.level}
                         </span>
                       </div>
 
-                      <h3 className="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-[#5227FF] dark:group-hover:text-purple-400 transition-colors duration-300">
+                      <h3 className="text-2xl font-bold text-gray-900 dark:text-white group-hover:text-brand dark:group-hover:text-purple-400 transition-colors duration-300">
                         {course.title}
                       </h3>
 
                       <div className="flex items-baseline gap-1">
-                        <span className="text-3xl font-extrabold bg-gradient-to-r from-[#5227FF] to-purple-600 bg-clip-text text-transparent">
+                        <span className="text-3xl font-extrabold bg-linear-to-r from-brand to-purple-600 bg-clip-text text-transparent">
                           {course.price}
                         </span>
                         {course.price !== "Custom pricing" && (
@@ -311,11 +308,11 @@ export default function Courses() {
                   {/* Specs */}
                   <div className="mt-6 flex flex-wrap gap-4">
                     <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/50 dark:bg-white/5 border border-gray-100 dark:border-white/5 text-sm font-medium text-gray-700 dark:text-gray-300">
-                      <Clock className="w-4 h-4 text-[#5227FF]" />
+                      <Clock className="w-4 h-4 text-brand" />
                       {course.duration}
                     </div>
                     <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/50 dark:bg-white/5 border border-gray-100 dark:border-white/5 text-sm font-medium text-gray-700 dark:text-gray-300">
-                      <Calendar className="w-4 h-4 text-[#5227FF]" />
+                      <Calendar className="w-4 h-4 text-brand" />
                       {course.schedule}
                     </div>
                   </div>
@@ -327,8 +324,8 @@ export default function Courses() {
                         key={idx}
                         className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400 group/item"
                       >
-                        <div className="flex-shrink-0 w-5 h-5 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center group-hover/item:bg-[#5227FF]/10 transition-colors">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-green-600 dark:text-green-400 group-hover/item:text-[#5227FF] transition-colors" />
+                        <div className="flex-shrink-0 w-5 h-5 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center group-hover/item:bg-brand/10 transition-colors">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-green-600 dark:text-green-400 group-hover/item:text-brand transition-colors" />
                         </div>
                         {feature}
                       </div>
@@ -339,7 +336,7 @@ export default function Courses() {
                   <div className="mt-8 pt-6 border-t border-gray-100 dark:border-white/5 flex gap-4">
                     <Link
                       href="/enroll"
-                      className="flex-1 py-3.5 px-3 bg-gradient-to-r from-[#5227FF] to-purple-600 text-white font-semibold rounded-xl shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 group/btn"
+                      className="flex-1 py-3.5 px-3 bg-linear-to-r from-brand to-purple-600 text-white font-semibold rounded-xl shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 group/btn"
                     >
                       Enroll
                       <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
@@ -352,8 +349,8 @@ export default function Courses() {
                         "rounded-xl px-12 py-3 text-sm font-semibold",
                         "border border-gray-200 dark:border-gray-700",
                         "text-gray-700 dark:text-gray-200",
-                        "border-[#5227FF] hover:text-[#5227FF]",
-                        "hover:bg-[#5227FF]/5",
+                        "border-brand hover:text-brand",
+                        "hover:bg-brand/5",
                         "transition-all active:scale-95"
                       )}
                     >
@@ -407,7 +404,7 @@ export default function Courses() {
                 className="group p-6 rounded-2xl bg-white/40 dark:bg-white/5 border border-white/20 backdrop-blur-sm hover:bg-white/60 dark:hover:bg-white/10 transition-all duration-300"
               >
                 <h4 className="font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-lg bg-[#5227FF]/10 flex items-center justify-center text-[#5227FF] font-bold text-sm">
+                  <span className="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center text-brand font-bold text-sm">
                     Q
                   </span>
                   {faq.q}
@@ -425,7 +422,7 @@ export default function Courses() {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="mt-24 relative overflow-hidden rounded-[2.5rem] bg-gradient-to-r from-[#5227FF] to-purple-600 p-12 text-center text-white shadow-2xl shadow-purple-500/30"
+          className="mt-24 relative overflow-hidden rounded-[2.5rem] bg-linear-to-r from-brand to-purple-600 p-12 text-center text-white shadow-2xl shadow-purple-500/30"
         >
           <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-20" />
           <div className="absolute -top-24 -right-24 w-64 h-64 bg-white/10 rounded-full blur-3xl" />
@@ -441,7 +438,7 @@ export default function Courses() {
             </p>
             <a
               href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-[#5227FF] font-bold rounded-xl hover:bg-gray-50 hover:scale-105 active:scale-95 transition-all duration-300 shadow-xl"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-brand font-bold rounded-xl hover:bg-gray-50 hover:scale-105 active:scale-95 transition-all duration-300 shadow-xl"
             >
               Get Free Consultation
               <ArrowRight className="w-5 h-5" />

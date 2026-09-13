@@ -249,6 +249,7 @@ export default function GermanTestPage() {
   const quizTitle = "A2 Level German Test";
   return (
     <QuizLearningPage
+      path="/quiz/a2-level-test"
       quizTitle={quizTitle}
       eyebrow="A2 German Practice for Everyday Communication"
       title="A2 German Level Test for Learners Moving Beyond Basics"

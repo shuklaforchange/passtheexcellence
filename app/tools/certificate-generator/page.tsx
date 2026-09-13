@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import CertificateGenerator from "../../../components/ui/tools/CertificateGenerator";
-import { ErrorBoundary } from "@/components/ui/tools/ErrorBoundary";
+import CertificateGenerator from "@/components/tools/CertificateGenerator";
+import { ErrorBoundary } from "@/components/tools/ErrorBoundary";
 
 export const metadata: Metadata = {
   title: "Certificate Generator | Pass The Excellence",
