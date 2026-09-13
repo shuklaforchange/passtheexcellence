@@ -1,26 +1,8 @@
-import { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import CertificateGenerator from "@/components/tools/CertificateGenerator";
 import { ErrorBoundary } from "@/components/tools/ErrorBoundary";
 
-export const metadata: Metadata = {
-  title: "Certificate Generator | Pass The Excellence",
-  description:
-    "Generate professional German language course completion certificates using instructor and student gender-based templates. Download as PNG or PDF.",
-  keywords: [
-    "certificate generator",
-    "course completion",
-    "German language",
-    "student certificates",
-  ],
-  openGraph: {
-    title: "Certificate Generator | Pass The Excellence",
-    description:
-      "Generate professional course completion certificates instantly.",
-    type: "website",
-  },
-};
 
 export default function CertificateGeneratorPage() {
   return (

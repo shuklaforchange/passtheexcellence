@@ -1,18 +1,6 @@
 import Link from "next/link";
-import { Metadata } from "next";
 import { Sparkles, FileText, Zap, ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Tools | Pass The Excellence",
-  description:
-    "Access powerful tools to streamline your institute operations. Certificate generator, student management, and more.",
-  openGraph: {
-    title: "Tools | Pass The Excellence",
-    description:
-      "Access powerful tools to streamline your institute operations.",
-    type: "website",
-  },
-};
 
 interface Tool {
   id: string;

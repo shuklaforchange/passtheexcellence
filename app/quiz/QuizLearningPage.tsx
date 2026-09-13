@@ -1,8 +1,9 @@
 import Link from "next/link";
 
 import GermanQuiz from "@/components/shared/Quiz";
+import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import JsonLd from "@/components/shared/JsonLd";
-import { breadcrumbJsonLd, faqJsonLd, quizJsonLd } from "@/lib/seo/json-ld";
+import { faqJsonLd, quizJsonLd } from "@/lib/seo/json-ld";
 
 type Question = {
   id: number;
@@ -75,19 +76,24 @@ export function QuizLearningPage({
             level,
             questionCount: questions.length,
           }),
-          breadcrumbJsonLd([
-            { name: "Home", path: "/" },
-            { name: "German Level Tests", path: "/quiz" },
-            { name: title, path },
-          ]),
         ]
       : []),
   ];
+
+  const trail = path
+    ? [
+        { name: "Home", path: "/" },
+        { name: "German Level Tests", path: "/quiz" },
+        { name: title, path },
+      ]
+    : [];
 
   return (
     <main className="min-h-screen bg-[#fbfaf8] pt-24 pb-20 text-stone-900 dark:bg-slate-950 dark:text-slate-100">
       <JsonLd data={structuredData} />
       <section className="mx-auto w-full max-w-5xl px-5 sm:px-6 lg:px-8 [font-family:var(--font-inter)]">
+        <Breadcrumbs trail={trail} className="mb-8" />
+
         <header className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">
             {eyebrow}

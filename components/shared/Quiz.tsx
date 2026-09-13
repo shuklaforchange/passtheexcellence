@@ -287,9 +287,12 @@ const GermanQuiz: React.FC<QuizProps> = ({
         <div className="p-4 sm:p-6 bg-slate-50 dark:bg-slate-800 border-b dark:border-slate-700">
           <div className="flex flex-col sm:flex-row sm:justify-between gap-4">
             <div>
-              <h1 className="text-lg sm:text-xl font-bold dark:text-white">
+              {/* h2, not h1: this widget renders inside pages that already
+                  have their own <h1>. Two H1s split the page's topical signal
+                  and break the heading outline for screen readers. */}
+              <h2 className="text-lg sm:text-xl font-bold dark:text-white">
                 {quizTitle}
-              </h1>
+              </h2>
               <span className="mt-2 inline-block px-3 py-1 text-xs rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">
                 {currentQ.level} Level
               </span>

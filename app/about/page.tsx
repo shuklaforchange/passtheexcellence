@@ -1,58 +1,14 @@
 "use client";
 
-import Image from "next/image"
+import Image from "next/image";
+import Link from "next/link"
 import MissionVision from "@/components/shared/MissionVision";
+import { INSTRUCTORS as teamMembers } from "@/lib/data/instructors";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiPlay, FiX } from "react-icons/fi";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
-const teamMembers = [
-  {
-    name: "Purushottam Shukla",
-    role: "Founder",
-    certification: "Goethe B2 Certified",
-    image: "/purushottam1.jpg",
-    bio: "Purushottam Shukla is Nepalese Entrepreneur who loves to share his ideas and help people through his innovative solutions.",
-    demoVdo: "",
-  },
-  {
-    name: "Unish Timsina",
-    role: "Senior Instructor",
-    certification: "Goethe B2 Certified",
-    image: "/unish1.jpg",
-    demoVdo: "https://youtu.be/U39CChS-bcQ?si=4jNsSDo_VRkkrHnI",
-  },
-  {
-    name: "Aarushi Singh",
-    role: "Senior Instructor",
-    certification: "Goethe B2 Certified",
-    image: "/aarushi1.jpg",
-    demoVdo: "https://youtu.be/4C-8WMIxsUQ?si=31neVJXYhHdSzOVz",
-  },
-  {
-    name: "Sanjay Shrestha",
-    role: "Senior Instructor",
-    certification: "Native German Speaker",
-    image: "/sanjay.jpeg",
-    demoVdo: "https://youtu.be/gPD0UoqVW2w?si=HbDHX5JPBxNyMEFW",
-  },
-
-  {
-    name: "Shubhechchha Karki",
-    role: "Instructor",
-    certification: "Goethe B2 Certified",
-    image: "/subekshya.jpg",
-    demoVdo: "https://youtu.be/6XfRSaSRFZw?si=_JQV4fDFk9uf6l9N",
-  },
-  {
-    name: "Nirajan Dahal",
-    role: "Instructor",
-    certification: "Goethe B2 Certified",
-    image: "/nirajan1.jpeg",
-    demoVdo: "https://youtu.be/toIbOIL4iCc?si=QXyJiqBCU0hFqMO8",
-  },
-];
 
 const milestones = [
   { year: "Sept 1, 2024", event: "Started A1 with 10 students" },
@@ -328,7 +284,7 @@ export default function About() {
               Join thousands of students who have transformed their lives with
               German language skills.
             </p>
-            <a
+            <Link
               href="/courses"
               className="inline-flex items-center gap-2 px-8 py-4 bg-white text-brand font-bold rounded-full hover:bg-gray-100 transition-all duration-300 hover:scale-105 shadow-xl"
             >
@@ -346,7 +302,7 @@ export default function About() {
                   d="M17 8l4 4m0 0l-4 4m4-4H3"
                 />
               </svg>
-            </a>
+            </Link>
           </div>
         </div>
       </section>

@@ -70,7 +70,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Pass The Excellence | Online German Language Classes in Nepal",
     description:
-      "Nepal's most affordable and effective online German language institute. Certified instructors, live and recorded classes, and exam preparation for A1, A2, B1 levels.",
+      "Nepal's most affordable and effective online German language institute. Certified instructors, live and recorded classes, and exam preparation for A1, A2, B1 and B2 levels.",
     url: SITE.url,
     siteName: SITE.name,
     // Images come from app/opengraph-image.tsx (file convention). The previous

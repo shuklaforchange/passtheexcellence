@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { SITE } from "@/lib/constants/site";
+import { COURSE_LEVELS } from "@/lib/data/course-levels";
 import { blogPosts } from "./blogs/blogPosts";
 
 type RouteConfig = {
@@ -21,7 +22,7 @@ const ROUTES: RouteConfig[] = [
   { path: "/enroll", priority: 0.9, changeFrequency: "weekly" },
   { path: "/about", priority: 0.7, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/instructors", priority: 0.7, changeFrequency: "monthly" },
+  // /instructors is omitted while it carries noindex (duplicate of /enroll).
   { path: "/study", priority: 0.8, changeFrequency: "monthly" },
   { path: "/blogs", priority: 0.8, changeFrequency: "weekly" },
   { path: "/quiz", priority: 0.8, changeFrequency: "monthly" },
@@ -35,12 +36,10 @@ const ROUTES: RouteConfig[] = [
   { path: "/quiz/practice-set-2", priority: 0.6, changeFrequency: "monthly" },
   { path: "/quiz/practice-set-3", priority: 0.6, changeFrequency: "monthly" },
   { path: "/quiz/practice-set-4", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/tools", priority: 0.3, changeFrequency: "yearly" },
-  {
-    path: "/tools/certificate-generator",
-    priority: 0.3,
-    changeFrequency: "yearly",
-  },
+  // /tools and /tools/certificate-generator are intentionally absent: they are
+  // an internal staff utility, not marketing content, and are disallowed in
+  // robots.ts. Listing a disallowed URL in the sitemap is a contradiction that
+  // Search Console reports as an error.
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -55,6 +54,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Each article reports its own publication date instead of the build time,
   // so a rebuild no longer tells crawlers that every post just changed.
+  // One page per CEFR level. These target "A1/A2/B1 German course Nepal",
+  // which /courses alone could only rank for diffusely.
+  const levelRoutes = COURSE_LEVELS.map((level) => ({
+    url: `${SITE.url}/courses/${level.slug}`,
+    lastModified: buildTime,
+    changeFrequency: "monthly" as const,
+    priority: 0.9,
+  }));
+
   const blogRoutes = blogPosts.map((post) => ({
     url: `${SITE.url}/blogs/${post.slug}`,
     lastModified: new Date(post.publishedAt),
@@ -62,5 +70,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...blogRoutes];
+  return [...staticRoutes, ...levelRoutes, ...blogRoutes];
 }

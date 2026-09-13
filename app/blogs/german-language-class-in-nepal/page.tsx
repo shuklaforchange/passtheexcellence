@@ -9,7 +9,7 @@ const pageDescription =
   "A complete guide for students in Nepal choosing German language classes in 2026. Learn what to check before enrolling, common mistakes, and how to pick the right training path.";
 
 export const metadata: Metadata = {
-  title: `${pageTitle} | Pass The Excellence Blog`,
+  title: pageTitle,
   description: pageDescription,
   alternates: {
     canonical: "/blogs/german-language-class-in-nepal",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     "study in Germany from Nepal",
   ],
   openGraph: {
-    title: `${pageTitle} | Pass The Excellence Blog`,
+    title: pageTitle,
     description: pageDescription,
     url: pageUrl,
     type: "article",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${pageTitle} | Pass The Excellence Blog`,
+    title: pageTitle,
     description: pageDescription,
   },
   robots: {

@@ -10,7 +10,13 @@ import {
 import { FaPhone } from "react-icons/fa6";
 import { IoLocation, IoMail } from "react-icons/io5";
 
-import { CONTACT, FOOTER_LINKS, SITE, SOCIALS } from "@/lib/constants/site";
+import {
+  CONTACT,
+  COURSE_FOOTER_LINKS,
+  FOOTER_LINKS,
+  SITE,
+  SOCIALS,
+} from "@/lib/constants/site";
 
 /**
  * Site footer.
@@ -144,6 +150,32 @@ export default function Footer() {
             </div>
           </div>
         </div>
+
+        {/*
+          Sitewide links to the course level pages and the free tools. These
+          give the commercial pages crawl priority from every page on the site
+          and reinforce the terms each one targets.
+        */}
+        <nav
+          aria-label="Courses and resources"
+          className="border-t border-gray-200 py-6 dark:border-gray-800"
+        >
+          <h2 className="mb-4 text-center text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+            German Courses &amp; Free Resources
+          </h2>
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            {COURSE_FOOTER_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="text-sm text-gray-600 underline-offset-4 transition-colors hover:text-brand hover:underline dark:text-gray-400"
+                >
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div className="flex items-center justify-center border-t border-gray-200 p-3 dark:border-gray-800">
           <p className="text-center text-sm text-gray-500 dark:text-gray-400">

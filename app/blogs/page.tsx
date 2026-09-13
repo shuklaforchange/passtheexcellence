@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { blogPosts } from "./blogPosts";
 
-const pageTitle = "Blogs | Pass The Excellence";
+// Brand-free: the root layout appends " | Pass The Excellence".
+const pageTitle = "German Learning Blog for Nepali Students";
 const pageDescription =
   "Practical, reader-friendly guides on German language learning, studying in Germany, and Ausbildung pathways for Nepali students.";
 
@@ -19,6 +20,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Pass The Excellence",
   },
+  keywords: [
+    "learn German in Nepali",
+    "German language blog Nepal",
+    "study in Germany from Nepal",
+    "Ausbildung in Germany from Nepal",
+    "German course guide Nepal",
+  ],
   robots: {
     index: true,
     follow: true,

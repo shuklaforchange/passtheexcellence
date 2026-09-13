@@ -1,25 +1,11 @@
-import JsonLd from "@/components/shared/JsonLd";
-import { breadcrumbJsonLd, courseListJsonLd } from "@/lib/seo/json-ld";
-
 export { metadata } from "./metadata";
 
 /**
- * The page itself is a client component and so cannot export metadata or emit
- * server-rendered structured data. The layout carries both.
+ * Metadata only. Structured data is NOT emitted here because this layout also
+ * wraps /courses/[level], and those pages build their own Course and
+ * BreadcrumbList entities — emitting the catalogue here too would duplicate
+ * every course entity on every level page.
  */
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <JsonLd
-        data={[
-          courseListJsonLd(),
-          breadcrumbJsonLd([
-            { name: "Home", path: "/" },
-            { name: "Courses", path: "/courses" },
-          ]),
-        ]}
-      />
-      {children}
-    </>
-  );
+  return children;
 }

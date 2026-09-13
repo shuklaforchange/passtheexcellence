@@ -15,97 +15,36 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
-const allCourses = [
-  {
-    id: 1,
-    level: "A1",
-    title: "A1 Blended Intensive Course",
-    description:
-      "Begin your German learning journey with our A1 Blended Intensive Course, designed for absolute beginners. This course provides a comprehensive introduction to German vocabulary, grammar, and conversational skills.",
-    duration: "1.5 months",
-    schedule: "1 hour/day, 6 days/week",
-    price: "रु 4000",
-    features: [
-      "Basic vocabulary & grammar",
-      "Conversational foundations",
-      "Recorded sessions & Study materials",
-      "Certificate of completion",
-      "Exam preparation included",
-    ],
-    image: "/1pte.png",
-    popular: true,
-    demoVdo: "https://youtu.be/soy-CG4-WHQ?si=D4FMqBtAnZXlrprn",
-    color: "from-blue-400 to-purple-500",
-  },
-  {
-    id: 2,
-    level: "A2",
-    title: "A2 Blended Intensive Course",
-    description:
-      "Continue your German language journey with our A2 course, perfect for those who have completed A1. Focus on expanding vocabulary, improving grammar, and enhancing conversational abilities.",
-    duration: "2 months",
-    schedule: "1.5 hours/day, 6 days/week",
-    price: "रु 6000",
-    features: [
-      "A1 revision",
-      "Advanced vocabulary",
-      "Complex grammar structures",
-      "Interactive conversations",
-      "Study materials",
-      "Certificate of completion",
-      "Exam preparation included",
-    ],
-    image: "/2pte.png",
-    popular: false,
-    demoVdo: "https://youtu.be/WjK3SgxS3mY?si=oZCL9IxwxVqgaN9_",
-    color: "from-purple-500 to-pink-500",
-  },
-  {
-    id: 3,
-    level: "B1",
-    title: "B1 Blended Intensive Course",
-    description:
-      "Advance your German skills with our B1 course for intermediate learners. Emphasizes practical communication, complex grammar, and cultural understanding.",
-    duration: "2 months",
-    schedule: "1.5 hours/day, 6 days/week",
-    price: "रु 8000",
-    features: [
-      "A2 revision",
-      "Professional communication",
-      "Cultural immersion",
-      "Certificate of completion",
-      "Exam preparation included",
-      "Speaking Practice through group activities",
-    ],
-    image: "/3pte.png",
-    popular: false,
-    demoVdo: "https://youtu.be/U39CChS-bcQ?si=4jNsSDo_VRkkrHnI",
-    color: "from-pink-500 to-rose-500",
-  },
-  {
-    id: 4,
-    level: "Custom",
-    title: "Personalized Tutoring",
-    description:
-      "Tailored tutoring according to your time and needs. Perfect for students abroad wanting to learn German for studies and work.",
-    duration: "Flexible",
-    schedule: "As per your availability",
-    price: "Custom pricing",
-    features: [
-      "Personalized sessions",
-      "Flexible schedule",
-      "Custom curriculum",
-      "Intensive practice",
-      "For Students abroad",
-    ],
-    image: "/1pte.png",
-    popular: false,
-    demoVdo: "https://youtu.be/NxjTajRyHCw?si=IO13bFg3XhM_mS_X",
-    color: "from-orange-400 to-red-500",
-  },
-];
+import JsonLd from "@/components/shared/JsonLd";
+import { COURSES } from "@/lib/data/courses";
+import { COURSE_LEVELS } from "@/lib/data/course-levels";
+import { courseJsonLd } from "@/lib/seo/json-ld";
 
-const levels = ["All", "A1", "A2", "B1", "Custom"];
+/**
+ * Catalogue rows derived from the shared course data.
+ *
+ * This page previously held a third hand-maintained copy of the course list,
+ * alongside lib/data/courses.ts and the enrol page. That is how a new level
+ * could be added to the site and silently fail to appear here. Everything now
+ * reads from one array.
+ */
+const allCourses = COURSES.map((course, index) => ({
+  id: index + 1,
+  level: course.id,
+  title: course.title,
+  description: course.catalogueDescription,
+  duration: course.courseDuration,
+  schedule: course.catalogueSchedule,
+  price: course.price,
+  features: course.features,
+  image: course.imageSrc,
+  popular: course.popular,
+  demoVdo: course.demoVideoUrl,
+  color: course.theme.gradient,
+}));
+
+// Filter tabs follow the catalogue, so a new level needs no change here.
+const levels = ["All", ...COURSES.map((course) => course.id)];
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -167,6 +106,9 @@ export default function Courses() {
 
   return (
     <main className="min-h-screen relative overflow-hidden bg-gray-50 dark:bg-[#0a0a0a] selection:bg-brand selection:text-white">
+      {/* Catalogue-level structured data lives on the index page, not the
+          layout, so it is not repeated on every /courses/[level] child. */}
+      <JsonLd data={COURSES.map((course) => courseJsonLd(course, "/courses"))} />
       {/* Animated Background Blobs */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-[-10%] left-[-10%] w-[40rem] h-[40rem] bg-purple-400/20 dark:bg-purple-600/10 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[80px] animate-blob" />
@@ -187,16 +129,42 @@ export default function Courses() {
             <Sparkles className="w-4 h-4" />
             World-Class German Education
           </span>
+          {/* The H1 carries the page's target keyword. "Choose Your Learning
+              Path" was brand-voice but contained none of the terms this page
+              competes for, wasting the strongest on-page signal after the
+              title. The gradient treatment is unchanged. */}
           <h1 className="text-5xl md:text-7xl font-bold mb-6 tracking-tight">
-            Choose Your <br className="hidden md:block" />
+            German Language <br className="hidden md:block" />
             <span className="bg-linear-to-r from-brand via-purple-500 to-pink-500 bg-clip-text text-transparent">
-              Learning Path
+              Courses in Nepal
             </span>
           </h1>
           <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
             Master the German language with our structured courses designed for
             every level. From basics to advanced.
           </p>
+
+          {/*
+            Internal links to the per-level pages. Without these the level pages
+            would be orphans reachable only from the sitemap, which is close to
+            worthless: internal links are how crawl priority and topical
+            relevance actually flow, and this is the most authoritative page
+            that can point at them.
+          */}
+          <nav aria-label="Course levels" className="mt-8">
+            <ul className="flex flex-wrap justify-center gap-3">
+              {COURSE_LEVELS.map((level) => (
+                <li key={level.slug}>
+                  <Link
+                    href={`/courses/${level.slug}`}
+                    className="inline-flex rounded-full border border-gray-300 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-brand hover:text-brand dark:border-gray-700"
+                  >
+                    {level.code} German Course &mdash; syllabus &amp; fee
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </motion.div>
 
         {/* Filter Tabs */}

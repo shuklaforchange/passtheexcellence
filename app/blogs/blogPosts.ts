@@ -9,6 +9,78 @@ export type BlogPostItem = {
 
 export const blogPosts: BlogPostItem[] = [
   {
+    slug: "german-exam-in-nepal",
+    title: "German Exam in Nepal: Where to Take It and How It Works",
+    excerpt:
+      "Where to sit Goethe, ÖSD and telc exams in Nepal, how the four modules work, what documents you need, and how to know you are ready before paying the fee.",
+    category: "German Exams",
+    readTime: "12 min",
+    publishedAt: "2026-09-13",
+  },
+  {
+    slug: "how-to-choose-german-language-institute-nepal",
+    title: "How to Choose a German Language Institute in Nepal",
+    excerpt:
+      "There is no single best institute in Nepal. Here are the seven questions that actually separate a good one from an expensive one, and the claims to walk away from.",
+    category: "Choosing a Course",
+    readTime: "12 min",
+    publishedAt: "2026-09-13",
+  },
+  {
+    slug: "german-language-classes-in-kathmandu",
+    title: "German Language Classes in Kathmandu: A Practical Guide",
+    excerpt:
+      "What German classes in Kathmandu cost, how Baneshwor, Bagbazar and Koteshwor compare, and when travelling to a classroom is not worth the commute.",
+    category: "Learning German",
+    readTime: "11 min",
+    publishedAt: "2026-09-13",
+  },
+  {
+    slug: "ausbildung-in-germany-from-nepal",
+    title: "Ausbildung in Germany from Nepal: A Complete Guide",
+    excerpt:
+      "How Ausbildung works for Nepali applicants: the German level you need, eligibility, the application sequence, costs, and the mistakes that cause rejections.",
+    category: "Germany Pathway",
+    readTime: "14 min",
+    publishedAt: "2026-09-13",
+  },
+  {
+    slug: "how-long-does-it-take-to-learn-german",
+    title: "How Long Does It Really Take to Learn German?",
+    excerpt:
+      "Realistic timelines for A1 to B1 from Nepal, the study hours each level needs, and the four things that decide whether you finish in six months or two years.",
+    category: "Learning German",
+    readTime: "9 min",
+    publishedAt: "2026-09-13",
+  },
+  {
+    slug: "der-die-das-german-articles",
+    title: "Der, Die, Das: How to Finally Remember German Articles",
+    excerpt:
+      "Nepali has no grammatical gender, so der, die and das feel arbitrary. They are not: roughly four out of five nouns follow a predictable ending pattern.",
+    category: "German Grammar",
+    readTime: "9 min",
+    publishedAt: "2026-09-13",
+  },
+  {
+    slug: "akkusativ-vs-dativ-german-cases",
+    title: "Akkusativ vs Dativ: The Clearest Explanation You Will Read",
+    excerpt:
+      "The difference between the German accusative and dative, with the two-way prepositions and the single question that decides which case a sentence needs.",
+    category: "German Grammar",
+    readTime: "11 min",
+    publishedAt: "2026-09-13",
+  },
+  {
+    slug: "german-word-order-explained",
+    title: "German Word Order Explained for Nepali Speakers",
+    excerpt:
+      "Verb second, verb last after weil and dass, and the TeKaMoLo order. Why parts of German word order feel natural to Nepali speakers and parts feel impossible.",
+    category: "German Grammar",
+    readTime: "10 min",
+    publishedAt: "2026-09-13",
+  },
+  {
     slug: "learn-german-in-nepali",
     title:
       "Learn German in Nepali: Complete Guide to German Courses, Levels and Careers",

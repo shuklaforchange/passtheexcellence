@@ -13,11 +13,15 @@ const pageUrl =
   "https://www.passtheexcellence.com/blogs/a1-german-language-class-in-nepal";
 const pageTitle =
   "A1 German Language Course in Nepal: Syllabus, Fees, Duration and Exam";
+/**
+ * Shorter title for the <title> tag only; `pageTitle` remains the <h1>.
+ */
+const seoTitle = "A1 German Course in Nepal — Syllabus, Fees & Exam";
 const pageDescription =
   "A complete 2026 guide to A1 German language courses in Nepal, including duration, syllabus, fees, Goethe A1 exam details, and how to choose the right institute.";
 
 export const metadata: Metadata = {
-  title: `${pageTitle} | Pass The Excellence Blog`,
+  title: seoTitle,
   description: pageDescription,
   alternates: {
     canonical: "/blogs/a1-german-language-class-in-nepal",
@@ -32,14 +36,14 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "article",
-    title: `${pageTitle} | Pass The Excellence Blog`,
+    title: pageTitle,
     description: pageDescription,
     url: pageUrl,
     siteName: "Pass The Excellence",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${pageTitle} | Pass The Excellence Blog`,
+    title: pageTitle,
     description: pageDescription,
   },
   robots: {

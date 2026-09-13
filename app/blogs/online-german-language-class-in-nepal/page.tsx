@@ -16,7 +16,7 @@ const pageDescription =
   "Everything Nepali learners need to know about online German language classes in Nepal: CEFR levels, costs, syllabus, institute comparison, and practical study tips.";
 
 export const metadata: Metadata = {
-  title: `${pageTitle} | Pass The Excellence Blog`,
+  title: pageTitle,
   description: pageDescription,
   alternates: {
     canonical: "/blogs/online-german-language-class-in-nepal",
@@ -33,14 +33,14 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "article",
-    title: `${pageTitle} | Pass The Excellence Blog`,
+    title: pageTitle,
     description: pageDescription,
     url: pageUrl,
     siteName: "Pass The Excellence",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${pageTitle} | Pass The Excellence Blog`,
+    title: pageTitle,
     description: pageDescription,
   },
   robots: {

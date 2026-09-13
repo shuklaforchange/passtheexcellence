@@ -9,8 +9,16 @@ export const SITE = {
   legalName: "PASS The Excellence",
   url: "https://www.passtheexcellence.com",
   locale: "en_US",
+  /**
+   * Kept under ~160 characters: Google truncates beyond roughly that, and the
+   * previous 240-character version had its call to action cut off in results.
+   * The longer form still describes the organisation in JSON-LD.
+   */
   description:
-    "Pass The Excellence is Nepal's most affordable and effective online German language institute. Join our A1, A2, B1, and personalized German courses, taught by certified instructors. Start your journey to study or work in Germany today!",
+    "Nepal's most affordable online German language institute. Learn A1 to B2 German in Nepali from certified instructors, with live and recorded classes.",
+  /** Full-length version, used for schema.org where there is no display limit. */
+  longDescription:
+    "Pass The Excellence is Nepal's most affordable and effective online German language institute. Join our A1, A2, B1, B2 and personalized German courses, taught by certified instructors. Start your journey to study or work in Germany today!",
   shortDescription:
     "The leading Online German Language institute in Nepal. Empowering students with world class German language education.",
   logo: "/Ptelogo.png",
@@ -31,6 +39,75 @@ export const CONTACT = {
   mapsHref: "https://maps.app.goo.gl/jxvvygGg1LHnOTEaY",
   officeHours: "Office: Mon-Fri 9am-6pm",
   availability: "Available Online 24/7",
+} as const;
+
+/**
+ * Structured NAP (Name, Address, Phone) and geo data for LocalBusiness schema
+ * and Google Business Profile consistency.
+ *
+ * These strings must match the Google Business Profile listing character for
+ * character. Inconsistent NAP across a site, its schema and its GBP listing is
+ * one of the most common causes of weak local ranking.
+ *
+ * Coordinates are the same pair the contact-page map pins.
+ */
+export const LOCATION = {
+  streetAddress: "New Baneshwor",
+  addressLocality: "Kathmandu",
+  addressRegion: "Bagmati Province",
+  postalCode: "44600",
+  addressCountry: "NP",
+  countryName: "Nepal",
+  latitude: 27.69657169586609,
+  longitude: 85.33243979931595,
+  /**
+   * Classes run online, so the service area is the whole country plus the
+   * Nepali diaspora who study remotely. Declared via areaServed.
+   */
+  areaServed: ["Nepal", "Kathmandu", "Pokhara", "Chitwan", "Butwal", "Biratnagar"],
+  /** ISO-8601 opening hours for LocalBusiness.openingHoursSpecification. */
+  openingHours: [
+    {
+      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
+  ],
+} as const;
+
+/**
+ * Named entities this site claims topical authority over. Used to make
+ * entity relationships explicit in JSON-LD (`about` / `mentions`), which is
+ * what lets a search engine or an LLM connect "Pass The Excellence" to
+ * "German language", "Goethe-Institut", "Ausbildung" and "Nepal".
+ *
+ * Wikipedia/Wikidata URLs are the canonical identifiers for each concept.
+ */
+export const ENTITIES = {
+  germanLanguage: {
+    name: "German language",
+    sameAs: "https://en.wikipedia.org/wiki/German_language",
+  },
+  goethe: {
+    name: "Goethe-Institut",
+    sameAs: "https://en.wikipedia.org/wiki/Goethe-Institut",
+  },
+  ausbildung: {
+    name: "Ausbildung",
+    sameAs: "https://en.wikipedia.org/wiki/Vocational_education_in_Germany",
+  },
+  cefr: {
+    name: "Common European Framework of Reference for Languages",
+    sameAs: "https://en.wikipedia.org/wiki/Common_European_Framework_of_Reference_for_Languages",
+  },
+  germany: {
+    name: "Germany",
+    sameAs: "https://en.wikipedia.org/wiki/Germany",
+  },
+  nepal: {
+    name: "Nepal",
+    sameAs: "https://en.wikipedia.org/wiki/Nepal",
+  },
 } as const;
 
 export const SOCIALS = {
@@ -64,6 +141,23 @@ export const FOOTER_LINKS: readonly NavLink[] = [
   { name: "About Us", href: "/about" },
   { name: "Our Courses", href: "/courses" },
   { name: "Contact", href: "/contact" },
+] as const;
+
+/**
+ * Sitewide links to the per-level course pages, rendered in the footer.
+ *
+ * A footer link on every page is the cheapest way to give these pages crawl
+ * priority and to pass internal relevance to the terms they target ("A1 German
+ * course in Nepal" and so on). Kept short deliberately: a footer stuffed with
+ * links dilutes each one.
+ */
+export const COURSE_FOOTER_LINKS: readonly NavLink[] = [
+  { name: "A1 German Course", href: "/courses/a1-german-course" },
+  { name: "A2 German Course", href: "/courses/a2-german-course" },
+  { name: "B1 German Course", href: "/courses/b1-german-course" },
+  { name: "B2 German Course", href: "/courses/b2-german-course" },
+  { name: "Free German Level Tests", href: "/quiz" },
+  { name: "Study Roadmap", href: "/study" },
 ] as const;
 
 /** Absolute URL helper so canonicals and JSON-LD never drift from SITE.url. */

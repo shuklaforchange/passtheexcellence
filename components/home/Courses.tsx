@@ -11,8 +11,12 @@ import { COURSES } from "@/lib/data/courses";
 /**
  * Shaped from the shared catalogue so the homepage and the enrol page can no
  * longer disagree about price or duration.
+ *
+ * The homepage deliberately shows only the three entry levels. The full
+ * catalogue, including B2 and personalised tutoring, lives on /courses, which
+ * this section links to.
  */
-const CourseData = COURSES.map((course) => ({
+const CourseData = COURSES.filter((course) => course.showOnHomepage).map((course) => ({
   imageSrc: course.imageSrc,
   title: course.title,
   description: course.description,
@@ -102,8 +106,7 @@ export default function CourseCards() {
                 key={course.title}
                 delayMs={idx * 100}
                 className={cn(
-                  idx === 3 ? "hidden lg:hidden md:block" : "block",
-
+                  "block",
                   "group relative flex flex-col h-full rounded-3xl p-1",
 
                   course.popular

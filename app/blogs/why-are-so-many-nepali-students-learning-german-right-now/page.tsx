@@ -8,7 +8,7 @@ const pageDescription =
   "Discover why Nepali students are choosing German in 2026 for affordable education in Germany, Ausbildung pathways, better career options, and long-term migration opportunities.";
 
 export const metadata: Metadata = {
-  title: `${pageTitle} | Pass The Excellence Blog`,
+  title: pageTitle,
   description: pageDescription,
   alternates: {
     canonical: "/blogs/why-are-so-many-nepali-students-learning-german-right-now",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     "online German classes Nepal",
   ],
   openGraph: {
-    title: `${pageTitle} | Pass The Excellence Blog`,
+    title: pageTitle,
     description: pageDescription,
     url: pageUrl,
     type: "article",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${pageTitle} | Pass The Excellence Blog`,
+    title: pageTitle,
     description: pageDescription,
   },
   robots: {

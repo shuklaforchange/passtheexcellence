@@ -12,11 +12,16 @@ import {
 const pageUrl = "https://www.passtheexcellence.com/blogs/learn-german-in-nepali";
 const pageTitle =
   "Learn German in Nepali: Complete Guide to German Courses, Levels and Careers";
+/**
+ * Shorter title for the <title> tag only. `pageTitle` stays as the on-page
+ * <h1>, which can afford to be descriptive; the SERP title cannot.
+ */
+const seoTitle = "Learn German in Nepali — Complete Beginner Guide";
 const pageDescription =
   "Learn German in Nepali with this complete guide to A1-C2 levels, course duration, fees, Goethe exam preparation, career opportunities, and beginner tips.";
 
 export const metadata: Metadata = {
-  title: `${pageTitle} | Pass The Excellence Blog`,
+  title: seoTitle,
   description: pageDescription,
   alternates: {
     canonical: "/blogs/learn-german-in-nepali",
@@ -32,7 +37,7 @@ export const metadata: Metadata = {
     "study in Germany from Nepal",
   ],
   openGraph: {
-    title: `${pageTitle} | Pass The Excellence Blog`,
+    title: pageTitle,
     description: pageDescription,
     url: pageUrl,
     type: "article",
@@ -40,7 +45,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${pageTitle} | Pass The Excellence Blog`,
+    title: pageTitle,
     description: pageDescription,
   },
   robots: {
