@@ -9,16 +9,57 @@ bios, directory listings, guest posts and interviews.
 
 ## What's already in place on the site
 
-- **`/llms.txt`**: a short, factual site map for AI tools
-  (`app/llms.txt/route.ts`). It's generated from the same constants and course
-  data as the pages, so prices and course lists can't drift. Keep it; no new
-  file is needed.
-- **`robots.txt`** allows AI crawlers, and the sitemap lists every page.
-- **Structured data**: the Organization (name, address, phone, `sameAs`
-  profiles, offer catalogue with NPR prices), Course pages, FAQs and
-  BlogPosting authors, all tied together by one `@id`.
+- **Homepage "at a glance" facts** (`components/home/KeyFacts.tsx`): one
+  quotable sentence plus a facts grid (levels, fees, format, language,
+  location, students), rendered in the server HTML and read from the shared
+  data files. AI tools quote short, specific statements like these.
+- **AI-style questions in the homepage FAQ** ("Where can I learn German online
+  in Nepal?", "Can I learn German in Nepali?", "Is there a free German level
+  test?"), also emitted as FAQPage structured data.
+- **`/llms.txt`**: a short, factual site map for AI tools, and
+  **`/llms-full.txt`**, the full content (every course's syllabus, can-do list
+  and FAQs, level-test coverage, instructors, articles) in one document. Both
+  are built in `lib/seo/llms.ts` from the same data as the pages, so they can't
+  drift.
+- **`robots.txt`** explicitly allows search and AI crawlers (GPTBot,
+  OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended,
+  Bingbot, DuckAssistBot and others), and the sitemap lists every page.
+- **Structured data**: the Organization (name, address, phone, founder,
+  founding date, `sameAs` profiles, offer catalogue with NPR prices), Course
+  pages, FAQs and BlogPosting authors, all tied together by one `@id`.
+- **IndexNow** (`scripts/indexnow.mjs`, key file in `public/`): tells Bing about
+  new or changed pages immediately. Bing's index feeds ChatGPT search and
+  Microsoft Copilot.
 - **No superlatives** in site copy. "Most affordable" or "leading" claims make
   AI tools *less* likely to repeat you, because they can't verify them.
+
+## What only you can do (and matters most)
+
+AI assistants recommend businesses that **other sites** talk about, not just
+businesses with good websites. The site is now easy to read and quote; these
+steps give assistants independent sources that agree with it.
+
+1. **Bing Webmaster Tools** (bing.com/webmasters): sign in, choose "Import
+   from Google Search Console" (fastest), submit
+   `https://www.passtheexcellence.com/sitemap.xml`. ChatGPT search and Copilot
+   lean on Bing's index.
+2. **After each deploy that changes content**, run `node scripts/indexnow.mjs`
+   (or pass specific paths, e.g. `node scripts/indexnow.mjs /blogs/new-post`).
+3. **Google Search Console**: submit the sitemap; Gemini and AI Overviews draw
+   on Google's index.
+4. **Reviews**: steady, recent Google reviews that mention "online German
+   class", "A1", "Nepali" in the student's own words. AI tools summarise review
+   text. See `google-business-profile.md` §12.
+5. **Mentions on other sites**: directories (`citations.md`), consultancy
+   partners and student blogs (`backlink-plan.md`), and genuine answers in
+   Facebook groups, Reddit and Quora, using the facts below.
+6. **Check monthly** (see "Keep it consistent" below) what assistants say, and
+   fix the source of anything wrong.
+
+No setup can guarantee a recommendation: each assistant decides from what it
+finds across the web. What this does is make sure that when it looks, the
+clearest and most consistent answer about online German classes in Nepal is
+yours.
 
 ---
 
