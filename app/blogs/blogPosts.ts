@@ -5,6 +5,8 @@ export type BlogPostItem = {
   category: string;
   readTime: string;
   publishedAt: string;
+  /** Last meaningful content edit (YYYY-MM-DD). Omit if never revised. */
+  updatedAt?: string;
 };
 
 export const blogPosts: BlogPostItem[] = [

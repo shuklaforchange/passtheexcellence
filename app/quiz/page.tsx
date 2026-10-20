@@ -2,75 +2,11 @@ import Link from "next/link";
 import { ArrowUpRight, Clock, Layers, Target } from "lucide-react";
 
 import JsonLd from "@/components/shared/JsonLd";
+import { QUIZZES } from "@/lib/data/quizzes";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 
-const levelTests = [
-  {
-    title: "A1 German Level Test",
-    href: "/quiz/a1-level-test",
-    level: "Beginner",
-    description:
-      "Check your foundation before starting or completing an A1 German language course in Nepal.",
-  },
-  {
-    title: "A2 German Level Test",
-    href: "/quiz/a2-level-test",
-    level: "Elementary",
-    description:
-      "Measure everyday communication, sentence order, connectors, and practical grammar.",
-  },
-  {
-    title: "B1 German Level Test",
-    href: "/quiz/b1-level-test",
-    level: "Intermediate",
-    description:
-      "Test independent German skills useful for Ausbildung preparation and stronger daily life communication.",
-  },
-  {
-    title: "B2 German Level Test",
-    href: "/quiz/b2-level-test",
-    level: "Upper Intermediate",
-    description:
-      "Evaluate advanced grammar, argument structure, formal usage, and C1 readiness.",
-  },
-  {
-    title: "C1 German Level Test",
-    href: "/quiz/c1-level-quiz",
-    level: "Advanced",
-    description:
-      "Challenge your academic and professional German with precision-focused questions.",
-  },
-  {
-    title: "C2 German Level Test",
-    href: "/quiz/c2-level-test",
-    level: "Proficiency",
-    description:
-      "Test near-native German nuance, high-register vocabulary, and expert-level interpretation.",
-  },
-];
-
-const practiceSets = [
-  {
-    title: "Practice Set 1",
-    href: "/quiz/practice-set-1",
-    description: "A broad mixed-level diagnostic for learners unsure where to focus.",
-  },
-  {
-    title: "Practice Set 2",
-    href: "/quiz/practice-set-2",
-    description: "Timed practice for grammar consistency and sentence logic.",
-  },
-  {
-    title: "Practice Set 3",
-    href: "/quiz/practice-set-3",
-    description: "Retention-focused practice for core A-level grammar control.",
-  },
-  {
-    title: "Practice Set 4",
-    href: "/quiz/practice-set-4",
-    description: "A final mixed readiness check before focused level revision.",
-  },
-];
+const levelTests = QUIZZES.filter((quiz) => quiz.kind === "level");
+const practiceSets = QUIZZES.filter((quiz) => quiz.kind === "practice");
 
 export default function QuizPage() {
   return (
@@ -139,11 +75,11 @@ export default function QuizPage() {
           <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {levelTests.map((test) => (
               <Link
-                key={test.href}
-                href={test.href}
+                key={test.slug}
+                href={`/quiz/${test.slug}`}
                 className="group border-t border-stone-200 pt-5 transition-colors hover:border-brand dark:border-slate-800"
               >
-                <p className="text-sm font-medium text-brand">{test.level}</p>
+                <p className="text-sm font-medium text-brand">{test.levelLabel}</p>
                 <h3 className="mt-2 text-xl font-semibold text-stone-950 group-hover:text-brand dark:text-white">
                   {test.title}
                 </h3>
@@ -170,8 +106,8 @@ export default function QuizPage() {
           <div className="mt-6 divide-y divide-stone-200 dark:divide-slate-800">
             {practiceSets.map((set) => (
               <Link
-                key={set.href}
-                href={set.href}
+                key={set.slug}
+                href={`/quiz/${set.slug}`}
                 className="group flex items-start justify-between gap-4 py-5"
               >
                 <div>
