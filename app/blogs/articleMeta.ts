@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { SITE, absoluteUrl } from "@/lib/constants/site";
-import { INSTRUCTORS } from "@/lib/data/instructors";
+import { INSTRUCTORS, instructorSlug } from "@/lib/data/instructors";
 import type { JsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { blogPosts } from "./blogPosts";
@@ -145,8 +145,11 @@ export function articleJsonLd(config: ArticleConfig): JsonLd {
     author: instructor
       ? {
           "@type": "Person",
+          "@id": absoluteUrl(`/about#${instructorSlug(instructor.name)}`),
           name: instructor.name,
           jobTitle: instructor.role,
+          url: absoluteUrl(`/about#${instructorSlug(instructor.name)}`),
+          image: absoluteUrl(instructor.image),
           worksFor: { "@id": absoluteUrl("/#organization") },
         }
       : organizationRef,

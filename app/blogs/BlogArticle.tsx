@@ -1,5 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+
+import { INSTRUCTORS, instructorSlug } from "@/lib/data/instructors";
 
 import { articleGraph, displayDate, postDates } from "./articleMeta";
 import { blogPosts } from "./blogPosts";
@@ -24,6 +27,9 @@ type CtaProps = {
 export function BlogArticle({ config, children }: BlogArticleProps) {
   const { publishedAt, updatedAt } = postDates(config.slug);
   const jsonLd = articleGraph(config);
+  const author = config.author
+    ? INSTRUCTORS.find((person) => person.name === config.author)
+    : undefined;
 
   return (
     <main className="min-h-screen bg-[#fbfaf8] pt-24 pb-20 text-stone-900 dark:bg-slate-950 dark:text-slate-100">
@@ -53,6 +59,25 @@ export function BlogArticle({ config, children }: BlogArticleProps) {
           <p className="mt-5 text-lg leading-8 text-stone-600 dark:text-slate-300">
             {config.summary}
           </p>
+          {author ? (
+            <Link
+              href={`/about#${instructorSlug(author.name)}`}
+              rel="author"
+              className="group mt-7 flex items-center gap-3"
+            >
+              <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full ring-2 ring-brand/20">
+                <Image src={author.image} alt="" fill sizes="44px" className="object-cover" />
+              </span>
+              <span className="text-sm leading-5">
+                <span className="block font-semibold text-stone-950 group-hover:text-brand dark:text-white">
+                  {author.name}
+                </span>
+                <span className="text-stone-500 dark:text-slate-400">
+                  {author.role} · {author.certification}
+                </span>
+              </span>
+            </Link>
+          ) : null}
           <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-stone-500 dark:text-slate-400">
             <span>
               Published{" "}
