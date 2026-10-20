@@ -93,6 +93,11 @@ export function QuizLearningPage({
   const nextQuiz = quiz
     ? QUIZZES.slice(quizIndex + 1).find((entry) => entry.kind === quiz.kind)
     : undefined;
+  // Sibling tests (other level tests, or other practice sets) for the
+  // "More German tests" list, so no quiz relies on /quiz alone for links.
+  const siblingQuizzes = quiz
+    ? QUIZZES.filter((entry) => entry.kind === quiz.kind && entry.slug !== quiz.slug)
+    : [];
   const strongScore = Math.ceil(questions.length * 0.75);
   const midScore = Math.ceil(questions.length * 0.5);
 
@@ -284,6 +289,32 @@ export function QuizLearningPage({
               ))}
             </div>
           </section>
+
+          {siblingQuizzes.length ? (
+            <nav
+              aria-labelledby="more-tests"
+              className="border-t border-stone-200 pt-10 dark:border-slate-800"
+            >
+              <h2
+                id="more-tests"
+                className="text-3xl font-semibold tracking-tight text-stone-950 dark:text-white"
+              >
+                More German Tests
+              </h2>
+              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                {siblingQuizzes.map((entry) => (
+                  <li key={entry.slug}>
+                    <Link
+                      href={`/quiz/${entry.slug}`}
+                      className="font-semibold text-brand hover:underline"
+                    >
+                      {entry.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
 
           <section className="border-t border-stone-200 pt-10 dark:border-slate-800">
             <h2 className="text-3xl font-semibold tracking-tight text-stone-950 dark:text-white">
