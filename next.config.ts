@@ -81,6 +81,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        // Merged: the thin post covered the same "how to choose a class"
+        // intent as this guide and competed with it and the homepage.
+        source: "/blogs/german-language-class-in-nepal",
+        destination: "/blogs/how-to-choose-german-language-institute-nepal",
+        statusCode: 301,
+      },
+      {
         // Renamed so every level test shares the "-level-test" slug pattern.
         source: "/quiz/c1-level-quiz",
         destination: "/quiz/c1-level-test",

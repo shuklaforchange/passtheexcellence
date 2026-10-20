@@ -33,6 +33,7 @@ export const blogPosts: BlogPostItem[] = [
     category: "Choosing a Course",
     readTime: "12 min",
     publishedAt: "2026-09-13",
+    updatedAt: "2026-10-20",
     tags: ["choosing-a-class", "nepal"],
   },
   {
@@ -108,8 +109,7 @@ export const blogPosts: BlogPostItem[] = [
   },
   {
     slug: "a1-german-language-class-in-nepal",
-    title:
-      "A1 German Language Course in Nepal: Syllabus, Fees, Duration and Exam",
+    title: "A1 German for Beginners in Nepal: What to Expect",
     excerpt:
       "A complete beginner guide to A1 German in Nepal, including syllabus, fees, course duration, Goethe exam details, and institute selection tips.",
     category: "A1 German",
@@ -130,20 +130,8 @@ export const blogPosts: BlogPostItem[] = [
     tags: ["germany-pathway", "nepal"],
   },
   {
-    slug: "german-language-class-in-nepal",
-    title:
-      "German Language Classes in Nepal: What Students Need to Know Before Starting",
-    excerpt:
-      "What to check before enrolling in a German class in Nepal, common learning mistakes, and how to pick a course that builds real confidence.",
-    category: "German Learning",
-    readTime: "6 min",
-    publishedAt: "2026-04-15",
-    updatedAt: "2026-07-26",
-    tags: ["choosing-a-class", "nepal", "beginners"],
-  },
-  {
     slug: "online-german-language-class-in-nepal",
-    title: "Online German Language Class in Nepal",
+    title: "How Online German Classes Work for Nepali Learners",
     excerpt:
       "How online German classes work in Nepal, who they are best for, and how to choose the right training structure for your goals.",
     category: "Online Classes",

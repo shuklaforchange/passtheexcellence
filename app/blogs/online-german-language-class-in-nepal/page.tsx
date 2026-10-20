@@ -43,10 +43,10 @@ const faqs = [
 const config: ArticleConfig = {
   slug: "online-german-language-class-in-nepal",
   title:
-    "Online German Language Classes in Nepal",
-  seoTitle: "Online German Language Class in Nepal",
+    "How Online German Classes Work for Nepali Learners",
+  seoTitle: "How Online German Classes Work",
   description:
-    "What Nepali learners should know about online German classes: CEFR levels, costs, syllabus, how to compare institutes, and practical study tips.",
+    "How online German classes work for Nepali learners: live sessions, recordings, CEFR levels, fees, and how to compare online institutes before you join.",
   summary:
     "A practical guide for Nepali learners exploring online German education, including levels, costs, syllabus quality, institute comparison, and study strategy.",
   category: "Online German Classes",

@@ -62,10 +62,10 @@ const faqs = [
 const config: ArticleConfig = {
   slug: "a1-german-language-class-in-nepal",
   title:
-    "A1 German Language Course in Nepal: Syllabus, Fees, Duration and Exam",
-  seoTitle: "A1 German Course in Nepal: Fees & Exam",
+    "A1 German for Beginners in Nepal: What to Expect",
+  seoTitle: "A1 German for Beginners in Nepal",
   description:
-    "A 2026 guide to A1 German courses in Nepal: duration, syllabus, fees, the Goethe A1 exam, and how to choose the right institute before you enroll.",
+    "New to German? What A1 covers, how long it takes, how the Goethe A1 exam works in Nepal, and what to check in a beginner class before you enroll.",
   summary:
     "A practical guide for absolute beginners in Nepal who want to start German for Ausbildung, dependent visa, study preparation, or a long-term plan in Germany.",
   category: "A1 German Guide",

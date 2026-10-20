@@ -254,6 +254,21 @@ export default function ChooseInstitutePage() {
         />
       </Section>
 
+      <Section title="Judge a class by speaking, not only by levels passed">
+        <p>
+          Many students complete A1 and A2 but still cannot hold a
+          conversation. The usual cause is a class built around memorisation
+          and test performance rather than communication.
+        </p>
+        <p>
+          Real progress comes from training listening, speaking and practical
+          usage every week. Those are the skills that decide how a visa
+          interview goes, how you cope in a classroom in Germany, and whether
+          you are ready for work. Ask any institute how much of each class you
+          will spend speaking, not just how many students passed.
+        </p>
+      </Section>
+
       <Section title="The trade-offs between the types of institute">
         <p>
           Nepal&rsquo;s German teaching broadly splits into three kinds of
