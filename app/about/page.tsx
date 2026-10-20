@@ -107,8 +107,8 @@ export default function About() {
             About Pass The Excellence
           </h1>
           <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed animate-fade-in-up">
-            Nepal&apos;s most affordable and effective online German language
-            institute, dedicated to helping students achieve their dreams of
+            An online German language institute in New Baneshwor, Kathmandu,
+            teaching A1 to B2 in Nepali and helping students achieve their dreams of
             studying and working in Germany.
           </p>
         </div>

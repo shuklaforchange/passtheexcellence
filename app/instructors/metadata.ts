@@ -17,7 +17,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Instructors — Meet Our German Teachers",
   description:
-    "Meet the certified and experienced German language instructors at Pass The Excellence. Learn from the best to achieve your language goals.",
+    "Meet the German language instructors at Pass The Excellence and the levels and qualifications they teach with.",
   alternates: {
     canonical: "/instructors",
   },

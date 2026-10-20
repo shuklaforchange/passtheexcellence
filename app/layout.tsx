@@ -54,8 +54,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Pass The Excellence | Online German Language Classes in Nepal",
-    description:
-      "Nepal's most affordable and effective online German language institute. Certified instructors, live and recorded classes, and exam preparation for A1, A2, B1 and B2 levels.",
+    description: SITE.description,
     url: SITE.url,
     siteName: SITE.name,
     // Images come from app/opengraph-image.tsx (file convention). The previous
@@ -67,8 +66,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Pass The Excellence | Online German Language Classes in Nepal",
-    description:
-      "Nepal's most affordable and effective online German language institute.",
+    description: SITE.description,
   },
   icons: {
     icon: "/favicon.ico",

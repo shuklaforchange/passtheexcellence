@@ -61,8 +61,8 @@ export default function Landing() {
             </h1>
 
             <p className="animate-fade-in-down mx-auto max-w-xl p-2 text-sm font-semibold leading-relaxed md:mx-0 md:text-lg">
-              Join us and be the part of Nepal&apos;s most interactive,
-              effective and affordable Online German Language Classes.
+              Live online German classes from A1 to B2, taught in Nepali, with
+              recordings of every class. A1 starts from रु 4,000.
             </p>
 
             <div className="animate-fade-in-left mt-4 flex flex-col items-center gap-4 lg:items-start xl:flex-row xl:items-start">
