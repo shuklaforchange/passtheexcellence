@@ -39,7 +39,6 @@ export type CourseLevel = {
   opensDoors: string;
   prerequisite: string;
   faqs: { question: string; answer: string }[];
-  keywords: string[];
 };
 
 export const COURSE_LEVELS: readonly CourseLevel[] = [
@@ -139,15 +138,6 @@ export const COURSE_LEVELS: readonly CourseLevel[] = [
           "A2, which extends A1 into past tense, more complex sentences and the everyday situations you would actually face living in Germany. Take the free A1 level test first to confirm the foundation is solid before moving up.",
       },
     ],
-    keywords: [
-      "A1 German course in Nepal",
-      "A1 German class Nepal",
-      "German A1 syllabus",
-      "A1 German course fee Nepal",
-      "online A1 German course in Nepal",
-      "learn German A1 in Nepali",
-      "German A1 level Nepal",
-    ],
   },
   {
     slug: "a2-german-course",
@@ -240,14 +230,6 @@ export const COURSE_LEVELS: readonly CourseLevel[] = [
         answer:
           "For most Nepali learners it is the dative case and the word order forced by subordinating conjunctions such as weil and dass. Both are drilled repeatedly in this course because they are the foundation of B1.",
       },
-    ],
-    keywords: [
-      "A2 German course Nepal",
-      "A2 German class Nepal",
-      "German A2 syllabus",
-      "A2 German course fee Nepal",
-      "online A2 German course Nepal",
-      "learn German A2 in Nepali",
     ],
   },
   {
@@ -353,15 +335,6 @@ export const COURSE_LEVELS: readonly CourseLevel[] = [
           "Take our free B1 level test. It is timed and multiple-choice, so it checks grammar and reading rather than speaking or writing, but a weak score is a reliable sign that you are not yet ready to pay an examination fee.",
       },
     ],
-    keywords: [
-      "B1 German course Nepal",
-      "B1 German class Nepal",
-      "German B1 for Ausbildung",
-      "B1 German course fee Nepal",
-      "online B1 German course Nepal",
-      "B1 German requirement Ausbildung Nepal",
-      "Goethe B1 preparation Nepal",
-    ],
   },
   {
     slug: "b2-german-course",
@@ -465,16 +438,6 @@ export const COURSE_LEVELS: readonly CourseLevel[] = [
         answer:
           "No. We prepare students for B2 examinations but we are not an examination centre. Goethe, ÖSD and telc examinations are administered only at accredited centres, where you register directly as an external candidate.",
       },
-    ],
-    keywords: [
-      "B2 German course Nepal",
-      "B2 German class Nepal",
-      "b2 german language",
-      "b2 level german language",
-      "German B2 for nursing Germany",
-      "B2 German course fee Nepal",
-      "online B2 German course Nepal",
-      "Goethe B2 preparation Nepal",
     ],
   },
 ] as const;

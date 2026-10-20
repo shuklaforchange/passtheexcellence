@@ -23,14 +23,6 @@ const config: ArticleConfig = {
   category: "Learning German",
   publishedAt: "2026-09-13",
   readTime: "9 min read",
-  keywords: [
-    "how long to learn german",
-    "how long to reach b1 german",
-    "german a1 to b1 duration",
-    "learn german in nepal time",
-    "german study hours",
-    "german language course duration nepal",
-  ],
   about: [
     {
       name: "German language",

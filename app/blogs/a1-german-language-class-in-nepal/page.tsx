@@ -26,14 +26,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/blogs/a1-german-language-class-in-nepal",
   },
-  keywords: [
-    "A1 German language course Nepal",
-    "A1 German class in Nepal",
-    "learn German A1 Nepal",
-    "German language classes Nepal",
-    "Goethe A1 exam Nepal",
-    "German A1 fees Nepal",
-  ],
   openGraph: {
     type: "article",
     title: pageTitle,

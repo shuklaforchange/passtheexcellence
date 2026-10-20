@@ -23,15 +23,6 @@ const config: ArticleConfig = {
   category: "German Grammar",
   publishedAt: "2026-09-13",
   readTime: "9 min read",
-  keywords: [
-    "der die das",
-    "german articles",
-    "german noun gender",
-    "learn german in nepali",
-    "german grammar for nepali speakers",
-    "how to remember der die das",
-    "german articles rules",
-  ],
   about: [
     {
       name: "German language",

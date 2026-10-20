@@ -7,12 +7,4 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/study",
   },
-  keywords: [
-    "learn German in Nepal",
-    "A1 German language course",
-    "German study resources Nepal",
-    "German language classes Nepal",
-    "study in Germany from Nepal",
-    "Ausbildung German preparation",
-  ],
 };

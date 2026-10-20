@@ -23,16 +23,6 @@ const config: ArticleConfig = {
   category: "Learning German",
   publishedAt: "2026-09-13",
   readTime: "11 min read",
-  keywords: [
-    "german language classes in kathmandu",
-    "german language course kathmandu",
-    "german classes in kathmandu",
-    "german language class in baneshwor",
-    "german language institute kathmandu",
-    "german classes near me kathmandu",
-    "german language course in nepal",
-    "online german class kathmandu",
-  ],
   about: [
     {
       name: "German language",

@@ -13,14 +13,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/blogs/why-are-so-many-nepali-students-learning-german-right-now",
   },
-  keywords: [
-    "Nepali students learning German",
-    "German language classes in Nepal",
-    "study in Germany from Nepal",
-    "Ausbildung from Nepal",
-    "German language course Nepal",
-    "online German classes Nepal",
-  ],
   openGraph: {
     title: pageTitle,
     description: pageDescription,

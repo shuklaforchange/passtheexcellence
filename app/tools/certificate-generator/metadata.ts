@@ -4,12 +4,6 @@ export const metadata: Metadata = {
   title: "German Certificate Generator | Pass The Excellence Tools",
   description:
     "Generate and download custom German course completion certificates in PDF or image format using the Pass The Excellence certificate generator tool.",
-  keywords: [
-    "certificate generator",
-    "course completion certificate",
-    "German language certificate",
-    "student certificates",
-  ],
   openGraph: {
     title: "Certificate Generator | Pass The Excellence",
     description:

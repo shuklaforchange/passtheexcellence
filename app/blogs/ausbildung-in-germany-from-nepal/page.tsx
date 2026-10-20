@@ -23,15 +23,6 @@ const config: ArticleConfig = {
   category: "Germany Pathway",
   publishedAt: "2026-09-13",
   readTime: "14 min read",
-  keywords: [
-    "ausbildung in germany from nepal",
-    "ausbildung requirements nepal",
-    "ausbildung visa nepal",
-    "b1 german for ausbildung",
-    "vocational training germany nepal",
-    "ausbildung age limit",
-    "ausbildung salary germany",
-  ],
   about: [
     {
       name: "Vocational education in Germany",

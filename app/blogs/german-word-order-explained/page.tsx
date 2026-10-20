@@ -23,15 +23,6 @@ const config: ArticleConfig = {
   category: "German Grammar",
   publishedAt: "2026-09-13",
   readTime: "10 min read",
-  keywords: [
-    "german word order",
-    "german sentence structure",
-    "verb second german",
-    "weil dass word order",
-    "tekamolo",
-    "learn german in nepali",
-    "german grammar nepali",
-  ],
   about: [
     {
       name: "German language",

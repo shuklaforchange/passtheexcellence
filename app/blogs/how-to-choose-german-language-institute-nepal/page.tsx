@@ -23,15 +23,6 @@ const config: ArticleConfig = {
   category: "Choosing a Course",
   publishedAt: "2026-09-13",
   readTime: "12 min read",
-  keywords: [
-    "best german language institute in kathmandu",
-    "best german language institute in nepal",
-    "top german language institute in kathmandu",
-    "how to choose german institute nepal",
-    "german language institute near me",
-    "german consultancy nepal",
-    "best german classes nepal",
-  ],
   about: [
     {
       name: "German language",

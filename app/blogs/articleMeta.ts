@@ -31,7 +31,6 @@ export type ArticleConfig = {
   publishedAt: string;
   updatedAt?: string;
   readTime: string;
-  keywords: string[];
   /**
    * Name of the instructor who wrote or reviewed the piece. Must match an entry
    * in lib/data/instructors.ts. A named human author is a direct EEAT signal —
@@ -66,7 +65,6 @@ export function articleMetadata(config: ArticleConfig): Metadata {
   return {
     title,
     description: config.description,
-    keywords: config.keywords,
     alternates: { canonical: `/blogs/${config.slug}` },
     openGraph: {
       title,

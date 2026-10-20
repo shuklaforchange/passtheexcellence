@@ -41,7 +41,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: level.seoTitle,
     description: level.metaDescription,
-    keywords: [...level.keywords],
     alternates: { canonical: `/courses/${level.slug}` },
     openGraph: {
       title: level.seoTitle,

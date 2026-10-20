@@ -23,15 +23,6 @@ const config: ArticleConfig = {
   category: "German Grammar",
   publishedAt: "2026-09-13",
   readTime: "11 min read",
-  keywords: [
-    "akkusativ dativ",
-    "german accusative dative difference",
-    "german cases explained",
-    "wechselpräpositionen",
-    "learn german in nepali",
-    "german a2 grammar",
-    "dative verbs german",
-  ],
   about: [
     {
       name: "German language",

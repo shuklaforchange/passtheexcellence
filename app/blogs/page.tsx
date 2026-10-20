@@ -20,13 +20,6 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Pass The Excellence",
   },
-  keywords: [
-    "learn German in Nepali",
-    "German language blog Nepal",
-    "study in Germany from Nepal",
-    "Ausbildung in Germany from Nepal",
-    "German course guide Nepal",
-  ],
   robots: {
     index: true,
     follow: true,

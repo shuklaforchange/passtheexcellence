@@ -7,10 +7,4 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/quiz/practice-set-4",
   },
-  keywords: [
-    "German practice set 4",
-    "German exam readiness quiz",
-    "German mixed test",
-    "German language test online",
-  ],
 };

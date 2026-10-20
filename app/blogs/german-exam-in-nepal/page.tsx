@@ -23,16 +23,6 @@ const config: ArticleConfig = {
   category: "German Exams",
   publishedAt: "2026-09-13",
   readTime: "12 min read",
-  keywords: [
-    "german exam nepal",
-    "german exam nepal kathmandu",
-    "goethe exam nepal",
-    "german language exam institute nepal",
-    "a1 certificate german nepal",
-    "goethe zertifikat nepal",
-    "osd telc exam nepal",
-    "german exam registration nepal",
-  ],
   about: [
     {
       name: "Goethe-Institut",

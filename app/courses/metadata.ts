@@ -13,16 +13,6 @@ export const metadata: Metadata = {
   title: "German Language Courses in Nepal — Fees",
   description:
     "Compare A1, A2, B1 and B2 German courses in Nepal. See fees in NPR, course length, weekly class hours and free demo videos. Online classes taught in Nepali.",
-  keywords: [
-    "German language course in Nepal",
-    "German classes in Nepal fees",
-    "A1 German course Nepal",
-    "A2 German course Nepal",
-    "B1 German course Nepal",
-    "online German classes Nepal",
-    "German course price Nepal",
-    "best German language institute in Nepal",
-  ],
   alternates: { canonical: "/courses" },
   openGraph: {
     title: "German Language Courses in Nepal — A1 to B2 Fees",

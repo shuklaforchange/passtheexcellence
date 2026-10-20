@@ -7,10 +7,4 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/quiz/a2-level-test",
   },
-  keywords: [
-    "A2 German test",
-    "A2 level German quiz",
-    "German A2 mock exam",
-    "A2 grammar questions",
-  ],
 };
