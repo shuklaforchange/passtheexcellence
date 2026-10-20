@@ -9,7 +9,7 @@ import {
   Section,
   SimpleTable,
 } from "../BlogArticle";
-import { articleGraph, articleMetadata } from "../articleMeta";
+import { articleMetadata } from "../articleMeta";
 import type { ArticleConfig } from "../articleMeta";
 
 const config: ArticleConfig = {
@@ -21,7 +21,6 @@ const config: ArticleConfig = {
   summary:
     "Nepali puts the verb at the end. English puts it second. German does both, depending on the clause — and that is exactly why it feels confusing. Here is the underlying system.",
   category: "German Grammar",
-  publishedAt: "2026-09-13",
   readTime: "10 min read",
   about: [
     {
@@ -71,14 +70,7 @@ export const metadata = articleMetadata(config);
 
 export default function GermanWordOrderPage() {
   return (
-    <BlogArticle
-      category={config.category}
-      title={config.title}
-      description={config.summary}
-      publishedAt="13 September 2026"
-      readTime={config.readTime}
-      jsonLd={articleGraph(config)}
-    >
+    <BlogArticle config={config}>
       <Lead>
         Nepali speakers have an unusual experience with German word order. Parts
         of it feel instantly natural — more natural than they do to an English

@@ -1,16 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-type JsonLd = Record<string, unknown>;
+import { articleGraph, displayDate, postDates } from "./articleMeta";
+import type { ArticleConfig } from "./articleMeta";
 
 type BlogArticleProps = {
-  category: string;
-  title: string;
-  description: string;
-  publishedAt: string;
-  readTime: string;
-  updatedAt?: string;
-  jsonLd: JsonLd[];
+  config: ArticleConfig;
   children: ReactNode;
 };
 
@@ -21,16 +16,14 @@ type CtaProps = {
   primaryLabel?: string;
 };
 
-export function BlogArticle({
-  category,
-  title,
-  description,
-  publishedAt,
-  readTime,
-  updatedAt,
-  jsonLd,
-  children,
-}: BlogArticleProps) {
+/**
+ * Article shell: header, dates and structured data, all derived from the
+ * post's ArticleConfig plus its dates in blogPosts.ts.
+ */
+export function BlogArticle({ config, children }: BlogArticleProps) {
+  const { publishedAt, updatedAt } = postDates(config.slug);
+  const jsonLd = articleGraph(config);
+
   return (
     <main className="min-h-screen bg-[#fbfaf8] pt-24 pb-20 text-stone-900 dark:bg-slate-950 dark:text-slate-100">
       {jsonLd.map((item, index) => (
@@ -51,18 +44,25 @@ export function BlogArticle({
 
         <header className="mt-10 border-b border-stone-200 pb-10 dark:border-slate-800">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">
-            {category}
+            {config.category}
           </p>
           <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight text-stone-950 dark:text-white sm:text-5xl">
-            {title}
+            {config.title}
           </h1>
           <p className="mt-5 text-lg leading-8 text-stone-600 dark:text-slate-300">
-            {description}
+            {config.summary}
           </p>
           <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-stone-500 dark:text-slate-400">
-            <span>{publishedAt}</span>
-            {updatedAt ? <span>Updated {updatedAt}</span> : null}
-            <span>{readTime}</span>
+            <span>
+              Published{" "}
+              <time dateTime={publishedAt}>{displayDate(publishedAt)}</time>
+            </span>
+            {updatedAt ? (
+              <span>
+                Updated <time dateTime={updatedAt}>{displayDate(updatedAt)}</time>
+              </span>
+            ) : null}
+            <span>{config.readTime}</span>
           </div>
         </header>
 

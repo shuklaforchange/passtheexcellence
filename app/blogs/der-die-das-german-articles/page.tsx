@@ -9,19 +9,18 @@ import {
   Section,
   SimpleTable,
 } from "../BlogArticle";
-import { articleGraph, articleMetadata } from "../articleMeta";
+import { articleMetadata } from "../articleMeta";
 import type { ArticleConfig } from "../articleMeta";
 
 const config: ArticleConfig = {
   slug: "der-die-das-german-articles",
   title: "Der, Die, Das: How to Finally Remember German Articles",
-  seoTitle: "Der Die Das — How to Remember German Articles",
+  seoTitle: "Der Die Das: Remember German Articles",
   description:
-    "German articles are the first thing Nepali learners get stuck on. Here are the ending rules that cover about 80% of nouns, and the method that makes them stick.",
+    "German articles are where Nepali learners first get stuck. Learn the noun-ending rules that cover about 80% of nouns and a method that makes them stick.",
   summary:
     "Nepali has no grammatical gender, so der, die and das feel arbitrary. They are not — roughly four out of five nouns follow a predictable pattern. Here is the pattern, and how to drill it.",
   category: "German Grammar",
-  publishedAt: "2026-09-13",
   readTime: "9 min read",
   about: [
     {
@@ -71,14 +70,7 @@ export const metadata = articleMetadata(config);
 
 export default function DerDieDasPage() {
   return (
-    <BlogArticle
-      category={config.category}
-      title={config.title}
-      description={config.summary}
-      publishedAt="13 September 2026"
-      readTime={config.readTime}
-      jsonLd={articleGraph(config)}
-    >
+    <BlogArticle config={config}>
       <Lead>
         Almost every Nepali learner hits the same wall in the second week of A1.
         The vocabulary is fine, the pronunciation is coming along, and then the

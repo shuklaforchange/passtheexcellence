@@ -9,19 +9,18 @@ import {
   Section,
   SimpleTable,
 } from "../BlogArticle";
-import { articleGraph, articleMetadata } from "../articleMeta";
+import { articleMetadata } from "../articleMeta";
 import type { ArticleConfig } from "../articleMeta";
 
 const config: ArticleConfig = {
   slug: "ausbildung-in-germany-from-nepal",
   title: "Ausbildung in Germany from Nepal: A Complete Guide",
-  seoTitle: "Ausbildung in Germany from Nepal — Full Guide",
+  seoTitle: "Ausbildung in Germany from Nepal",
   description:
-    "How Ausbildung works for Nepali applicants: the German level you need, eligibility, the application sequence, costs, and the mistakes that cause rejections.",
+    "How Ausbildung works for Nepali applicants: the German level you need, eligibility, the application steps, costs, and the mistakes that cause rejections.",
   summary:
     "Ausbildung is paid vocational training in Germany, and it is the most realistic route there for many Nepali students. Everything below turns on one requirement: German at B1.",
   category: "Germany Pathway",
-  publishedAt: "2026-09-13",
   readTime: "14 min read",
   about: [
     {
@@ -74,14 +73,7 @@ export const metadata = articleMetadata(config);
 
 export default function AusbildungFromNepalPage() {
   return (
-    <BlogArticle
-      category={config.category}
-      title={config.title}
-      description={config.summary}
-      publishedAt="13 September 2026"
-      readTime={config.readTime}
-      jsonLd={articleGraph(config)}
-    >
+    <BlogArticle config={config}>
       <Lead>
         Ausbildung is Germany&rsquo;s dual vocational training system. You work
         at a company, study at a vocational school, and get paid while you do

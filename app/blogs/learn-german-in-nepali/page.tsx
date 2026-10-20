@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import {
   BlogArticle,
   BlogCta,
@@ -8,41 +7,8 @@ import {
   Section,
   SimpleTable,
 } from "../BlogArticle";
-
-const pageUrl = "https://www.passtheexcellence.com/blogs/learn-german-in-nepali";
-const pageTitle =
-  "Learn German in Nepali: Complete Guide to German Courses, Levels and Careers";
-/**
- * Shorter title for the <title> tag only. `pageTitle` stays as the on-page
- * <h1>, which can afford to be descriptive; the SERP title cannot.
- */
-const seoTitle = "Learn German in Nepali — Complete Beginner Guide";
-const pageDescription =
-  "Learn German in Nepali with this complete guide to A1-C2 levels, course duration, fees, Goethe exam preparation, career opportunities, and beginner tips.";
-
-export const metadata: Metadata = {
-  title: seoTitle,
-  description: pageDescription,
-  alternates: {
-    canonical: "/blogs/learn-german-in-nepali",
-  },
-  openGraph: {
-    title: pageTitle,
-    description: pageDescription,
-    url: pageUrl,
-    type: "article",
-    siteName: "Pass The Excellence",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: pageTitle,
-    description: pageDescription,
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+import { articleMetadata } from "../articleMeta";
+import type { ArticleConfig } from "../articleMeta";
 
 const levelRows = [
   ["A1", "Beginner", "Greetings, self-introduction, numbers, time, family, shopping, and daily routines"],
@@ -95,47 +61,25 @@ const faqs = [
   },
 ];
 
+const config: ArticleConfig = {
+  slug: "learn-german-in-nepali",
+  title:
+    "Learn German in Nepali: Complete Guide to German Courses, Levels and Careers",
+  seoTitle: "Learn German in Nepali: Beginner Guide",
+  description:
+    "Learn German in Nepali: a beginner's guide to A1-C2 levels, course duration, fees, Goethe exam preparation, career options and tips for your first month.",
+  summary:
+    "A clear beginner-friendly guide for Nepali learners who want to understand German levels, course options, exam preparation, career benefits, and how to start with confidence.",
+  category: "Learn German in Nepali",
+  readTime: "10 min read",
+  faqs,
+};
+
+export const metadata = articleMetadata(config);
+
 export default function LearnGermanInNepaliPage() {
-  const articleJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: pageTitle,
-    description: pageDescription,
-    datePublished: "2026-07-26",
-    dateModified: "2026-07-26",
-    author: {
-      "@type": "Organization",
-      name: "Pass The Excellence",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Pass The Excellence",
-    },
-    mainEntityOfPage: pageUrl,
-  };
-
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
-
   return (
-    <BlogArticle
-      category="Learn German in Nepali"
-      title={pageTitle}
-      description="A clear beginner-friendly guide for Nepali learners who want to understand German levels, course options, exam preparation, career benefits, and how to start with confidence."
-      publishedAt="July 26, 2026"
-      readTime="10 min read"
-      jsonLd={[articleJsonLd, faqJsonLd]}
-    >
+    <BlogArticle config={config}>
       <Lead>
         Learning German has become one of the smartest investments for students
         and professionals in Nepal. Whether your goal is to study in Germany,

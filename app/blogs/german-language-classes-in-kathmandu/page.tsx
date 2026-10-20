@@ -9,19 +9,18 @@ import {
   Section,
   SimpleTable,
 } from "../BlogArticle";
-import { articleGraph, articleMetadata } from "../articleMeta";
+import { articleMetadata } from "../articleMeta";
 import type { ArticleConfig } from "../articleMeta";
 
 const config: ArticleConfig = {
   slug: "german-language-classes-in-kathmandu",
   title: "German Language Classes in Kathmandu: A Practical Guide",
-  seoTitle: "German Language Classes in Kathmandu — Guide",
+  seoTitle: "German Language Classes in Kathmandu",
   description:
-    "What German classes in Kathmandu actually cost, how areas like Baneshwor, Bagbazar and Koteshwor compare, and when an online class is the better choice.",
+    "What German classes in Kathmandu cost, how Baneshwor, Bagbazar and Koteshwor compare, and when an online class is the better choice for Nepali learners.",
   summary:
     "Most German institutes cluster in a few Kathmandu neighbourhoods. Here is what that means for fees, commute time and class quality — and when travelling to class is not worth it.",
   category: "Learning German",
-  publishedAt: "2026-09-13",
   readTime: "11 min read",
   about: [
     {
@@ -71,14 +70,7 @@ export const metadata = articleMetadata(config);
 
 export default function GermanClassesKathmanduPage() {
   return (
-    <BlogArticle
-      category={config.category}
-      title={config.title}
-      description={config.summary}
-      publishedAt="13 September 2026"
-      readTime={config.readTime}
-      jsonLd={articleGraph(config)}
-    >
+    <BlogArticle config={config}>
       <Lead>
         Kathmandu has more German language institutes than any other city in
         Nepal, and they are concentrated in a handful of neighbourhoods. Knowing

@@ -9,7 +9,7 @@ import {
   Section,
   SimpleTable,
 } from "../BlogArticle";
-import { articleGraph, articleMetadata } from "../articleMeta";
+import { articleMetadata } from "../articleMeta";
 import type { ArticleConfig } from "../articleMeta";
 
 const config: ArticleConfig = {
@@ -17,11 +17,10 @@ const config: ArticleConfig = {
   title: "How Long Does It Really Take to Learn German?",
   seoTitle: "How Long Does It Take to Learn German?",
   description:
-    "Realistic timelines for A1 to B1 German from Nepal, the study hours each level needs, and the four things that decide whether you finish in six months or two years.",
+    "Realistic A1 to B1 German timelines from Nepal, the study hours each level needs, and the four things that decide if you finish in six months or two years.",
   summary:
     "Every institute quotes a course length. Almost none quote the self-study hours that go with it. Here is the honest arithmetic, and what actually makes the difference.",
   category: "Learning German",
-  publishedAt: "2026-09-13",
   readTime: "9 min read",
   about: [
     {
@@ -72,14 +71,7 @@ export const metadata = articleMetadata(config);
 
 export default function HowLongToLearnGermanPage() {
   return (
-    <BlogArticle
-      category={config.category}
-      title={config.title}
-      description={config.summary}
-      publishedAt="13 September 2026"
-      readTime={config.readTime}
-      jsonLd={articleGraph(config)}
-    >
+    <BlogArticle config={config}>
       <Lead>
         The honest answer is that a motivated beginner in Nepal, studying
         seriously, can reach B1 in roughly eight to twelve months. The answer

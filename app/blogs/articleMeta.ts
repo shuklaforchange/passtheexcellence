@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { SITE, absoluteUrl } from "@/lib/constants/site";
 import { INSTRUCTORS } from "@/lib/data/instructors";
 import type { JsonLd } from "@/lib/seo/json-ld";
+import { pageMetadata } from "@/lib/seo/metadata";
+import { blogPosts } from "./blogPosts";
 
 /**
  * Builds an article's `metadata` export and its BlogPosting JSON-LD from one
@@ -12,6 +14,10 @@ import type { JsonLd } from "@/lib/seo/json-ld";
  * canonical were repeated five or six times per file and could silently drift
  * apart. It also made adding an article a copy-paste exercise, which is how
  * the triple-branded titles got in.
+ *
+ * Dates are deliberately not part of the config: they are read from
+ * blogPosts.ts, which also feeds the blog index and the sitemap, so a post's
+ * visible date, its structured data and its sitemap lastmod cannot disagree.
  */
 
 export type ArticleConfig = {
@@ -19,17 +25,15 @@ export type ArticleConfig = {
   /** On-page <h1>. May be long and descriptive. */
   title: string;
   /**
-   * Shorter title for the <title> tag. Falls back to `title`. Keep the page
-   * portion under ~50 characters: the root layout appends the brand.
+   * Shorter, brand-free title for the <title> tag. Falls back to `title`.
+   * At most 38 characters: pageMetadata appends " | Pass The Excellence".
    */
   seoTitle?: string;
+  /** Meta description, 120-155 characters. */
   description: string;
   /** Standfirst under the H1 — a fuller framing than the meta description. */
   summary: string;
   category: string;
-  /** ISO date, e.g. "2026-09-13". */
-  publishedAt: string;
-  updatedAt?: string;
   readTime: string;
   /**
    * Name of the instructor who wrote or reviewed the piece. Must match an entry
@@ -58,30 +62,25 @@ export function displayDate(iso: string): string {
   });
 }
 
-export function articleMetadata(config: ArticleConfig): Metadata {
-  const url = absoluteUrl(`/blogs/${config.slug}`);
-  const title = config.seoTitle ?? config.title;
+/** Publication dates for a post, from blogPosts.ts. */
+export function postDates(slug: string): { publishedAt: string; updatedAt?: string } {
+  const post = blogPosts.find((entry) => entry.slug === slug);
+  if (!post) throw new Error(`Blog post "${slug}" is missing from blogPosts.ts`);
+  return { publishedAt: post.publishedAt, updatedAt: post.updatedAt };
+}
 
-  return {
-    title,
+export function articleMetadata(config: ArticleConfig): Metadata {
+  const { publishedAt, updatedAt } = postDates(config.slug);
+
+  return pageMetadata({
+    path: `/blogs/${config.slug}`,
+    title: config.seoTitle ?? config.title,
     description: config.description,
-    alternates: { canonical: `/blogs/${config.slug}` },
-    openGraph: {
-      title,
-      description: config.description,
-      url,
-      type: "article",
-      siteName: SITE.name,
-      publishedTime: config.publishedAt,
-      modifiedTime: config.updatedAt ?? config.publishedAt,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description: config.description,
-    },
-    robots: { index: true, follow: true },
-  };
+    type: "article",
+    publishedTime: publishedAt,
+    modifiedTime: updatedAt,
+    image: `/blogs/${config.slug}/opengraph-image`,
+  });
 }
 
 /**
@@ -111,8 +110,22 @@ export function articleGraph(config: ArticleConfig): JsonLd[] {
   return graph;
 }
 
+/**
+ * The organisation as an author/publisher. It carries name, url and logo
+ * inline as well as the shared @id: Google does not reliably resolve an @id
+ * that is defined in a different JSON-LD block on the page.
+ */
+const organizationRef = {
+  "@type": "Organization",
+  "@id": absoluteUrl("/#organization"),
+  name: SITE.legalName,
+  url: SITE.url,
+  logo: { "@type": "ImageObject", url: absoluteUrl(SITE.logo) },
+};
+
 export function articleJsonLd(config: ArticleConfig): JsonLd {
   const url = absoluteUrl(`/blogs/${config.slug}`);
+  const { publishedAt, updatedAt } = postDates(config.slug);
   const instructor = config.author
     ? INSTRUCTORS.find((person) => person.name === config.author)
     : undefined;
@@ -124,8 +137,8 @@ export function articleJsonLd(config: ArticleConfig): JsonLd {
     headline: config.title,
     description: config.description,
     url,
-    datePublished: config.publishedAt,
-    dateModified: config.updatedAt ?? config.publishedAt,
+    datePublished: publishedAt,
+    dateModified: updatedAt ?? publishedAt,
     inLanguage: "en",
     // A named Person with a stated job title and credential is worth far more
     // than a faceless Organization byline.
@@ -136,10 +149,11 @@ export function articleJsonLd(config: ArticleConfig): JsonLd {
           jobTitle: instructor.role,
           worksFor: { "@id": absoluteUrl("/#organization") },
         }
-      : { "@type": "Organization", name: SITE.legalName },
-    publisher: { "@id": absoluteUrl("/#organization") },
+      : organizationRef,
+    publisher: organizationRef,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    image: absoluteUrl(SITE.ogImage),
+    // The post's own share card (app/blogs/<slug>/opengraph-image.tsx).
+    image: `${url}/opengraph-image`,
     ...(config.about
       ? {
           about: config.about.map((entity) => ({

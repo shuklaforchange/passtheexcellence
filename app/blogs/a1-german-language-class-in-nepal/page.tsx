@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import {
   BlogArticle,
   BlogCta,
@@ -8,41 +7,8 @@ import {
   Section,
   SimpleTable,
 } from "../BlogArticle";
-
-const pageUrl =
-  "https://www.passtheexcellence.com/blogs/a1-german-language-class-in-nepal";
-const pageTitle =
-  "A1 German Language Course in Nepal: Syllabus, Fees, Duration and Exam";
-/**
- * Shorter title for the <title> tag only; `pageTitle` remains the <h1>.
- */
-const seoTitle = "A1 German Course in Nepal — Syllabus, Fees & Exam";
-const pageDescription =
-  "A complete 2026 guide to A1 German language courses in Nepal, including duration, syllabus, fees, Goethe A1 exam details, and how to choose the right institute.";
-
-export const metadata: Metadata = {
-  title: seoTitle,
-  description: pageDescription,
-  alternates: {
-    canonical: "/blogs/a1-german-language-class-in-nepal",
-  },
-  openGraph: {
-    type: "article",
-    title: pageTitle,
-    description: pageDescription,
-    url: pageUrl,
-    siteName: "Pass The Excellence",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: pageTitle,
-    description: pageDescription,
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+import { articleMetadata } from "../articleMeta";
+import type { ArticleConfig } from "../articleMeta";
 
 const courseRows = [
   ["Duration", "6 to 8 weeks, usually 1.5 to 2 months"],
@@ -91,48 +57,25 @@ const faqs = [
   },
 ];
 
+const config: ArticleConfig = {
+  slug: "a1-german-language-class-in-nepal",
+  title:
+    "A1 German Language Course in Nepal: Syllabus, Fees, Duration and Exam",
+  seoTitle: "A1 German Course in Nepal: Fees & Exam",
+  description:
+    "A 2026 guide to A1 German courses in Nepal: duration, syllabus, fees, the Goethe A1 exam, and how to choose the right institute before you enroll.",
+  summary:
+    "A practical guide for absolute beginners in Nepal who want to start German for Ausbildung, dependent visa, study preparation, or a long-term plan in Germany.",
+  category: "A1 German Guide",
+  readTime: "8 min read",
+  faqs,
+};
+
+export const metadata = articleMetadata(config);
+
 export default function A1GermanLanguageClassInNepalPage() {
-  const articleJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: pageTitle,
-    description: pageDescription,
-    datePublished: "2026-04-15",
-    dateModified: "2026-07-26",
-    author: {
-      "@type": "Organization",
-      name: "Pass The Excellence",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Pass The Excellence",
-    },
-    mainEntityOfPage: pageUrl,
-  };
-
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
-
   return (
-    <BlogArticle
-      category="A1 German Guide"
-      title={pageTitle}
-      description="A practical guide for absolute beginners in Nepal who want to start German for Ausbildung, dependent visa, study preparation, or a long-term plan in Germany."
-      publishedAt="April 15, 2026"
-      updatedAt="July 26, 2026"
-      readTime="8 min read"
-      jsonLd={[articleJsonLd, faqJsonLd]}
-    >
+    <BlogArticle config={config}>
       <Lead>
         A1 is the first serious milestone for German learners. It builds the
         language foundation you need before moving toward A2, B1, Ausbildung,

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import {
   BlogArticle,
   BlogCta,
@@ -8,36 +7,8 @@ import {
   Section,
   SimpleTable,
 } from "../BlogArticle";
-
-const pageUrl =
-  "https://www.passtheexcellence.com/blogs/online-german-language-class-in-nepal";
-const pageTitle = "Online German Language Classes in Nepal";
-const pageDescription =
-  "Everything Nepali learners need to know about online German language classes in Nepal: CEFR levels, costs, syllabus, institute comparison, and practical study tips.";
-
-export const metadata: Metadata = {
-  title: pageTitle,
-  description: pageDescription,
-  alternates: {
-    canonical: "/blogs/online-german-language-class-in-nepal",
-  },
-  openGraph: {
-    type: "article",
-    title: pageTitle,
-    description: pageDescription,
-    url: pageUrl,
-    siteName: "Pass The Excellence",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: pageTitle,
-    description: pageDescription,
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+import { articleMetadata } from "../articleMeta";
+import type { ArticleConfig } from "../articleMeta";
 
 const faqs = [
   {
@@ -67,49 +38,25 @@ const faqs = [
   },
 ];
 
+const config: ArticleConfig = {
+  slug: "online-german-language-class-in-nepal",
+  title:
+    "Online German Language Classes in Nepal",
+  seoTitle: "Online German Language Class in Nepal",
+  description:
+    "What Nepali learners should know about online German classes: CEFR levels, costs, syllabus, how to compare institutes, and practical study tips.",
+  summary:
+    "A practical guide for Nepali learners exploring online German education, including levels, costs, syllabus quality, institute comparison, and study strategy.",
+  category: "Online German Classes",
+  readTime: "12 min read",
+  faqs,
+};
+
+export const metadata = articleMetadata(config);
+
 export default function OnlineGermanLanguageClassInNepalPage() {
-  const articleJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: pageTitle,
-    description: pageDescription,
-    datePublished: "2025-04-01",
-    dateModified: "2026-07-26",
-    author: {
-      "@type": "Organization",
-      name: "Pass The Excellence",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Pass The Excellence",
-      url: "https://www.passtheexcellence.com",
-    },
-    mainEntityOfPage: pageUrl,
-  };
-
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
-
   return (
-    <BlogArticle
-      category="Online German Classes"
-      title={pageTitle}
-      description="A practical guide for Nepali learners exploring online German education, including levels, costs, syllabus quality, institute comparison, and study strategy."
-      publishedAt="April 1, 2025"
-      updatedAt="July 26, 2026"
-      readTime="12 min read"
-      jsonLd={[articleJsonLd, faqJsonLd]}
-    >
+    <BlogArticle config={config}>
       <Lead>
         Online German classes have made structured language learning possible
         for students across Nepal, not just learners who can commute to

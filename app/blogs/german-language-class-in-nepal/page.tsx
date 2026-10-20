@@ -1,66 +1,25 @@
-import type { Metadata } from "next";
 import { BlogArticle, BlogCta, Callout, Lead, Section } from "../BlogArticle";
+import { articleMetadata } from "../articleMeta";
+import type { ArticleConfig } from "../articleMeta";
 
-const pageUrl =
-  "https://www.passtheexcellence.com/blogs/german-language-class-in-nepal";
-const pageTitle =
-  "German Language Classes in Nepal: What Students Need to Know Before Starting";
-const pageDescription =
-  "A complete guide for students in Nepal choosing German language classes in 2026. Learn what to check before enrolling, common mistakes, and how to pick the right training path.";
-
-export const metadata: Metadata = {
-  title: pageTitle,
-  description: pageDescription,
-  alternates: {
-    canonical: "/blogs/german-language-class-in-nepal",
-  },
-  openGraph: {
-    title: pageTitle,
-    description: pageDescription,
-    url: pageUrl,
-    type: "article",
-    siteName: "Pass The Excellence",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: pageTitle,
-    description: pageDescription,
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+const config: ArticleConfig = {
+  slug: "german-language-class-in-nepal",
+  title:
+    "German Language Classes in Nepal: What Students Need to Know Before Starting",
+  seoTitle: "German Language Class in Nepal: Guide",
+  description:
+    "Choosing German language classes in Nepal? What to check before you enroll, the common mistakes students make, and how to pick the right training path.",
+  summary:
+    "German classes are growing fast in Nepal, but selecting the right place to learn is what decides whether you only pass levels or actually build opportunities in Germany.",
+  category: "German Learning in Nepal",
+  readTime: "6 min read",
 };
 
-export default function GermanLanguageClassInNepalPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: pageTitle,
-    description: pageDescription,
-    datePublished: "2026-04-15",
-    dateModified: "2026-07-26",
-    author: {
-      "@type": "Organization",
-      name: "Pass The Excellence",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Pass The Excellence",
-    },
-    mainEntityOfPage: pageUrl,
-  };
+export const metadata = articleMetadata(config);
 
+export default function GermanLanguageClassInNepalPage() {
   return (
-    <BlogArticle
-      category="German Learning in Nepal"
-      title={pageTitle}
-      description="German classes are growing fast in Nepal, but selecting the right place to learn is what decides whether you only pass levels or actually build opportunities in Germany."
-      publishedAt="April 15, 2026"
-      updatedAt="July 26, 2026"
-      readTime="6 min read"
-      jsonLd={[jsonLd]}
-    >
+    <BlogArticle config={config}>
       <Lead>
         German is no longer a niche language choice for Nepali students. It is
         becoming a practical skill tied to study, Ausbildung, work, and

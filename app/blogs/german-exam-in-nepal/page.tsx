@@ -9,19 +9,18 @@ import {
   Section,
   SimpleTable,
 } from "../BlogArticle";
-import { articleGraph, articleMetadata } from "../articleMeta";
+import { articleMetadata } from "../articleMeta";
 import type { ArticleConfig } from "../articleMeta";
 
 const config: ArticleConfig = {
   slug: "german-exam-in-nepal",
   title: "German Exam in Nepal: Where to Take It and How It Works",
-  seoTitle: "German Exam in Nepal — Where and How to Take It",
+  seoTitle: "German Exam in Nepal: Where and How",
   description:
-    "Where to sit Goethe, ÖSD and telc German exams in Nepal, how the four modules work, what documents you need, and how to know you are ready before you pay the fee.",
+    "Where to sit Goethe, ÖSD and telc German exams in Nepal, how the four modules work, what documents you need, and how to know you are ready to register.",
   summary:
     "You cannot sit a German exam at a private institute. Here is who actually administers them in Nepal, how registration works, and what each level tests.",
   category: "German Exams",
-  publishedAt: "2026-09-13",
   readTime: "12 min read",
   about: [
     {
@@ -83,14 +82,7 @@ export const metadata = articleMetadata(config);
 
 export default function GermanExamInNepalPage() {
   return (
-    <BlogArticle
-      category={config.category}
-      title={config.title}
-      description={config.summary}
-      publishedAt="13 September 2026"
-      readTime={config.readTime}
-      jsonLd={articleGraph(config)}
-    >
+    <BlogArticle config={config}>
       <Lead>
         The most common misunderstanding in German learning in Nepal is the
         difference between a course certificate and an exam certificate. They are

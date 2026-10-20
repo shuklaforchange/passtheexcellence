@@ -101,6 +101,7 @@ export const blogPosts: BlogPostItem[] = [
     category: "A1 German",
     readTime: "8 min",
     publishedAt: "2026-04-15",
+    updatedAt: "2026-07-26",
   },
   {
     slug: "why-are-so-many-nepali-students-learning-german-right-now",
@@ -110,6 +111,7 @@ export const blogPosts: BlogPostItem[] = [
     category: "Germany Pathway",
     readTime: "6 to 8 min",
     publishedAt: "2026-04-15",
+    updatedAt: "2026-07-26",
   },
   {
     slug: "german-language-class-in-nepal",
@@ -120,6 +122,7 @@ export const blogPosts: BlogPostItem[] = [
     category: "German Learning",
     readTime: "6 min",
     publishedAt: "2026-04-15",
+    updatedAt: "2026-07-26",
   },
   {
     slug: "online-german-language-class-in-nepal",
@@ -129,5 +132,6 @@ export const blogPosts: BlogPostItem[] = [
     category: "Online Classes",
     readTime: "5 min",
     publishedAt: "2026-04-15",
+    updatedAt: "2026-07-26",
   },
 ];

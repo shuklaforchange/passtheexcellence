@@ -1,65 +1,25 @@
-import type { Metadata } from "next";
 import { BlogArticle, BlogCta, Callout, Lead, Section } from "../BlogArticle";
+import { articleMetadata } from "../articleMeta";
+import type { ArticleConfig } from "../articleMeta";
 
-const pageUrl =
-  "https://www.passtheexcellence.com/blogs/why-are-so-many-nepali-students-learning-german-right-now";
-const pageTitle = "Why Are So Many Nepali Students Learning German Right Now?";
-const pageDescription =
-  "Discover why Nepali students are choosing German in 2026 for affordable education in Germany, Ausbildung pathways, better career options, and long-term migration opportunities.";
-
-export const metadata: Metadata = {
-  title: pageTitle,
-  description: pageDescription,
-  alternates: {
-    canonical: "/blogs/why-are-so-many-nepali-students-learning-german-right-now",
-  },
-  openGraph: {
-    title: pageTitle,
-    description: pageDescription,
-    url: pageUrl,
-    type: "article",
-    siteName: "Pass The Excellence",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: pageTitle,
-    description: pageDescription,
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+const config: ArticleConfig = {
+  slug: "why-are-so-many-nepali-students-learning-german-right-now",
+  title:
+    "Why Are So Many Nepali Students Learning German Right Now?",
+  seoTitle: "Why Nepalis Are Learning German Now",
+  description:
+    "Why so many Nepali students are choosing German in 2026: low-cost study in Germany, paid Ausbildung training, career options and long-term plans abroad.",
+  summary:
+    "A practical breakdown of why German is becoming one of the smartest choices for students in Nepal looking for education, career growth, and long-term opportunity in Europe.",
+  category: "Germany Guide for Nepali Students",
+  readTime: "6 to 8 min read",
 };
 
-export default function WhyNepaliStudentsLearnGermanPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: pageTitle,
-    description: pageDescription,
-    datePublished: "2026-04-15",
-    dateModified: "2026-07-26",
-    author: {
-      "@type": "Organization",
-      name: "Pass The Excellence",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Pass The Excellence",
-    },
-    mainEntityOfPage: pageUrl,
-  };
+export const metadata = articleMetadata(config);
 
+export default function WhyNepaliStudentsLearnGermanPage() {
   return (
-    <BlogArticle
-      category="Germany Guide for Nepali Students"
-      title={pageTitle}
-      description="A practical breakdown of why German is becoming one of the smartest choices for students in Nepal looking for education, career growth, and long-term opportunity in Europe."
-      publishedAt="April 15, 2026"
-      updatedAt="July 26, 2026"
-      readTime="6 to 8 min read"
-      jsonLd={[jsonLd]}
-    >
+    <BlogArticle config={config}>
       <Lead>
         Nepali students are not learning German just because it sounds useful.
         They are learning it because it connects directly to affordable

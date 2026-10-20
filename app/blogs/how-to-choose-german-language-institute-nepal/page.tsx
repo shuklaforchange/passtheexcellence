@@ -9,19 +9,18 @@ import {
   Section,
   SimpleTable,
 } from "../BlogArticle";
-import { articleGraph, articleMetadata } from "../articleMeta";
+import { articleMetadata } from "../articleMeta";
 import type { ArticleConfig } from "../articleMeta";
 
 const config: ArticleConfig = {
   slug: "how-to-choose-german-language-institute-nepal",
   title: "How to Choose a German Language Institute in Nepal",
-  seoTitle: "How to Choose a German Institute in Nepal",
+  seoTitle: "Choosing a German Institute in Nepal",
   description:
-    "There is no single best German institute in Nepal. Here are the seven questions that actually separate a good one from an expensive one, and the claims to walk away from.",
+    "There is no single best German institute in Nepal. These seven questions separate a good one from an expensive one, plus the claims to walk away from.",
   summary:
     "Everyone claims to be the best. Nobody publishes the numbers that would prove it. These are the questions to ask instead — including the ones to ask us.",
   category: "Choosing a Course",
-  publishedAt: "2026-09-13",
   readTime: "12 min read",
   about: [
     {
@@ -73,14 +72,7 @@ export const metadata = articleMetadata(config);
 
 export default function ChooseInstitutePage() {
   return (
-    <BlogArticle
-      category={config.category}
-      title={config.title}
-      description={config.summary}
-      publishedAt="13 September 2026"
-      readTime={config.readTime}
-      jsonLd={articleGraph(config)}
-    >
+    <BlogArticle config={config}>
       <Lead>
         Search for the best German language institute in Nepal and every result
         will tell you it is the best German language institute in Nepal. Ours

@@ -9,19 +9,18 @@ import {
   Section,
   SimpleTable,
 } from "../BlogArticle";
-import { articleGraph, articleMetadata } from "../articleMeta";
+import { articleMetadata } from "../articleMeta";
 import type { ArticleConfig } from "../articleMeta";
 
 const config: ArticleConfig = {
   slug: "akkusativ-vs-dativ-german-cases",
   title: "Akkusativ vs Dativ: The Clearest Explanation You Will Read",
-  seoTitle: "Akkusativ vs Dativ — German Cases Explained Simply",
+  seoTitle: "Akkusativ vs Dativ Explained Simply",
   description:
-    "The difference between the German accusative and dative, explained for Nepali learners with tables, the two-way prepositions, and the questions that decide which case to use.",
+    "Accusative vs dative in German, explained for Nepali learners: clear tables, the two-way prepositions, and the one question that decides which case to use.",
   summary:
     "Most learners stall at A2 because of these two cases. The rule is simpler than the textbooks make it look — once you learn to ask the right question about the sentence.",
   category: "German Grammar",
-  publishedAt: "2026-09-13",
   readTime: "11 min read",
   about: [
     {
@@ -71,14 +70,7 @@ export const metadata = articleMetadata(config);
 
 export default function AkkusativDativPage() {
   return (
-    <BlogArticle
-      category={config.category}
-      title={config.title}
-      description={config.summary}
-      publishedAt="13 September 2026"
-      readTime={config.readTime}
-      jsonLd={articleGraph(config)}
-    >
+    <BlogArticle config={config}>
       <Lead>
         If you are going to get stuck once in German, it will probably be here.
         Accusative and dative are where A2 learners slow down, and where people
