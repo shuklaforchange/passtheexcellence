@@ -6,6 +6,7 @@ import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import JsonLd from "@/components/shared/JsonLd";
 import { COURSE_LEVELS, courseForLevel, getCourseLevel } from "@/lib/data/course-levels";
 import { courseJsonLd, faqJsonLd } from "@/lib/seo/json-ld";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 /**
  * One page per CEFR level.
@@ -38,17 +39,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const level = getCourseLevel(slug);
   if (!level) return {};
 
-  return {
+  return pageMetadata({
+    path: `/courses/${level.slug}`,
     title: level.seoTitle,
     description: level.metaDescription,
-    alternates: { canonical: `/courses/${level.slug}` },
-    openGraph: {
-      title: level.seoTitle,
-      description: level.metaDescription,
-      url: `/courses/${level.slug}`,
-      type: "article",
-    },
-  };
+    image: `/courses/${level.slug}/opengraph-image`,
+  });
 }
 
 export default async function CourseLevelPage({ params }: PageProps) {

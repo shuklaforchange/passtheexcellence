@@ -1,15 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "About Our German Language Institute in Nepal",
+export const metadata = pageMetadata({
+  path: "/about",
+  title: "About Our German Institute in Nepal",
   description:
-    "Meet the certified German instructors behind Pass The Excellence, and the mission that started Nepal's most affordable online German classes.",
-  alternates: { canonical: "/about" },
-  openGraph: {
-    title: "About Our German Language Institute in Nepal",
-    description:
-      "The certified instructors and the mission behind Nepal's most affordable online German classes.",
-    url: "/about",
-    type: "website",
-  },
-};
+    "Meet the instructors behind Pass The Excellence, an online German language institute in New Baneshwor, Kathmandu, teaching A1 to B2 German in Nepali.",
+});

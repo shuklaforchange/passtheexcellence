@@ -45,9 +45,9 @@ export const COURSE_LEVELS: readonly CourseLevel[] = [
   {
     slug: "a1-german-course",
     code: "A1",
-    seoTitle: "A1 German Course in Nepal — Syllabus, Fee & Duration",
+    seoTitle: "A1 German Course Nepal: Fee & Syllabus",
     metaDescription:
-      "A1 German course in Nepal, taught online in Nepali. See the full A1 syllabus, fee in NPR, class duration and what A1 lets you do. Free demo class available.",
+      "A1 German course in Nepal, taught online in Nepali. See the full A1 syllabus, fee in NPR, class duration and what A1 lets you do. Free demo class.",
     h1: "A1 German Course in Nepal",
     definition:
       "A1 is the first level of the Common European Framework of Reference for Languages (CEFR). At A1 you can introduce yourself, ask and answer simple personal questions, and understand slow, clear speech about everyday things.",
@@ -142,9 +142,9 @@ export const COURSE_LEVELS: readonly CourseLevel[] = [
   {
     slug: "a2-german-course",
     code: "A2",
-    seoTitle: "A2 German Course in Nepal — Syllabus, Fee & Duration",
+    seoTitle: "A2 German Course Nepal: Fee & Syllabus",
     metaDescription:
-      "A2 German course in Nepal, online and taught in Nepali. Full A2 syllabus, fee in NPR, duration and what A2 lets you do. Free demo class before you enrol.",
+      "A2 German course in Nepal, taught online in Nepali. See the A2 syllabus, fee in NPR, class schedule and what A2 prepares you for. Free demo class.",
     h1: "A2 German Course in Nepal",
     definition:
       "A2 is the second CEFR level. At A2 you can handle routine, everyday exchanges — shopping, appointments, directions, work and family — and describe your background and immediate surroundings in simple terms.",
@@ -235,9 +235,9 @@ export const COURSE_LEVELS: readonly CourseLevel[] = [
   {
     slug: "b1-german-course",
     code: "B1",
-    seoTitle: "B1 German Course in Nepal — Syllabus, Fee & Duration",
+    seoTitle: "B1 German Course Nepal: Fee & Syllabus",
     metaDescription:
-      "B1 German course in Nepal, online and taught in Nepali. B1 is the level required for most Ausbildung and student visa applications. Syllabus, fee and duration.",
+      "B1 German course in Nepal for Ausbildung and visa goals, taught online in Nepali. See the B1 syllabus, fee in NPR and class schedule. Free demo class.",
     h1: "B1 German Course in Nepal",
     definition:
       "B1 is the third CEFR level and the independent-user threshold. At B1 you can handle most situations that arise while travelling or living in Germany, produce connected text on familiar topics, and explain your opinions and plans.",
@@ -339,9 +339,9 @@ export const COURSE_LEVELS: readonly CourseLevel[] = [
   {
     slug: "b2-german-course",
     code: "B2",
-    seoTitle: "B2 German Course in Nepal — Syllabus, Fee & Duration",
+    seoTitle: "B2 German Course Nepal: Fee & Syllabus",
     metaDescription:
-      "B2 German course in Nepal, online and taught in Nepali. B2 is the level usually required for nursing and healthcare roles in Germany. Syllabus, fee and duration.",
+      "B2 German course in Nepal, taught online in Nepali. See the B2 syllabus, fee in NPR, class schedule and what B2 opens up in Germany. Free demo class.",
     h1: "B2 German Course in Nepal",
     definition:
       "B2 is the fourth CEFR level and the upper-intermediate threshold. At B2 you can understand the main ideas of complex text, interact with native speakers fluently enough that neither side is straining, and argue a position in detail.",

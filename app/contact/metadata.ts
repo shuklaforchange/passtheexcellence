@@ -1,15 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Contact — German Classes in Kathmandu, Nepal",
+export const metadata = pageMetadata({
+  path: "/contact",
+  title: "Contact: German Classes in Kathmandu",
   description:
-    "Talk to Pass The Excellence about German A1, A2 and B1 classes. Call, email or message on WhatsApp. Office in New Baneshwor, Kathmandu; classes run online nationwide.",
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: "Contact Pass The Excellence — German Classes in Nepal",
-    description:
-      "Call, email or WhatsApp us about German A1 to B2 classes. Office in New Baneshwor, Kathmandu.",
-    url: "/contact",
-    type: "website",
-  },
-};
+    "Call, email or WhatsApp Pass The Excellence about A1 to B2 German classes. Our office is in New Baneshwor, Kathmandu; classes run online across Nepal.",
+});

@@ -1,10 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Free German Level Tests A1-C2 and Practice Quizzes",
+export const metadata = pageMetadata({
+  path: "/quiz",
+  title: "Free German Level Tests, A1 to C2",
   description:
-    "Take free German level tests from A1 to C2 for learners in Nepal. Check A1 German course readiness, grammar, vocabulary, Goethe exam practice, and study progress.",
-  alternates: {
-    canonical: "/quiz",
-  },
-};
+    "Take free, timed German level tests from A1 to C2 and mixed practice sets. Check your grammar and vocabulary, then find the German course that fits you.",
+});

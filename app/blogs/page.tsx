@@ -1,30 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+
+import { absoluteUrl } from "@/lib/constants/site";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { blogPosts } from "./blogPosts";
 
-// Brand-free: the root layout appends " | Pass The Excellence".
-const pageTitle = "German Learning Blog for Nepali Students";
-const pageDescription =
-  "Practical, reader-friendly guides on German language learning, studying in Germany, and Ausbildung pathways for Nepali students.";
-
-export const metadata: Metadata = {
-  title: pageTitle,
-  description: pageDescription,
-  alternates: {
-    canonical: "/blogs",
-  },
-  openGraph: {
-    title: pageTitle,
-    description: pageDescription,
-    url: "https://www.passtheexcellence.com/blogs",
-    type: "website",
-    siteName: "Pass The Excellence",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export const metadata = pageMetadata({
+  path: "/blogs",
+  title: "German Blog for Nepali Students",
+  description:
+    "Guides for Nepali students learning German: A1 to B2 courses, grammar explained in plain terms, Goethe exams in Nepal and the Ausbildung pathway.",
+});
 
 function formatDate(date: string) {
   return new Date(date).toLocaleDateString("en-US", {
@@ -40,18 +25,27 @@ export default function BlogsPage() {
       new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
   );
 
+  // Each post's full BlogPosting lives on its own page; here they are
+  // referenced by @id rather than repeated as incomplete copies.
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: pageTitle,
-    description: pageDescription,
-    url: "https://www.passtheexcellence.com/blogs",
+    "@id": `${absoluteUrl("/blogs")}#collection`,
+    name: "German Learning Blog for Nepali Students",
+    url: absoluteUrl("/blogs"),
+    publisher: { "@id": absoluteUrl("/#organization") },
     hasPart: sortedPosts.map((post) => ({
-      "@type": "BlogPosting",
-      headline: post.title,
-      url: `https://www.passtheexcellence.com/blogs/${post.slug}`,
-      datePublished: post.publishedAt,
+      "@id": `${absoluteUrl(`/blogs/${post.slug}`)}#article`,
     })),
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: sortedPosts.map((post, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: post.title,
+        url: absoluteUrl(`/blogs/${post.slug}`),
+      })),
+    },
   };
 
   return (

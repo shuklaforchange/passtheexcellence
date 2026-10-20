@@ -1,15 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Enroll in Online German Classes in Nepal",
+export const metadata = pageMetadata({
+  path: "/enroll",
+  title: "Enroll: Online German Classes in Nepal",
   description:
-    "Join an A1, A2, B1 or B2 German batch at Pass The Excellence. Pick your level, choose a morning or evening schedule, and book a free demo class before you pay.",
-  alternates: { canonical: "/enroll" },
-  openGraph: {
-    title: "Enroll in Online German Classes in Nepal",
-    description:
-      "Choose your CEFR level and schedule, and book a free demo class before enrolling.",
-    url: "/enroll",
-    type: "website",
-  },
-};
+    "Join an A1, A2, B1 or B2 German batch at Pass The Excellence. Choose your level and class schedule, and book a free demo class before you pay any fee.",
+});

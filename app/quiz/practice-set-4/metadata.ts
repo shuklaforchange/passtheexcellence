@@ -1,10 +1,3 @@
-import type { Metadata } from "next";
+import { quizMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "German Practice Set 4 (Mixed Levels) | Pass The Excellence",
-  description:
-    "Complete your quiz cycle with German Practice Set 4 and sharpen exam readiness using mixed-level grammar and comprehension questions.",
-  alternates: {
-    canonical: "/quiz/practice-set-4",
-  },
-};
+export const metadata = quizMetadata("practice-set-4");

@@ -1,10 +1,3 @@
-import type { Metadata } from "next";
+import { quizMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "C1 German Level Test (Free, Timed) | Pass The Excellence",
-  description:
-    "Challenge your advanced German ability with a C1-level timed quiz designed to test nuanced grammar, precision, and complex language interpretation.",
-  alternates: {
-    canonical: "/quiz/c1-level-test",
-  },
-};
+export const metadata = quizMetadata("c1-level-test");

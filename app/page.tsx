@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-
 import Community from "@/components/home/Community";
 import CourseCards from "@/components/home/Courses";
 import Landing from "@/components/home/Landing";
@@ -11,10 +9,14 @@ import JsonLd from "@/components/shared/JsonLd";
 import { HOME_FAQS } from "@/lib/data/faqs";
 import { STUDENT_RESULTS } from "@/lib/data/results";
 import { courseListJsonLd, faqJsonLd } from "@/lib/seo/json-ld";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export const metadata = pageMetadata({
+  path: "/",
+  title: "Online German Classes in Nepal, A1–B2",
+  description:
+    "Learn German online in Nepali, from A1 to B2. Live and recorded classes, Goethe exam preparation and A1 fees from रु 4,000. Book a free demo class.",
+});
 
 export default function Home() {
   return (
