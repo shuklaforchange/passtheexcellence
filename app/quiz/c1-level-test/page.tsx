@@ -207,7 +207,7 @@ export default function GermanTestPage() {
   const quizTitle = "C1 Level German Test";
   return (
     <QuizLearningPage
-      path="/quiz/c1-level-quiz"
+      path="/quiz/c1-level-test"
       quizTitle={quizTitle}
       eyebrow="C1 German Test for Academic and Professional Precision"
       title="C1 German Level Test for Advanced Learners"

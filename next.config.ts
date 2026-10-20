@@ -56,6 +56,12 @@ const nextConfig: NextConfig = {
         destination: "https://www.passtheexcellence.com/:path*",
         permanent: true,
       },
+      {
+        // Renamed so every level test shares the "-level-test" slug pattern.
+        source: "/quiz/c1-level-quiz",
+        destination: "/quiz/c1-level-test",
+        statusCode: 301,
+      },
     ];
   },
 
