@@ -65,6 +65,13 @@ export function organizationJsonLd(): JsonLd {
     image: absoluteUrl(SITE.ogImage),
     description: SITE.longDescription,
     slogan: SITE.shortDescription,
+    // The /about timeline celebrates the first anniversary on 1 Sept 2025.
+    foundingDate: "2024-09",
+    founder: {
+      "@type": "Person",
+      "@id": absoluteUrl(`/about#${instructorSlug("Purushottam Shukla")}`),
+      name: "Purushottam Shukla",
+    },
     email: CONTACT.email,
     telephone: CONTACT.phone,
     priceRange: "रु4000-रु12000",
