@@ -114,6 +114,7 @@ export function organizationJsonLd(): JsonLd {
       SOCIALS.linkedin,
       SOCIALS.youtube,
       SOCIALS.tiktok,
+      SOCIALS.googleBusinessProfile,
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",

@@ -119,6 +119,8 @@ export const SOCIALS = {
   tiktok: "https://www.tiktok.com/@learngermaninnepal",
   whatsappGroup: "https://chat.whatsapp.com/Er8mb80kuyh9HjKaMpE9BF",
   googleReviews: "https://share.google/o5trjhhqIi7XnlBd5",
+  /** Google Business Profile, as supplied by the owner. Listed in sameAs. */
+  googleBusinessProfile: "https://share.google/EqL72f5GHQxQpeWKK",
   googleReviewCta: "https://g.page/r/CQS4X4GZJf-eEBM/review",
 } as const;
 
