@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link"
 import MissionVision from "@/components/shared/MissionVision";
 import { INSTRUCTORS as teamMembers, instructorSlug } from "@/lib/data/instructors";
+import { STUDENTS_TAUGHT } from "@/lib/data/stats";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiPlay, FiX } from "react-icons/fi";
 import { useEffect, useState } from "react";
@@ -283,8 +284,8 @@ export default function About() {
               Ready to Start Your Journey?
             </h2>
             <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-              Join thousands of students who have transformed their lives with
-              German language skills.
+              Join {STUDENTS_TAUGHT}+ students who have built their German skills with
+              us.
             </p>
             <Link
               href="/courses"
