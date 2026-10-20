@@ -114,8 +114,7 @@ export default function LandingVideo({
         >
           <Image
             src={thumbnailSrc}
-            alt=""
-            aria-hidden
+            alt="Pass The Excellence introduction video: online German language classes in Nepal"
             fill
             sizes="(min-width: 768px) 54vw, 100vw"
             priority
