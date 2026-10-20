@@ -191,7 +191,7 @@ export default function A1GermanLanguageClassInNepalPage() {
       <Section title="Pass The Excellence: A1 Course Overview">
         <p>
           Pass The Excellence is an online German language institute based in
-          New Baneshwor, Kathmandu, offering A1, A2, and B1 courses for students
+          New Baneshwor, Kathmandu, offering A1, A2, B1 and B2 courses for students
           across Nepal.
         </p>
         <SimpleTable

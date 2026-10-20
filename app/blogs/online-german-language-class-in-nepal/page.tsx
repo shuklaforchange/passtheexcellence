@@ -174,6 +174,7 @@ export default function OnlineGermanLanguageClassInNepalPage() {
             ["A1", "NPR 4,000", "1.5 months", "Absolute beginners and Goethe A1 preparation"],
             ["A2", "NPR 6,000", "2 months", "Grammar expansion and practical communication"],
             ["B1", "NPR 8,000", "2 months", "Intermediate readiness for Ausbildung pathways"],
+            ["B2", "NPR 12,000", "2 months", "Upper-intermediate German for study and skilled work"],
             ["1:1", "Custom", "Flexible", "Goal-specific training across levels"],
           ]}
         />

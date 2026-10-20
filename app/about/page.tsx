@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link"
 import MissionVision from "@/components/shared/MissionVision";
-import { INSTRUCTORS as teamMembers } from "@/lib/data/instructors";
+import { INSTRUCTORS as teamMembers, instructorSlug } from "@/lib/data/instructors";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiPlay, FiX } from "react-icons/fi";
 import { useEffect, useState } from "react";
@@ -17,11 +17,11 @@ const milestones = [
     year: "Jan 2025",
     event: "Launched premium personalised european batches",
   },
-  { year: "March 2025", event: "Team was expanded to 5 members" },
   {
     year: "Feb 2025",
     event: "Got our 1st student who passed b1 german exam in hamburg",
   },
+  { year: "March 2025", event: "Team was expanded to 5 members" },
   {
     year: "Aug 2025",
     event:
@@ -38,7 +38,7 @@ const milestones = [
   {
     year: "Jan 1, 2026",
     event:
-      "Lauched our website and made German Language learning more accessible in Nepal",
+      "Launched our website and made German Language learning more accessible in Nepal",
   },
 ];
 
@@ -224,7 +224,9 @@ export default function About() {
             {teamMembers.map((member, idx) => (
               <div
                 key={idx}
-                className="group p-8 rounded-3xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-center hover:border-brand transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 flex flex-col items-center gap-2"
+                // Anchor for blog bylines and Person JSON-LD (/about#name).
+                id={instructorSlug(member.name)}
+                className="scroll-mt-28 group p-8 rounded-3xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-center hover:border-brand transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 flex flex-col items-center gap-2"
               >
                 <div className="relative w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden ring-4 ring-brand/20 group-hover:ring-brand/50 transition-all duration-300">
                   <Image

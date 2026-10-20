@@ -70,3 +70,8 @@ export const INSTRUCTORS: Instructor[] = [
     demoVdo: "https://youtu.be/toIbOIL4iCc?si=QXyJiqBCU0hFqMO8",
   },
 ];
+
+/** URL fragment for an instructor on /about, e.g. "purushottam-shukla". */
+export function instructorSlug(name: string): string {
+  return name.toLowerCase().replace(/\s+/g, "-");
+}

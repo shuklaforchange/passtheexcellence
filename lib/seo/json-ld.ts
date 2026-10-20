@@ -10,6 +10,7 @@ import { COURSE_LEVELS } from "@/lib/data/course-levels";
 import { COURSES } from "@/lib/data/courses";
 import type { Course } from "@/lib/data/courses";
 import type { FaqItem } from "@/lib/data/faqs";
+import { instructorSlug } from "@/lib/data/instructors";
 
 /**
  * Schema.org graph builders.
@@ -214,7 +215,7 @@ export function personJsonLd(person: {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": absoluteUrl(`${person.path ?? "/about"}#${person.name.toLowerCase().replace(/\s+/g, "-")}`),
+    "@id": absoluteUrl(`${person.path ?? "/about"}#${instructorSlug(person.name)}`),
     name: person.name,
     jobTitle: person.role,
     ...(person.bio ? { description: person.bio } : {}),
