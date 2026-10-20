@@ -6,6 +6,7 @@ import {
   SOCIALS,
   absoluteUrl,
 } from "@/lib/constants/site";
+import { COURSE_LEVELS } from "@/lib/data/course-levels";
 import { COURSES } from "@/lib/data/courses";
 import type { Course } from "@/lib/data/courses";
 import type { FaqItem } from "@/lib/data/faqs";
@@ -22,6 +23,24 @@ export type JsonLd = Record<string, unknown>;
 
 const ORGANIZATION_ID = absoluteUrl("/#organization");
 const WEBSITE_ID = absoluteUrl("/#website");
+
+/** A course's own page: its level page if it has one, else the catalogue. */
+function courseUrl(course: Course): string {
+  const level = COURSE_LEVELS.find((entry) => entry.code === course.id);
+  return absoluteUrl(level ? `/courses/${level.slug}` : "/courses");
+}
+
+/** NPR offer for a course; tutoring is quoted per student, so has no price. */
+function courseOffer(course: Course): JsonLd {
+  return {
+    "@type": "Offer",
+    category: "Paid",
+    priceCurrency: "NPR",
+    ...(course.priceAmount !== null ? { price: course.priceAmount } : {}),
+    availability: "https://schema.org/InStock",
+    url: absoluteUrl("/enroll"),
+  };
+}
 
 /**
  * The organisation entity, typed as both EducationalOrganization and
@@ -99,9 +118,14 @@ export function organizationJsonLd(): JsonLd {
       "@type": "OfferCatalog",
       name: "German language courses",
       itemListElement: COURSES.map((course) => ({
-        "@type": "Offer",
-        category: "Course",
-        itemOffered: { "@type": "Course", name: course.title },
+        ...courseOffer(course),
+        itemOffered: {
+          "@type": "Course",
+          name: course.title,
+          description: course.description,
+          url: courseUrl(course),
+          provider: { "@id": ORGANIZATION_ID },
+        },
       })),
     },
   };
@@ -117,16 +141,6 @@ export function websiteJsonLd(): JsonLd {
     description: SITE.description,
     inLanguage: "en",
     publisher: { "@id": ORGANIZATION_ID },
-    // Declares the site's own search endpoint. Google may surface a search box
-    // directly in the SERP listing; LLM crawlers use it to explore the site.
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${SITE.url}/blogs?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
     about: [ENTITIES.germanLanguage, ENTITIES.nepal, ENTITIES.germany].map(
       (entity) => ({ "@type": "Thing", name: entity.name, sameAs: entity.sameAs })
     ),
@@ -140,19 +154,20 @@ export function websiteJsonLd(): JsonLd {
  * the course actually runs - both are required for Google's course rich
  * result, and both give an LLM concrete, quotable facts rather than prose.
  */
-export function courseJsonLd(course: Course, path: string): JsonLd {
+export function courseJsonLd(course: Course): JsonLd {
   return {
     "@context": "https://schema.org",
     "@type": "Course",
-    // Unique per level. All four courses previously shared "#course", which
-    // makes them one entity as far as a consumer is concerned.
-    "@id": absoluteUrl(`${path}#course-${course.id.toLowerCase()}`),
+    // Derived from the course's own page, so the catalogue and the level page
+    // describe the same entity rather than two.
+    "@id": `${courseUrl(course)}#course`,
     name: course.title,
     description: course.description,
-    url: absoluteUrl(path),
+    url: courseUrl(course),
     courseCode: course.id,
     educationalLevel: `CEFR ${course.id}`,
-    inLanguage: "en",
+    // Taught in Nepali with English, as the course pages state.
+    inLanguage: ["ne", "en"],
     teaches: `German language at CEFR level ${course.id}`,
     about: {
       "@type": "Thing",
@@ -162,19 +177,12 @@ export function courseJsonLd(course: Course, path: string): JsonLd {
     provider: { "@id": ORGANIZATION_ID },
     // Personalised tutoring is quoted per student, so it carries no price.
     // Emitting `price: null` would make the Offer invalid, so it is omitted.
-    offers: {
-      "@type": "Offer",
-      category: "Paid",
-      priceCurrency: "NPR",
-      availability: "https://schema.org/InStock",
-      url: absoluteUrl("/enroll"),
-      ...(course.priceAmount !== null ? { price: course.priceAmount } : {}),
-    },
+    offers: courseOffer(course),
     hasCourseInstance: {
       "@type": "CourseInstance",
       courseMode: "Online",
       courseWorkload: course.classDuration,
-      inLanguage: ["en", "ne"],
+      inLanguage: ["ne", "en"],
       location: {
         "@type": "VirtualLocation",
         url: absoluteUrl("/enroll"),
@@ -238,11 +246,10 @@ export function faqJsonLd(faqs: readonly FaqItem[]): JsonLd {
 }
 
 /**
- * One Course entity per catalogue entry.
- *
- * `hasCourseInstance` is required for Google's course rich result; the courses
- * run online in cohorts, so the mode is Online and the repeat frequency is the
- * weekly class schedule.
+ * Course carousel for the homepage, in Google's "summary page" form: each
+ * ListItem only points at the course's own page, which carries the full
+ * Course entity. The previous version repeated every course inline with the
+ * same /courses URL, which made the items indistinguishable.
  */
 export function courseListJsonLd(): JsonLd {
   return {
@@ -251,25 +258,7 @@ export function courseListJsonLd(): JsonLd {
     itemListElement: COURSES.map((course, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      item: {
-        "@type": "Course",
-        name: course.title,
-        description: course.description,
-        url: absoluteUrl("/courses"),
-        provider: { "@id": ORGANIZATION_ID },
-        inLanguage: "en",
-        teaches: `German language, CEFR level ${course.id}`,
-        hasCourseInstance: {
-          "@type": "CourseInstance",
-          courseMode: "Online",
-          courseWorkload: course.classDuration,
-          courseSchedule: {
-            "@type": "Schedule",
-            repeatFrequency: "Weekly",
-            repeatCount: 6,
-          },
-        },
-      },
+      url: courseUrl(course),
     })),
   };
 }

@@ -67,7 +67,7 @@ export default async function CourseLevelPage({ params }: PageProps) {
 
   return (
     <main className="min-h-screen bg-[#fbfaf8] pb-20 pt-24 text-stone-900 dark:bg-slate-950 dark:text-slate-100">
-      <JsonLd data={[courseJsonLd(course, path), faqJsonLd(
+      <JsonLd data={[courseJsonLd(course), faqJsonLd(
         level.faqs.map((faq, index) => ({
           no: index + 1,
           question: faq.question,

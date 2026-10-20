@@ -108,7 +108,7 @@ export default function Courses() {
     <main className="min-h-screen relative overflow-hidden bg-gray-50 dark:bg-[#0a0a0a] selection:bg-brand selection:text-white">
       {/* Catalogue-level structured data lives on the index page, not the
           layout, so it is not repeated on every /courses/[level] child. */}
-      <JsonLd data={COURSES.map((course) => courseJsonLd(course, "/courses"))} />
+      <JsonLd data={COURSES.map((course) => courseJsonLd(course))} />
       {/* Animated Background Blobs */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-[-10%] left-[-10%] w-[40rem] h-[40rem] bg-purple-400/20 dark:bg-purple-600/10 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[80px] animate-blob" />
