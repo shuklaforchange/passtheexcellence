@@ -194,14 +194,14 @@ const practiceQuiz3 = [
   },
   {
     id: 75,
-    question: "Was hat die gleiche Bedeutung?",
+    question: "Was hat die gleiche Bedeutung wie: „Immer wenn Robert raucht, surft er im Internet.“?",
     options: [
-      "Beim Rauchen surft Robert immer im Internet.",
       "Beim Internet rauchen surft Robert.",
-      "Wenn Robert raucht, surft er im Internet.",
+      "Robert raucht, weil er im Internet surft.",
       "Beim Surfen im Internet raucht Robert.",
+      "Beim Rauchen surft Robert immer im Internet.",
     ],
-    correctAnswer: 2,
+    correctAnswer: 3,
     level: "A2",
   },
 ];

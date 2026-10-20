@@ -5,8 +5,12 @@ const germanQuizC1 = [
     id: 1,
     question:
       "Die Ergebnisse der Studie lassen darauf schließen, dass die These nicht eindeutig _____ ist.",
-    options: ["belegbar", "belegt", "belegen"],
-    correctAnswer: 0,
+    options: [
+      "belegen",
+      "belegbar",
+      "belegend",
+    ],
+    correctAnswer: 1,
     level: "C1",
   },
   {
@@ -29,8 +33,12 @@ const germanQuizC1 = [
     id: 4,
     question:
       "Die Annahme, man könne das Problem kurzfristig lösen, hat sich als _____ erwiesen.",
-    options: ["trügerisch", "täuschend", "irreführend gewesen"],
-    correctAnswer: 0,
+    options: [
+      "irreführend gewesen",
+      "trügerisch",
+      "getäuscht",
+    ],
+    correctAnswer: 1,
     level: "C1",
   },
   {
@@ -45,15 +53,19 @@ const germanQuizC1 = [
     question:
       "Die Frage ist weniger, ob wir handeln sollten, _____ vielmehr, wie wir es tun.",
     options: ["als", "sondern", "jedoch"],
-    correctAnswer: 1,
+    correctAnswer: 0,
     level: "C1",
   },
   {
     id: 7,
     question:
       "Angesichts der vorliegenden Daten erscheint eine Revision der Strategie _____.",
-    options: ["unumgänglich", "unabdingbar gewesen", "unmöglich"],
-    correctAnswer: 0,
+    options: [
+      "umgänglich",
+      "unumgänglich",
+      "unabdingbar gewesen",
+    ],
+    correctAnswer: 1,
     level: "C1",
   },
   {
@@ -92,7 +104,11 @@ const germanQuizC1 = [
     id: 12,
     question:
       "Er sah sich außerstande, die Verantwortung für die Entscheidung _____ zu übernehmen.",
-    options: ["vollumfänglich", "vollständig", "völlig"],
+    options: [
+      "vollumfänglich",
+      "vollständige",
+      "völlige",
+    ],
     correctAnswer: 0,
     level: "C1",
   },
@@ -148,16 +164,24 @@ const germanQuizC1 = [
     id: 19,
     question:
       "Die Diskussion nahm eine Wendung, die in dieser Form kaum _____ war.",
-    options: ["absehbar", "vorhergesehen", "voraussagen"],
-    correctAnswer: 0,
+    options: [
+      "voraussagen",
+      "absehbar",
+      "vorhersehen",
+    ],
+    correctAnswer: 1,
     level: "C1",
   },
   {
     id: 20,
     question:
       "Die Argumente wurden so vorgetragen, dass sie den Eindruck von Objektivität _____.",
-    options: ["vermittelten", "vermitteln", "vermittelt"],
-    correctAnswer: 0,
+    options: [
+      "vermittelnd",
+      "vermittelt",
+      "vermittelten",
+    ],
+    correctAnswer: 2,
     level: "C1",
   },
   {

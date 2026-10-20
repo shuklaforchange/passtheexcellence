@@ -62,7 +62,7 @@ const germanQuizB1 = [
     question:
       "Dass sein Sohn viel am Computer sitzt, (...) findet (...) Martin Huber gut.",
     options: ["----, ----", "es, ----", "----, es"],
-    correctAnswer: 2,
+    correctAnswer: 0,
     level: "B1",
   },
   {
@@ -100,14 +100,18 @@ const germanQuizB1 = [
     question:
       "Ich habe meiner Mutter jeden Tag zugeschaut, (...) sie sich im Bad schminkte.",
     options: ["als", "wenn", "wann"],
-    correctAnswer: 0,
+    correctAnswer: 1,
     level: "B1",
   },
   {
     id: 14,
     question: "Ich war sehr stolz, als wir auf dem Berggipfel (...).",
-    options: ["angekommen waren", "ankamen", "angekommen sind"],
-    correctAnswer: 1,
+    options: [
+      "ankommen",
+      "ankommen werden",
+      "ankamen",
+    ],
+    correctAnswer: 2,
     level: "B1",
   },
   {
@@ -143,8 +147,12 @@ const germanQuizB1 = [
   },
   {
     id: 18,
-    question: "Welche Eigenschaft passt zu der Beschreibung?",
-    options: ["zuverlässlich", "unkompliziert", "bescheiden"],
+    question: "Welche Eigenschaft passt zu der Beschreibung: „Auf sie kann man sich immer verlassen.“?",
+    options: [
+      "zuverlässig",
+      "unkompliziert",
+      "bescheiden",
+    ],
     correctAnswer: 0,
     level: "B1",
   },
@@ -169,8 +177,12 @@ const germanQuizB1 = [
   {
     id: 21,
     question: "Wir frühstückten an einem (...) Tisch.",
-    options: ["bedeckten", "deckenen", "Gedeckten"],
-    correctAnswer: 2,
+    options: [
+      "gedeckten",
+      "gedeckt",
+      "deckenen",
+    ],
+    correctAnswer: 0,
     level: "B1",
   },
   {

@@ -192,11 +192,16 @@ const practiceQuiz2 = [
   {
     id: 41,
 
-    question: "Gestern _____ sie im Schwimmbad.",
+    question: "Gestern _____ die Kinder im Schwimmbad.",
 
-    options: ["blieb", "bleib", "ist geblieben", "blieben"],
+    options: [
+      "ist geblieben",
+      "blieben",
+      "blieb",
+      "bleib",
+    ],
 
-    correctAnswer: 3,
+    correctAnswer: 1,
 
     level: "A2",
   },
@@ -237,13 +242,13 @@ const practiceQuiz2 = [
     question: "German macht Überstunden, _____ .",
 
     options: [
+      "damit er seiner Frau einen Brillantring kaufen kann.",
       "für seine Frau einen Brillantring kaufen.",
       "um seiner Frau einen Brillantring zu kaufen können.",
-      "damit er seiner Frau einen Brillantring kaufen kann.",
-      "damit er seiner Frau einen Brillantring kauft.",
+      "damit seiner Frau einen Brillantring kaufen kann.",
     ],
 
-    correctAnswer: 2,
+    correctAnswer: 0,
 
     level: "B2",
   },

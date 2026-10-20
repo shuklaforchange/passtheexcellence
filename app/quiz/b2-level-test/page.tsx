@@ -40,7 +40,7 @@ const germanQuizB2 = [
     id: 5,
     question: "Er war nicht bereit, die Verantwortung _____ zu übernehmen.",
     options: ["dafür", "dazu", "darüber"],
-    correctAnswer: 1,
+    correctAnswer: 0,
     level: "B2",
   },
   {
@@ -54,8 +54,12 @@ const germanQuizB2 = [
   {
     id: 7,
     question: "Je länger man wartet, _____ schwieriger wird die Situation.",
-    options: ["desto", "umso", "je"],
-    correctAnswer: 0,
+    options: [
+      "je",
+      "desto",
+      "als",
+    ],
+    correctAnswer: 1,
     level: "B2",
   },
   {
@@ -93,7 +97,11 @@ const germanQuizB2 = [
     id: 12,
     question:
       "Die Präsentation hätte überzeugender sein können, _____ sie besser strukturiert gewesen wäre.",
-    options: ["wenn", "falls", "ob"],
+    options: [
+      "wenn",
+      "damit",
+      "ob",
+    ],
     correctAnswer: 0,
     level: "B2",
   },
@@ -109,8 +117,12 @@ const germanQuizB2 = [
     id: 14,
     question:
       "Die Zahl der Arbeitslosen ist im Vergleich _____ dem Vorjahr gestiegen.",
-    options: ["zu", "mit", "bei"],
-    correctAnswer: 0,
+    options: [
+      "für",
+      "bei",
+      "zu",
+    ],
+    correctAnswer: 2,
     level: "B2",
   },
   {
@@ -131,16 +143,24 @@ const germanQuizB2 = [
   },
   {
     id: 17,
-    question: "Das ist eine Entscheidung, die gut _____ überlegt sein sollte.",
-    options: ["durch", "aus", "ein"],
-    correctAnswer: 0,
+    question: "Das ist eine Entscheidung, die gut _____ sein sollte.",
+    options: [
+      "überlegen",
+      "überlegend",
+      "überlegt",
+    ],
+    correctAnswer: 2,
     level: "B2",
   },
   {
     id: 18,
     question:
       "Er konnte sich nicht erinnern, _____ er den Termin verschoben hatte.",
-    options: ["warum", "dass", "ob"],
+    options: [
+      "warum",
+      "weil",
+      "damit",
+    ],
     correctAnswer: 0,
     level: "B2",
   },

@@ -102,7 +102,12 @@ const practiceQuiz1 = [
 
     question: "Ich gebe _____ Frau _____ Tasche.",
 
-    options: ["der / ihre", "der / seine", "die / sein", "die / ihre"],
+    options: [
+      "der / ihre",
+      "den / ihre",
+      "die / sein",
+      "die / ihre",
+    ],
 
     correctAnswer: 0,
 
@@ -155,9 +160,14 @@ const practiceQuiz1 = [
 
     question: "Wie gefällt dir _____ Pullover?",
 
-    options: ["meine neue", "meinen neuen", "mein neuer", "mein neuen"],
+    options: [
+      "mein neuer",
+      "meine neue",
+      "meinen neuen",
+      "mein neuen",
+    ],
 
-    correctAnswer: 1,
+    correctAnswer: 0,
 
     level: "B1",
   },
@@ -194,16 +204,16 @@ const practiceQuiz1 = [
   {
     id: 15,
 
-    question: "Bitte nehmen Sie ihren Fotoapparat weg! _____!",
+    question: "Wir _____ seit drei Jahren in Kathmandu.",
 
     options: [
-      "Es darf hier nicht fotografiert werden",
-      "Hier wird nicht fotografieren dürfen",
-      "Hier werden nicht fotografiert",
-      "Fotografieren darf hier nicht",
+      "gewohnt",
+      "wohnt",
+      "wohnst",
+      "wohnen",
     ],
 
-    correctAnswer: 0,
+    correctAnswer: 3,
 
     level: "B2",
   },

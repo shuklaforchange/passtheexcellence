@@ -53,11 +53,11 @@ const germanQuizA2 = [
     id: 6,
     question: "Die Kinder (...) von der Mutter (...).",
     options: [
-      "wurden, wecken",
       "werden, geweckt",
-      "würden, geweckt",
+      "wurden, wecken",
+      "werden, wecken",
     ],
-    correctAnswer: 1,
+    correctAnswer: 0,
     level: "A2",
   },
   {
@@ -176,15 +176,23 @@ const germanQuizA2 = [
     id: 19,
     question:
       "Kennst du meinen Freund Peter, mit (...) ich im Urlaub war.",
-    options: ["welchem", "damit", "dem"],
-    correctAnswer: 2,
+    options: [
+      "damit",
+      "dem",
+      "der",
+    ],
+    correctAnswer: 1,
     level: "A2",
   },
   {
     id: 20,
     question:
       "Das Restaurant ist immer voll. Wir müssen einen Tisch (...) lassen.",
-    options: ["beantragen", "bestellen", "reservieren"],
+    options: [
+      "beantragen",
+      "verlangen",
+      "reservieren",
+    ],
     correctAnswer: 2,
     level: "A2",
   },

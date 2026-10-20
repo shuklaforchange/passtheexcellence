@@ -95,8 +95,13 @@ const practiceQuiz4 = [
   {
     id: 86,
     question: "Ich freue mich _____ deinen Besuch.",
-    options: ["auf", "über", "für", "mit"],
-    correctAnswer: 0,
+    options: [
+      "für",
+      "mit",
+      "auf",
+      "an",
+    ],
+    correctAnswer: 2,
     level: "A1",
   },
   {
@@ -135,8 +140,13 @@ const practiceQuiz4 = [
   {
     id: 91,
     question: "Ich habe keine Lust, _____ auszugehen.",
-    options: ["heute", "jetzt", "dann", "noch"],
-    correctAnswer: 0,
+    options: [
+      "gestern",
+      "letzte Woche",
+      "vorgestern",
+      "heute",
+    ],
+    correctAnswer: 3,
     level: "A1",
   },
   {
@@ -156,8 +166,13 @@ const practiceQuiz4 = [
   {
     id: 94,
     question: "Sie hat das Essen _____ vorbereitet.",
-    options: ["selbst", "selber", "eigen", "eigenen"],
-    correctAnswer: 0,
+    options: [
+      "eigenen",
+      "selbstes",
+      "selbst",
+      "eigen",
+    ],
+    correctAnswer: 2,
     level: "A1",
   },
   {
@@ -184,8 +199,13 @@ const practiceQuiz4 = [
   {
     id: 98,
     question: "Ich habe das Auto _____ repariert.",
-    options: ["selbst", "selber", "eigen", "eigenen"],
-    correctAnswer: 0,
+    options: [
+      "eigenen",
+      "selbstes",
+      "selbst",
+      "eigen",
+    ],
+    correctAnswer: 2,
     level: "A1",
   },
   {
