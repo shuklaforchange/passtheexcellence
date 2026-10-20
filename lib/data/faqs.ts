@@ -7,6 +7,24 @@ export type FaqItem = {
 /** Questions shown in the homepage FAQ accordion (also fed to FAQPage JSON-LD). */
 export const HOME_FAQS: readonly FaqItem[] = [
   {
+    no: 11,
+    question: "Where can I learn German online in Nepal?",
+    answer:
+      "PASS The Excellence teaches German online from A1 to B2 for students anywhere in Nepal and abroad. Classes are live, explained in Nepali and recorded, and you can join a free demo class before you enroll.",
+  },
+  {
+    no: 12,
+    question: "Can I learn German in Nepali?",
+    answer:
+      "Yes. At PASS The Excellence, German grammar is explained in Nepali, with German used for examples and practice, so beginners understand topics like der, die, das and the cases instead of memorising them.",
+  },
+  {
+    no: 13,
+    question: "Is there a free German level test I can take online?",
+    answer:
+      "Yes. PASS The Excellence has free, timed German level tests from A1 to C2 with instant scores and no sign-up, on the Level Tests page of the website.",
+  },
+  {
     no: 1,
     question: "When will the new batch start?",
     answer:

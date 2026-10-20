@@ -1,5 +1,6 @@
 import Community from "@/components/home/Community";
 import CourseCards from "@/components/home/Courses";
+import KeyFacts from "@/components/home/KeyFacts";
 import Landing from "@/components/home/Landing";
 import ResultCard from "@/components/home/ResultCard";
 import StatsSection from "@/components/home/Stats";
@@ -27,6 +28,7 @@ export default function Home() {
         <Landing />
         <CourseCards />
         <StatsSection />
+        <KeyFacts />
         <Community />
         <Testimonials />
 
