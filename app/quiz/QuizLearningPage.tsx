@@ -3,7 +3,12 @@ import Link from "next/link";
 import GermanQuiz from "@/components/shared/Quiz";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import JsonLd from "@/components/shared/JsonLd";
+import { QUIZ_GUIDES } from "@/lib/data/quiz-guides";
+import { QUIZZES } from "@/lib/data/quizzes";
 import { faqJsonLd, quizJsonLd } from "@/lib/seo/json-ld";
+
+/** Minutes allowed per quiz; shared by the header facts and the timer. */
+const TIME_LIMIT_MINUTES = 30;
 
 type Question = {
   id: number;
@@ -80,6 +85,17 @@ export function QuizLearningPage({
       : []),
   ];
 
+  const slug = path?.replace("/quiz/", "");
+  const guide = slug ? QUIZ_GUIDES[slug] : undefined;
+  const quizIndex = QUIZZES.findIndex((quiz) => quiz.slug === slug);
+  const quiz = QUIZZES[quizIndex];
+  // The next test of the same kind (A1 -> A2, Practice Set 1 -> 2), if any.
+  const nextQuiz = quiz
+    ? QUIZZES.slice(quizIndex + 1).find((entry) => entry.kind === quiz.kind)
+    : undefined;
+  const strongScore = Math.ceil(questions.length * 0.75);
+  const midScore = Math.ceil(questions.length * 0.5);
+
   const trail = path
     ? [
         { name: "Home", path: "/" },
@@ -115,7 +131,7 @@ export function QuizLearningPage({
           </p>
           <p>
             <span className="block font-semibold text-stone-950 dark:text-white">
-              30 minutes
+              {TIME_LIMIT_MINUTES} minutes
             </span>
             Practical exam rhythm
           </p>
@@ -128,8 +144,106 @@ export function QuizLearningPage({
         </div>
 
         <div className="mt-8">
-          <GermanQuiz questions={questions} quizTitle={quizTitle} timeLimit={30} />
+          <GermanQuiz questions={questions} quizTitle={quizTitle} timeLimit={TIME_LIMIT_MINUTES} />
         </div>
+
+        {guide && quiz ? (
+          <article className="quiz-reading-flow mx-auto mt-16 max-w-3xl">
+            <section className="border-t border-stone-200 pt-10 dark:border-slate-800">
+              <h2 className="text-3xl font-semibold tracking-tight text-stone-950 dark:text-white">
+                What This Test Covers
+              </h2>
+              <p className="mt-4 text-[1.03rem] leading-8 text-stone-700 dark:text-slate-300">
+                The {quizTitle} has {questions.length} multiple-choice questions
+                and a {TIME_LIMIT_MINUTES}-minute time limit. It tests:
+              </p>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-stone-700 dark:text-slate-300">
+                {guide.covers.map((topic) => (
+                  <li key={topic}>{topic}</li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="border-t border-stone-200 pt-10 dark:border-slate-800">
+              <h2 className="text-3xl font-semibold tracking-tight text-stone-950 dark:text-white">
+                Sample Questions with Answers
+              </h2>
+              <p className="mt-4 text-[1.03rem] leading-8 text-stone-700 dark:text-slate-300">
+                These questions are taken from the test above, with the
+                grammar rule behind each answer.
+              </p>
+              <ol className="mt-6 space-y-8">
+                {guide.samples.map((sample) => {
+                  const question = questions.find((q) => q.id === sample.id);
+                  if (!question) return null;
+                  return (
+                    <li key={sample.id}>
+                      <h3 className="text-lg font-semibold text-stone-950 dark:text-white">
+                        {question.question}
+                      </h3>
+                      <p className="mt-2 text-sm text-stone-500 dark:text-slate-400">
+                        Options: {question.options.join(" · ")}
+                      </p>
+                      <p className="mt-2 font-semibold text-stone-950 dark:text-white">
+                        Answer: {question.options[question.correctAnswer]}
+                      </p>
+                      <p className="mt-1 leading-8 text-stone-700 dark:text-slate-300">
+                        {sample.explanation}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+
+            <section className="border-t border-stone-200 pt-10 dark:border-slate-800">
+              <h2 className="text-3xl font-semibold tracking-tight text-stone-950 dark:text-white">
+                What Your Score Means
+              </h2>
+              <ul className="mt-4 space-y-4 text-[1.03rem] leading-8 text-stone-700 dark:text-slate-300">
+                <li>
+                  <strong className="text-stone-950 dark:text-white">
+                    {strongScore} or more correct:
+                  </strong>{" "}
+                  a solid hold on this material. Review the questions you
+                  missed, then move on
+                  {nextQuiz ? (
+                    <>
+                      {" "}to the{" "}
+                      <Link href={`/quiz/${nextQuiz.slug}`} className="font-semibold text-brand hover:underline">
+                        {nextQuiz.title}
+                      </Link>
+                    </>
+                  ) : null}
+                  .
+                </li>
+                <li>
+                  <strong className="text-stone-950 dark:text-white">
+                    {midScore} to {strongScore - 1} correct:
+                  </strong>{" "}
+                  the basics are there but some topics are weak. Group your
+                  wrong answers by topic and revise those before retaking the
+                  test.
+                </li>
+                <li>
+                  <strong className="text-stone-950 dark:text-white">
+                    Fewer than {midScore} correct:
+                  </strong>{" "}
+                  treat the result as a placement signal and work through the
+                  level step by step, for example in our{" "}
+                  <Link href={quiz.nextCourse.href} className="font-semibold text-brand hover:underline">
+                    {quiz.nextCourse.label}
+                  </Link>{" "}
+                  or with the free{" "}
+                  <Link href="/study" className="font-semibold text-brand hover:underline">
+                    German study roadmap
+                  </Link>
+                  .
+                </li>
+              </ul>
+            </section>
+          </article>
+        ) : null}
 
         <article className="quiz-reading-flow mx-auto mt-16 max-w-3xl">
           {sections.map((section) => (
