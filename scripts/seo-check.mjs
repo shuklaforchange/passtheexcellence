@@ -13,6 +13,7 @@
  * - <title> 30-60 chars, meta description 120-155 chars, both unique
  * - canonical = own URL, og:url = canonical, og:image and twitter:image set
  * - every JSON-LD block parses and each type has its required fields
+ * - FAQPage questions and answers appear verbatim in the visible page
  * - no visible "Loading…" text or "0+" counters in the server HTML
  *
  * Flags print extra reports:
@@ -134,8 +135,26 @@ function validateNode(node, path, problems) {
   }
 }
 
+/** Normalises text for comparing JSON-LD strings with visible copy. */
+const normalise = (text) => text.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
+
+/** FAQPage questions and answers must match text a visitor can read. */
+function checkFaqMatchesPage(data, visibleText, problems) {
+  const nodes = Array.isArray(data) ? data : [data];
+  for (const node of nodes) {
+    if (!typesOf(node).includes("FAQPage")) continue;
+    for (const question of node.mainEntity ?? []) {
+      const name = normalise(question.name ?? "");
+      const answer = normalise(question.acceptedAnswer?.text ?? "");
+      if (name && !visibleText.includes(name)) problems.push(`FAQ question not visible on page: "${name.slice(0, 60)}"`);
+      if (answer && !visibleText.includes(answer)) problems.push(`FAQ answer not visible on page: "${answer.slice(0, 60)}"`);
+    }
+  }
+}
+
 function checkJsonLd(html) {
   const problems = [];
+  const visibleText = normalise(stripTags(visibleHtml(html).replace(/<!-- -->/g, "")));
   const types = [];
   const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
   for (const [index, block] of blocks.entries()) {
@@ -150,6 +169,7 @@ function checkJsonLd(html) {
       types.push(...typesOf(item));
     }
     validateNode(data, `ld[${index}]`, problems);
+    checkFaqMatchesPage(data, visibleText, problems);
   }
   return { problems, types, count: blocks.length };
 }
