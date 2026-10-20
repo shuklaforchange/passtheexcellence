@@ -35,6 +35,9 @@ export const metadata: Metadata = {
   },
   description: SITE.description,
   applicationName: SITE.name,
+  verification: {
+    yandex: "a9a5970a72336ca0",
+  },
   alternates: {
     canonical: "/",
   },
