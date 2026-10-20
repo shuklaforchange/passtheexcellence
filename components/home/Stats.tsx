@@ -7,6 +7,12 @@ import { STATS } from "@/lib/data/stats";
 /**
  * Counts up to `value` once the element scrolls into view.
  *
+ * The final number is the initial state, so it is what the server renders:
+ * crawlers, link previews and no-JS visitors see "500+" rather than "0+".
+ * After hydration the counter drops to 0 only if it is still below the fold,
+ * then animates when scrolled into view - a visitor never sees the real number
+ * replaced by a zero.
+ *
  * Uses a raw IntersectionObserver and requestAnimationFrame rather than
  * Framer Motion's `useInView` plus a setInterval: this band is the only thing
  * that pulled Framer Motion into the homepage bundle, and rAF also keeps the
@@ -14,20 +20,21 @@ import { STATS } from "@/lib/data/stats";
  */
 function useCountUp(value: number, durationMs = 2000) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(value);
 
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
 
-    // Honour the OS reduced-motion setting: jump straight to the final number.
+    // Honour the OS reduced-motion setting: keep the final number.
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReducedMotion) {
-      setCount(value);
-      return;
-    }
+    const alreadyVisible =
+      element.getBoundingClientRect().top < window.innerHeight;
+    if (prefersReducedMotion || alreadyVisible) return;
+
+    setCount(0);
 
     let frame = 0;
     let start: number | null = null;
