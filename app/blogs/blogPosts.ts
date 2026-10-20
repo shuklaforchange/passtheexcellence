@@ -7,6 +7,11 @@ export type BlogPostItem = {
   publishedAt: string;
   /** Last meaningful content edit (YYYY-MM-DD). Omit if never revised. */
   updatedAt?: string;
+  /**
+   * Topic tags. Posts sharing the most tags are shown as "Related articles"
+   * (see RelatedArticles in BlogArticle.tsx).
+   */
+  tags: string[];
 };
 
 export const blogPosts: BlogPostItem[] = [
@@ -18,6 +23,7 @@ export const blogPosts: BlogPostItem[] = [
     category: "German Exams",
     readTime: "12 min",
     publishedAt: "2026-09-13",
+    tags: ["exams", "nepal", "germany-pathway"],
   },
   {
     slug: "how-to-choose-german-language-institute-nepal",
@@ -27,6 +33,7 @@ export const blogPosts: BlogPostItem[] = [
     category: "Choosing a Course",
     readTime: "12 min",
     publishedAt: "2026-09-13",
+    tags: ["choosing-a-class", "nepal"],
   },
   {
     slug: "german-language-classes-in-kathmandu",
@@ -36,6 +43,7 @@ export const blogPosts: BlogPostItem[] = [
     category: "Learning German",
     readTime: "11 min",
     publishedAt: "2026-09-13",
+    tags: ["choosing-a-class", "nepal", "kathmandu"],
   },
   {
     slug: "ausbildung-in-germany-from-nepal",
@@ -45,6 +53,7 @@ export const blogPosts: BlogPostItem[] = [
     category: "Germany Pathway",
     readTime: "14 min",
     publishedAt: "2026-09-13",
+    tags: ["germany-pathway", "b1"],
   },
   {
     slug: "how-long-does-it-take-to-learn-german",
@@ -54,6 +63,7 @@ export const blogPosts: BlogPostItem[] = [
     category: "Learning German",
     readTime: "9 min",
     publishedAt: "2026-09-13",
+    tags: ["levels", "study-plan", "a1", "b1"],
   },
   {
     slug: "der-die-das-german-articles",
@@ -63,6 +73,7 @@ export const blogPosts: BlogPostItem[] = [
     category: "German Grammar",
     readTime: "9 min",
     publishedAt: "2026-09-13",
+    tags: ["grammar", "a1"],
   },
   {
     slug: "akkusativ-vs-dativ-german-cases",
@@ -72,6 +83,7 @@ export const blogPosts: BlogPostItem[] = [
     category: "German Grammar",
     readTime: "11 min",
     publishedAt: "2026-09-13",
+    tags: ["grammar", "a2"],
   },
   {
     slug: "german-word-order-explained",
@@ -81,6 +93,7 @@ export const blogPosts: BlogPostItem[] = [
     category: "German Grammar",
     readTime: "10 min",
     publishedAt: "2026-09-13",
+    tags: ["grammar", "a1", "a2"],
   },
   {
     slug: "learn-german-in-nepali",
@@ -91,6 +104,7 @@ export const blogPosts: BlogPostItem[] = [
     category: "Learn German",
     readTime: "10 min",
     publishedAt: "2026-07-26",
+    tags: ["beginners", "levels", "study-plan", "a1"],
   },
   {
     slug: "a1-german-language-class-in-nepal",
@@ -102,6 +116,7 @@ export const blogPosts: BlogPostItem[] = [
     readTime: "8 min",
     publishedAt: "2026-04-15",
     updatedAt: "2026-07-26",
+    tags: ["beginners", "a1", "exams", "choosing-a-class"],
   },
   {
     slug: "why-are-so-many-nepali-students-learning-german-right-now",
@@ -112,6 +127,7 @@ export const blogPosts: BlogPostItem[] = [
     readTime: "6 to 8 min",
     publishedAt: "2026-04-15",
     updatedAt: "2026-07-26",
+    tags: ["germany-pathway", "nepal"],
   },
   {
     slug: "german-language-class-in-nepal",
@@ -123,6 +139,7 @@ export const blogPosts: BlogPostItem[] = [
     readTime: "6 min",
     publishedAt: "2026-04-15",
     updatedAt: "2026-07-26",
+    tags: ["choosing-a-class", "nepal", "beginners"],
   },
   {
     slug: "online-german-language-class-in-nepal",
@@ -133,5 +150,6 @@ export const blogPosts: BlogPostItem[] = [
     readTime: "5 min",
     publishedAt: "2026-04-15",
     updatedAt: "2026-07-26",
+    tags: ["choosing-a-class", "online", "levels"],
   },
 ];

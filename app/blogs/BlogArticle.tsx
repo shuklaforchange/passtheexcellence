@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { articleGraph, displayDate, postDates } from "./articleMeta";
+import { blogPosts } from "./blogPosts";
 import type { ArticleConfig } from "./articleMeta";
 
 type BlogArticleProps = {
@@ -67,8 +68,68 @@ export function BlogArticle({ config, children }: BlogArticleProps) {
         </header>
 
         <div className="blog-reading-flow mt-10">{children}</div>
+
+        <RelatedArticles slug={config.slug} />
       </article>
     </main>
+  );
+}
+
+/**
+ * Three posts sharing the most tags with this one (newest first on ties).
+ * Gives every article contextual links to its neighbours, so no post depends
+ * on the /blogs index alone to be found.
+ */
+function RelatedArticles({ slug }: { slug: string }) {
+  const current = blogPosts.find((post) => post.slug === slug);
+  if (!current) return null;
+
+  const related = blogPosts
+    .filter((post) => post.slug !== slug)
+    .map((post) => ({
+      post,
+      shared: post.tags.filter((tag) => current.tags.includes(tag)).length,
+    }))
+    .filter(({ shared }) => shared > 0)
+    .sort(
+      (a, b) =>
+        b.shared - a.shared ||
+        b.post.publishedAt.localeCompare(a.post.publishedAt)
+    )
+    .slice(0, 3)
+    .map(({ post }) => post);
+
+  if (!related.length) return null;
+
+  return (
+    <nav
+      aria-labelledby="related-articles"
+      className="mt-14 border-t border-stone-200 pt-10 dark:border-slate-800"
+    >
+      <h2
+        id="related-articles"
+        className="text-3xl font-semibold tracking-tight text-stone-950 dark:text-white"
+      >
+        Related articles
+      </h2>
+      <ul className="mt-6 grid gap-5 sm:grid-cols-3">
+        {related.map((post) => (
+          <li key={post.slug}>
+            <Link
+              href={`/blogs/${post.slug}`}
+              className="group block border-t border-stone-200 pt-4 transition-colors hover:border-brand dark:border-slate-800"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">
+                {post.category}
+              </p>
+              <p className="mt-2 font-semibold leading-snug text-stone-950 group-hover:text-brand dark:text-white">
+                {post.title}
+              </p>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 
