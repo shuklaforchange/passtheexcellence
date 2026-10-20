@@ -15,6 +15,7 @@ const config: ArticleConfig = {
     "A practical breakdown of why German is becoming one of the smartest choices for students in Nepal looking for education, career growth, and long-term opportunity in Europe.",
   category: "Germany Guide for Nepali Students",
   readTime: "6 to 8 min read",
+  author: "Purushottam Shukla",
 };
 
 export const metadata = articleMetadata(config);

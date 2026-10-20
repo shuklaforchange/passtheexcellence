@@ -74,6 +74,7 @@ const config: ArticleConfig = {
     "A clear beginner-friendly guide for Nepali learners who want to understand German levels, course options, exam preparation, career benefits, and how to start with confidence.",
   category: "Learn German in Nepali",
   readTime: "10 min read",
+  author: "Purushottam Shukla",
   faqs,
 };
 

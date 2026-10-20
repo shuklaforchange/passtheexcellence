@@ -22,6 +22,7 @@ const config: ArticleConfig = {
     "You cannot sit a German exam at a private institute. Here is who actually administers them in Nepal, how registration works, and what each level tests.",
   category: "German Exams",
   readTime: "12 min read",
+  author: "Purushottam Shukla",
   about: [
     {
       name: "Goethe-Institut",

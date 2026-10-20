@@ -22,6 +22,7 @@ const config: ArticleConfig = {
     "Most German institutes cluster in a few Kathmandu neighbourhoods. Here is what that means for fees, commute time and class quality — and when travelling to class is not worth it.",
   category: "Learning German",
   readTime: "11 min read",
+  author: "Purushottam Shukla",
   about: [
     {
       name: "German language",

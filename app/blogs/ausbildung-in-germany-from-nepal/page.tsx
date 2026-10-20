@@ -22,6 +22,7 @@ const config: ArticleConfig = {
     "Ausbildung is paid vocational training in Germany, and it is the most realistic route there for many Nepali students. Everything below turns on one requirement: German at B1.",
   category: "Germany Pathway",
   readTime: "14 min read",
+  author: "Purushottam Shukla",
   about: [
     {
       name: "Vocational education in Germany",

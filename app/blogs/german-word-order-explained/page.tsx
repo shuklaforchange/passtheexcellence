@@ -22,6 +22,7 @@ const config: ArticleConfig = {
     "Nepali puts the verb at the end. English puts it second. German does both, depending on the clause — and that is exactly why it feels confusing. Here is the underlying system.",
   category: "German Grammar",
   readTime: "10 min read",
+  author: "Purushottam Shukla",
   about: [
     {
       name: "German language",

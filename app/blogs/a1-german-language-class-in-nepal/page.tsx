@@ -70,6 +70,7 @@ const config: ArticleConfig = {
     "A practical guide for absolute beginners in Nepal who want to start German for Ausbildung, dependent visa, study preparation, or a long-term plan in Germany.",
   category: "A1 German Guide",
   readTime: "8 min read",
+  author: "Purushottam Shukla",
   faqs,
 };
 

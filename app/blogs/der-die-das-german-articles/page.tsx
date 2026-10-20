@@ -22,6 +22,7 @@ const config: ArticleConfig = {
     "Nepali has no grammatical gender, so der, die and das feel arbitrary. They are not — roughly four out of five nouns follow a predictable pattern. Here is the pattern, and how to drill it.",
   category: "German Grammar",
   readTime: "9 min read",
+  author: "Purushottam Shukla",
   about: [
     {
       name: "German language",

@@ -22,6 +22,7 @@ const config: ArticleConfig = {
     "Every institute quotes a course length. Almost none quote the self-study hours that go with it. Here is the honest arithmetic, and what actually makes the difference.",
   category: "Learning German",
   readTime: "9 min read",
+  author: "Purushottam Shukla",
   about: [
     {
       name: "German language",

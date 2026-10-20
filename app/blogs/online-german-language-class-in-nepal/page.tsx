@@ -51,6 +51,7 @@ const config: ArticleConfig = {
     "A practical guide for Nepali learners exploring online German education, including levels, costs, syllabus quality, institute comparison, and study strategy.",
   category: "Online German Classes",
   readTime: "12 min read",
+  author: "Purushottam Shukla",
   faqs,
 };
 

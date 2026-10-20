@@ -22,6 +22,7 @@ const config: ArticleConfig = {
     "Most learners stall at A2 because of these two cases. The rule is simpler than the textbooks make it look — once you learn to ask the right question about the sentence.",
   category: "German Grammar",
   readTime: "11 min read",
+  author: "Purushottam Shukla",
   about: [
     {
       name: "German language",

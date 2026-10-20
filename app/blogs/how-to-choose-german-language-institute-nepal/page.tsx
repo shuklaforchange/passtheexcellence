@@ -22,6 +22,7 @@ const config: ArticleConfig = {
     "Everyone claims to be the best. Nobody publishes the numbers that would prove it. These are the questions to ask instead — including the ones to ask us.",
   category: "Choosing a Course",
   readTime: "12 min read",
+  author: "Purushottam Shukla",
   about: [
     {
       name: "German language",
