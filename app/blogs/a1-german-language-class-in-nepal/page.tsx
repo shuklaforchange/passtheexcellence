@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import {
   BlogArticle,
   BlogCta,
@@ -78,13 +80,13 @@ export default function A1GermanLanguageClassInNepalPage() {
     <BlogArticle config={config}>
       <Lead>
         A1 is the first serious milestone for German learners. It builds the
-        language foundation you need before moving toward A2, B1, Ausbildung,
+        language foundation you need before moving toward A2, B1, <Link href="/blogs/ausbildung-in-germany-from-nepal">Ausbildung</Link>,
         study preparation, or dependent visa requirements.
       </Lead>
 
       <Callout title="Quick answer">
         <p>
-          An A1 German language course in Nepal teaches basic vocabulary,
+          An <Link href="/courses/a1-german-course">A1 German language course in Nepal</Link> teaches basic vocabulary,
           grammar, pronunciation, and everyday conversation using the CEFR
           framework. Most courses run for 6 to 8 weeks, cover 120 to 200
           teaching units, and prepare learners for the Goethe-Zertifikat A1
@@ -104,6 +106,10 @@ export default function A1GermanLanguageClassInNepalPage() {
           <li>Read and write short everyday sentences.</li>
           <li>Use essential vocabulary for daily situations.</li>
         </ul>
+        <p>
+          To see how much of this you already know, take the free{" "}
+          <Link href="/quiz/a1-level-test">A1 German level test</Link>.
+        </p>
       </Section>
 
       <Section title="Why Nepalis Are Learning German A1 Right Now">
@@ -143,7 +149,7 @@ export default function A1GermanLanguageClassInNepalPage() {
           <li>German alphabet and pronunciation rules</li>
           <li>Personal pronouns and basic sentence structure</li>
           <li>Present tense verb conjugation</li>
-          <li>Articles and noun genders: der, die, das</li>
+          <li>Articles and noun genders: <Link href="/blogs/der-die-das-german-articles">der, die, das</Link></li>
           <li>Numbers, dates, and time expressions</li>
           <li>Everyday vocabulary for greetings, family, food, shopping, and directions</li>
           <li>Simple question formation and short conversations</li>
@@ -154,8 +160,8 @@ export default function A1GermanLanguageClassInNepalPage() {
         <p>
           After completing the course, students commonly prepare for the
           internationally recognized Goethe-Zertifikat A1, also known as Start
-          Deutsch 1. In Nepal, the exam is administered through Goethe-Zentrum
-          Kathmandu.
+          Deutsch 1. In Nepal, the exam is administered through{" "}
+          <Link href="/blogs/german-exam-in-nepal">Goethe-Zentrum Kathmandu</Link>.
         </p>
         <ul>
           <li>The exam checks reading, listening, writing, and speaking.</li>

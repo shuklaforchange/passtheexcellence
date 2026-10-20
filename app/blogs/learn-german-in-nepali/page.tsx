@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import {
   BlogArticle,
   BlogCta,
@@ -129,7 +131,7 @@ export default function LearnGermanInNepaliPage() {
             translation, education, and international business.
           </li>
           <li>
-            <strong>Global recognition:</strong> Recognized German certificates
+            <strong>Global recognition:</strong> <Link href="/blogs/german-exam-in-nepal">Recognized German certificates</Link>{" "}
             are accepted by many universities and employers internationally.
           </li>
           <li>
@@ -161,6 +163,10 @@ export default function LearnGermanInNepaliPage() {
           Languages, usually called CEFR. The levels move from A1 for beginners
           to C2 for near-native proficiency.
         </p>
+        <p>
+          Not sure where you stand? Take a free{" "}
+          <Link href="/quiz">German level test</Link> before choosing a course.
+        </p>
         <SimpleTable
           headers={["Level", "Stage", "What you learn"]}
           rows={levelRows}
@@ -173,6 +179,13 @@ export default function LearnGermanInNepaliPage() {
           practice, and consistency. Regular revision and conversation practice
           can significantly improve progress.
         </p>
+        <p>
+          For study-hour estimates per level, see{" "}
+          <Link href="/blogs/how-long-does-it-take-to-learn-german">
+            how long it really takes to learn German
+          </Link>
+          .
+        </p>
         <SimpleTable
           headers={["Level", "Typical learning time"]}
           rows={durationRows}
@@ -181,7 +194,8 @@ export default function LearnGermanInNepaliPage() {
 
       <Section title="What Will You Learn in an A1 German Course?">
         <p>
-          A1 is where most learners begin. The goal is to help beginners
+          A1 is where most learners begin; see the{" "}
+          <Link href="/courses/a1-german-course">A1 German course syllabus and fee</Link>. The goal is to help beginners
           communicate confidently in everyday situations.
         </p>
         <ul>
@@ -250,6 +264,13 @@ export default function LearnGermanInNepaliPage() {
           what learning resources are included. A professional institute should
           offer structure, guidance, and enough speaking practice.
         </p>
+        <p>
+          Our guide to{" "}
+          <Link href="/blogs/how-to-choose-german-language-institute-nepal">
+            choosing a German institute in Nepal
+          </Link>{" "}
+          lists the questions worth asking.
+        </p>
         <ul>
           <li>Experienced instructors</li>
           <li>Structured curriculum</li>
@@ -262,7 +283,7 @@ export default function LearnGermanInNepaliPage() {
 
       <Section title="Why Structured Learning Matters">
         <p>
-          Learning from a structured curriculum helps students build a strong
+          Learning from a <Link href="/study">structured curriculum</Link> helps students build a strong
           grammar foundation, develop speaking confidence, improve
           pronunciation, and prepare systematically for recognized examinations.
         </p>

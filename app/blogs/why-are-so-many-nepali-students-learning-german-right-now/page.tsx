@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { BlogArticle, BlogCta, Callout, Lead, Section } from "../BlogArticle";
 import { articleMetadata } from "../articleMeta";
 import type { ArticleConfig } from "../articleMeta";
@@ -79,14 +81,13 @@ export default function WhyNepaliStudentsLearnGermanPage() {
 
       <Section title="Ausbildung Is a Major Driver">
         <p>
-          Ausbildung, Germany&apos;s dual vocational model, is one of the biggest
+          Ausbildung, <Link href="/blogs/ausbildung-in-germany-from-nepal">Germany&apos;s dual vocational model</Link>, is one of the biggest
           reasons for rising demand. It combines classroom learning with
           practical company training and often includes monthly stipends.
         </p>
         <p>
           For many students, this pathway feels practical and financially
-          manageable. But entry and success are both highly dependent on solid
-          German communication skills.
+          manageable. But entry and success are both highly dependent on <Link href="/courses/b1-german-course">solid German communication skills</Link>.
         </p>
       </Section>
 
@@ -105,6 +106,13 @@ export default function WhyNepaliStudentsLearnGermanPage() {
           plan: affordable education, better employability, and a practical
           migration path. It is not just a language trend. It is a strategic
           decision.
+        </p>
+        <p>
+          If you are starting from zero, the{" "}
+          <Link href="/courses/a1-german-course">A1 German course</Link> is the
+          first step, and the free{" "}
+          <Link href="/quiz/a1-level-test">A1 level test</Link> shows where you
+          stand.
         </p>
       </Section>
 

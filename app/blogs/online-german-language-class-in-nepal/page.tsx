@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import {
   BlogArticle,
   BlogCta,
@@ -86,7 +88,7 @@ export default function OnlineGermanLanguageClassInNepalPage() {
         </p>
         <ul>
           <li>Tuition-friendly public university pathways in Germany</li>
-          <li>Ausbildung routes with monthly stipend potential</li>
+          <li><Link href="/blogs/ausbildung-in-germany-from-nepal">Ausbildung routes</Link> with monthly stipend potential</li>
           <li>Broader career access across German-speaking regions</li>
           <li>Growing Nepali learner ecosystem and peer support</li>
           <li>Clear exam milestones from A1 to B1 or B2</li>
@@ -98,6 +100,10 @@ export default function OnlineGermanLanguageClassInNepalPage() {
           CEFR levels define German progression from beginner to advanced. Most
           Nepali learners target A1 to B1 first, then B2 depending on university
           or profession requirements.
+        </p>
+        <p>
+          Fees, schedules and syllabi for each level are on our{" "}
+          <Link href="/courses">German courses in Nepal</Link> page.
         </p>
         <SimpleTable
           headers={["Level", "What it prepares you for"]}
@@ -116,6 +122,13 @@ export default function OnlineGermanLanguageClassInNepalPage() {
           outside Kathmandu. Quality now depends more on instructor, curriculum,
           and class design than location.
         </p>
+        <p>
+          If you live in Kathmandu and are weighing a classroom, see{" "}
+          <Link href="/blogs/german-language-classes-in-kathmandu">
+            German language classes in Kathmandu
+          </Link>
+          .
+        </p>
         <SimpleTable
           headers={["Factor", "Physical", "Online"]}
           rows={[
@@ -131,7 +144,7 @@ export default function OnlineGermanLanguageClassInNepalPage() {
         <ul>
           <li>CEFR-aligned progression from A1 onward</li>
           <li>Qualified instructors with teaching methodology</li>
-          <li>Exam preparation roadmap for Goethe, TELC, or OSD</li>
+          <li>Exam preparation roadmap for <Link href="/blogs/german-exam-in-nepal">Goethe, TELC, or OSD</Link></li>
           <li>Speaking practice integrated into every week</li>
           <li>Recorded sessions and doubt-clearing support</li>
           <li>Transparent fee model and clear deliverables</li>
@@ -213,8 +226,8 @@ export default function OnlineGermanLanguageClassInNepalPage() {
       <Section title="A Final Word">
         <p>
           Germany is increasingly achievable for Nepali students, but the bridge
-          remains language readiness. Start with the right level, practice
-          consistently, and follow a structured roadmap.
+          remains language readiness. <Link href="/quiz">Start with the right level</Link>, practice
+          consistently, and <Link href="/study">follow a structured roadmap</Link>.
         </p>
         <p>One clear step at a time leads to long-term outcomes. Viel Erfolg.</p>
       </Section>

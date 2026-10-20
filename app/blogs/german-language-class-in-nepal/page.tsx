@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { BlogArticle, BlogCta, Callout, Lead, Section } from "../BlogArticle";
 import { articleMetadata } from "../articleMeta";
 import type { ArticleConfig } from "../articleMeta";
@@ -39,7 +41,7 @@ export default function GermanLanguageClassInNepalPage() {
         <p>
           Germany has become one of the most practical destinations for Nepali
           students. Lower tuition costs at public universities, strong
-          employment demand, and pathways like Ausbildung have made Germany a
+          employment demand, and <Link href="/blogs/ausbildung-in-germany-from-nepal">pathways like Ausbildung</Link> have made Germany a
           serious option for long-term growth.
         </p>
         <p>
@@ -64,13 +66,13 @@ export default function GermanLanguageClassInNepalPage() {
 
       <Section title="How to Choose the Right German Class in Nepal">
         <p>
-          Before enrolling, do not evaluate an institute by price alone. Choose
+          Before enrolling, do not <Link href="/blogs/how-to-choose-german-language-institute-nepal">evaluate an institute by price alone</Link>. Choose
           based on teaching method and outcome quality.
         </p>
         <p>Look for these signals:</p>
         <ul>
           <li>Speaking-focused practice in every batch</li>
-          <li>Structured level progression from A1 to B2</li>
+          <li><Link href="/courses">Structured level progression from A1 to B2</Link></li>
           <li>Practical conversation and interview preparation</li>
           <li>Clear guidance for study in Germany and Ausbildung pathways</li>
         </ul>
@@ -83,7 +85,7 @@ export default function GermanLanguageClassInNepalPage() {
         </p>
         <p>
           At Pass The Excellence, students are trained with practical language
-          use, structured progression, and pathway-oriented guidance so they are
+          use, <Link href="/study">structured progression</Link>, and pathway-oriented guidance so they are
           prepared for actual decisions, not only certificates.
         </p>
       </Section>
