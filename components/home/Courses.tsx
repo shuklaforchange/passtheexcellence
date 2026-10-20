@@ -120,7 +120,7 @@ export default function CourseCards() {
                         <div className="w-6 h-6 rounded-full bg-brand/10 flex items-center justify-center text-brand">
                           <FiCheck size={14} />
                         </div>
-                        <span>Blended Learning</span>
+                        <span>Live online classes with recordings</span>
                       </div>
                     </div>
 

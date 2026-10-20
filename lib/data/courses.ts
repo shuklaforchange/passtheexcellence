@@ -56,7 +56,7 @@ export const COURSES: readonly Course[] = [
     title: "A1 Blended Intensive Course",
     shortTitle: "A1 Blended Intensive",
     description:
-      "Begin your German learning journey with our A1 Blended Intensive Course, designed for absolute beginners. This course combines online and in-person learning to provide a comprehensive introduction to the German language.",
+      "Begin your German learning journey with our A1 Blended Intensive Course, designed for absolute beginners. Classes are live and online, with recordings of every session, and give a comprehensive introduction to the German language.",
     courseDuration: "1.5 months",
     classDuration: "1 hours/day, 6 days/week",
     price: "रु 4000",
