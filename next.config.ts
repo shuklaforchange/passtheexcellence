@@ -1,13 +1,37 @@
 import type { NextConfig } from "next";
 
 /**
- * Security headers applied to every response.
+ * Content-Security-Policy, shipped in report-only mode: browsers log
+ * violations to the console but block nothing. Once a few weeks pass with no
+ * unexpected violations, rename the header to `Content-Security-Policy`.
  *
- * CSP is intentionally omitted here: the Google Maps embed and next/image both
- * need a carefully tuned policy, and shipping a wrong one silently breaks the
- * contact page. Add it deliberately, in report-only mode first.
+ * Allowed third parties, all found in the code:
+ * - YouTube: course demo modals (home, /courses, /about) embed youtube.com.
+ * - Google Maps JS API on /contact (components/shared/PTEMap.tsx), which
+ *   loads scripts, tiles and fonts from googleapis/gstatic/google domains.
+ * 'unsafe-inline' scripts are required by Next.js's inline bootstrap and by
+ * next-themes until nonces are introduced; 'unsafe-eval' is needed by Maps.
  */
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://maps.googleapis.com https://maps.gstatic.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.googleusercontent.com https://i.ytimg.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "connect-src 'self' https://*.googleapis.com https://*.gstatic.com https://*.google.com",
+  "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
+  "media-src 'self'",
+  // The certificate tool runs PDF.js with a same-origin worker.
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join("; ");
+
+/** Security headers applied to every response. */
 const securityHeaders = [
+  { key: "Content-Security-Policy-Report-Only", value: contentSecurityPolicy },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
