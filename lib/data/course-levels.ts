@@ -39,6 +39,8 @@ export type CourseLevel = {
   opensDoors: string;
   prerequisite: string;
   faqs: { question: string; answer: string }[];
+  /** Blog slugs most useful at this level, linked from the course page. */
+  relatedPosts: string[];
 };
 
 export const COURSE_LEVELS: readonly CourseLevel[] = [
@@ -106,6 +108,7 @@ export const COURSE_LEVELS: readonly CourseLevel[] = [
     opensDoors:
       "A1 alone is not enough for a German student or Ausbildung visa — those need B1 — but it is the required foundation for both, and A1 is accepted for some family-reunion visa categories. Verify the current requirement for your own visa type with the German mission before you plan around it.",
     prerequisite: "None. This course starts from the alphabet.",
+    relatedPosts: ["der-die-das-german-articles", "a1-german-language-class-in-nepal", "how-long-does-it-take-to-learn-german"],
     faqs: [
       {
         question: "How long does it take to complete A1 German?",
@@ -204,6 +207,7 @@ export const COURSE_LEVELS: readonly CourseLevel[] = [
       "A2 is a required step toward B1, and some German employers and vocational programmes treat A2 as a minimum screening level. For an Ausbildung or student visa you will still need B1. Confirm the requirement for your specific programme before planning around A2.",
     prerequisite:
       "Completion of A1, or a passing score on our free A1 level test.",
+    relatedPosts: ["akkusativ-vs-dativ-german-cases", "german-word-order-explained", "german-exam-in-nepal"],
     faqs: [
       {
         question: "How long is the A2 German course?",
@@ -298,6 +302,7 @@ export const COURSE_LEVELS: readonly CourseLevel[] = [
       "B1 from a recognised provider — Goethe-Institut, ÖSD or telc — is the standard German language requirement for an Ausbildung visa, and is widely required or expected for German student visa applications. Some fields, particularly nursing and customer-facing roles, prefer or require B2. Requirements vary by employer, by federal state and over time, so verify yours with the German mission in Nepal and with the specific employer or university before you apply.",
     prerequisite:
       "Completion of A2, or a passing score on our free A2 level test.",
+    relatedPosts: ["ausbildung-in-germany-from-nepal", "german-exam-in-nepal", "how-long-does-it-take-to-learn-german"],
     faqs: [
       {
         question: "Is B1 German enough for Ausbildung in Germany?",
@@ -407,6 +412,7 @@ export const COURSE_LEVELS: readonly CourseLevel[] = [
       "B2 from a recognised provider is commonly required for nursing and healthcare roles in Germany, is widely expected for German-taught university admission, and strengthens any Ausbildung application. Specific requirements vary by employer, university and federal state, and they change, so confirm yours with the institution concerned before planning around it.",
     prerequisite:
       "Completion of B1, or a passing score on our free B1 level test.",
+    relatedPosts: ["german-exam-in-nepal", "ausbildung-in-germany-from-nepal"],
     faqs: [
       {
         question: "Why do I need B2 instead of B1 for nursing in Germany?",

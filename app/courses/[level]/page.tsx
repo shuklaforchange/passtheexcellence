@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { blogPosts } from "@/app/blogs/blogPosts";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import JsonLd from "@/components/shared/JsonLd";
 import { COURSE_LEVELS, courseForLevel, getCourseLevel } from "@/lib/data/course-levels";
@@ -246,6 +247,24 @@ export default async function CourseLevelPage({ params }: PageProps) {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href={`/quiz/${level.code.toLowerCase()}-level-test`}
+                  className="text-brand underline underline-offset-4"
+                >
+                  Free {level.code} German level test
+                </Link>
+              </li>
+              {level.relatedPosts.map((slug) => {
+                const post = blogPosts.find((entry) => entry.slug === slug);
+                return post ? (
+                  <li key={slug}>
+                    <Link href={`/blogs/${slug}`} className="text-brand underline underline-offset-4">
+                      {post.title}
+                    </Link>
+                  </li>
+                ) : null;
+              })}
               <li>
                 <Link href="/study" className="text-brand underline underline-offset-4">
                   German study roadmap for A1 to B2
