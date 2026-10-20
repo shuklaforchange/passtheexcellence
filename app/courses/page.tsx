@@ -197,7 +197,9 @@ export default function Courses() {
           ))}
         </motion.div>
 
-        {/* Courses Grid */}
+        {/* Courses Grid. The hidden h2 gives the course-card h3s a parent in
+            the page outline without changing the design. */}
+        <h2 className="sr-only">German Courses, Fees and Schedules</h2>
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -371,12 +373,12 @@ export default function Courses() {
                 key={idx}
                 className="group p-6 rounded-2xl bg-white/40 dark:bg-white/5 border border-white/20 backdrop-blur-sm hover:bg-white/60 dark:hover:bg-white/10 transition-all duration-300"
               >
-                <h4 className="font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-3">
+                <h3 className="font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-3">
                   <span className="w-8 h-8 rounded-lg bg-brand/10 flex items-center justify-center text-brand font-bold text-sm">
                     Q
                   </span>
                   {faq.q}
-                </h4>
+                </h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm pl-11">
                   {faq.a}
                 </p>

@@ -166,7 +166,7 @@ export default function Navbar() {
         }`}
       >
         <div className="flex items-center justify-between border-b border-black/10 px-5 py-4 dark:border-white/15">
-          <h2 className="text-lg font-bold">Menu</h2>
+          <p className="text-lg font-bold">Menu</p>
           <button
             ref={closeButtonRef}
             type="button"

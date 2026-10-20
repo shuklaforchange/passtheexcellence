@@ -64,9 +64,9 @@ export default function Updates() {
           className="animate-in fade-in slide-in-from-top-2 absolute -right-5 z-[100] mt-4 w-[min(20rem,75vw)] origin-top-right overflow-hidden rounded-2xl border-2 border-zinc-100 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.15)] duration-200 dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
         >
           <div className="flex items-center justify-between border-b border-zinc-100 p-5 dark:border-zinc-800">
-            <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
+            <p className="text-lg font-bold text-zinc-900 dark:text-white">
               Latest Updates
-            </h2>
+            </p>
             <span className="rounded bg-green-100 px-2 py-1 text-[10px] font-black uppercase text-green-700 dark:bg-green-900/30 dark:text-green-400">
               {UPDATES.length} New
             </span>
@@ -85,9 +85,9 @@ export default function Updates() {
                 <p className="mb-1 text-[11px] font-bold uppercase tracking-widest text-green-600 dark:text-green-400">
                   {item.date}
                 </p>
-                <h3 className="mb-2 text-base font-bold leading-tight text-zinc-900 dark:text-zinc-100">
+                <p className="mb-2 text-base font-bold leading-tight text-zinc-900 dark:text-zinc-100">
                   {item.title}
-                </h3>
+                </p>
                 <p className="text-sm font-medium leading-relaxed text-zinc-600 dark:text-zinc-400">
                   {item.description}
                 </p>

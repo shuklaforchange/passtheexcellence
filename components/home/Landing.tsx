@@ -31,7 +31,12 @@ export default function Landing() {
               the 20-character brand line still fits its box on a single line at
               every width; it caps at 3rem, the previous md:text-5xl.
             */}
-            <h1 className="animate-fade-in-down group text-[clamp(1.25rem,7.5cqw,3rem)] font-extrabold leading-tight">
+            {/*
+              The big greeting is a styled paragraph, not the heading: the <h1>
+              below carries the page's primary keyword, which "Welcome to PASS
+              The Excellence!" did not.
+            */}
+            <p className="animate-fade-in-down group text-[clamp(1.25rem,7.5cqw,3rem)] font-extrabold leading-tight">
               <span className="mb-1 inline-block p-2">
                 Welcome to
                 <span className="inline-block origin-[75%_75%] animate-on-parent-hover hover:animate-wave">
@@ -49,11 +54,11 @@ export default function Landing() {
                   PASS The Excellence!
                 </span>
               </span>
-            </h1>
+            </p>
 
-            <h2 className="animate-fade-in-down mt-3 p-2 text-lg font-bold md:max-w-2xl md:text-2xl">
-              Nepal&apos;s Leading Online German Language Institute
-            </h2>
+            <h1 className="animate-fade-in-down mt-3 p-2 text-lg font-bold md:max-w-2xl md:text-2xl">
+              Online German Language Classes in Nepal — Learn A1 to B2 in Nepali
+            </h1>
 
             <p className="animate-fade-in-down mx-auto max-w-xl p-2 text-sm font-semibold leading-relaxed md:mx-0 md:text-lg">
               Join us and be the part of Nepal&apos;s most interactive,

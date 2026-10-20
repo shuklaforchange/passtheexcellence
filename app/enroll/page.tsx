@@ -381,9 +381,9 @@ export default function Enroll() {
                     </div>
                   </div>
 
-                  <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                  <p className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
                     {selectedCourse.title}
-                  </h3>
+                  </p>
                   <div className="flex items-baseline gap-1 mb-8">
                     <span
                       className={`text-4xl font-extrabold bg-linear-to-r ${selectedCourse.color} bg-clip-text text-transparent`}

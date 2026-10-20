@@ -109,6 +109,7 @@ export default function Contact() {
 
       {/* Contact Info Cards */}
 <section className="mx-auto max-w-6xl px-4 mb-16">
+  <h2 className="sr-only">Contact Details</h2>
   <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
     {contactInfo.map((info, idx) => {
       const isExternal = info.href.startsWith("http");

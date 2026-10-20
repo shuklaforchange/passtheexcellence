@@ -149,14 +149,14 @@ export default async function CourseLevelPage({ params }: PageProps) {
             <h2 id="syllabus" className="text-2xl font-semibold tracking-tight text-stone-950 dark:text-white">
               {level.code} syllabus
             </h2>
-            <dl className="mt-4 space-y-5">
+            <div className="mt-4 space-y-5">
               {level.syllabus.map((item) => (
                 <div key={item.topic}>
-                  <dt className="font-semibold text-stone-950 dark:text-white">{item.topic}</dt>
-                  <dd className="mt-1 text-stone-700 dark:text-slate-300">{item.detail}</dd>
+                  <h3 className="text-base font-semibold text-stone-950 dark:text-white">{item.topic}</h3>
+                  <p className="mt-1 text-stone-700 dark:text-slate-300">{item.detail}</p>
                 </div>
               ))}
-            </dl>
+            </div>
           </section>
 
           <section aria-labelledby="suited" className="mt-12">

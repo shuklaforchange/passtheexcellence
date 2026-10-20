@@ -110,10 +110,12 @@ export function Callout({
 }) {
   return (
     <aside className="my-8 border-l-2 border-brand bg-white/60 py-4 pl-5 pr-4 text-stone-700 shadow-sm dark:bg-slate-900/60 dark:text-slate-300">
+      {/* A label, not a heading: callouts often sit straight under the <h1>
+          or between sections, where an <h3> would break the outline. */}
       {title ? (
-        <h3 className="mb-2 text-base font-semibold text-stone-950 dark:text-white">
+        <p className="mb-2 text-base font-semibold text-stone-950 dark:text-white">
           {title}
-        </h3>
+        </p>
       ) : null}
       <div className="space-y-3 leading-7">{children}</div>
     </aside>

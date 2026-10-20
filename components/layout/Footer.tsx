@@ -21,6 +21,9 @@ import {
 /**
  * Site footer.
  *
+ * Column titles are styled paragraphs, not headings: the footer renders on
+ * every page, and its headings used to appear in each page's outline.
+ *
  * A server component: it has no state or event handlers, so nothing here needs
  * to ship to the browser. It previously carried a "use client" directive,
  * which pulled six react-icons families into the client bundle of every page.
@@ -69,9 +72,9 @@ export default function Footer() {
           {/* Brand */}
           <div className="w-full space-y-6">
             <div>
-              <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white">
+              <p className="text-2xl font-extrabold text-gray-900 dark:text-white">
                 PASS The <span className="text-brand">Excellence</span>
-              </h2>
+              </p>
               <p className="mt-4 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                 {SITE.shortDescription}
               </p>
@@ -96,9 +99,9 @@ export default function Footer() {
 
           {/* Quick links */}
           <nav aria-label="Footer" className="w-full text-left md:text-center">
-            <h2 className="mb-6 text-lg font-bold text-gray-900 dark:text-white">
+            <p className="mb-6 text-lg font-bold text-gray-900 dark:text-white">
               Quick Links
-            </h2>
+            </p>
             <ul className="space-y-4">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.href}>
@@ -120,9 +123,9 @@ export default function Footer() {
           {/* Contact */}
           <div className="w-full text-left md:flex md:justify-center">
             <div className="max-w-xs">
-              <h2 className="mb-6 text-lg font-bold text-gray-900 dark:text-white">
+              <p className="mb-6 text-lg font-bold text-gray-900 dark:text-white">
                 Contact Us
-              </h2>
+              </p>
 
               <ul className="space-y-5">
                 {CONTACT_ITEMS.map(({ Icon, label, value, href, external }) => (
@@ -160,9 +163,9 @@ export default function Footer() {
           aria-label="Courses and resources"
           className="border-t border-gray-200 py-6 dark:border-gray-800"
         >
-          <h2 className="mb-4 text-center text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+          <p className="mb-4 text-center text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
             German Courses &amp; Free Resources
-          </h2>
+          </p>
           <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             {COURSE_FOOTER_LINKS.map((link) => (
               <li key={link.href}>

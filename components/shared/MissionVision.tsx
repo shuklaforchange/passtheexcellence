@@ -5,7 +5,15 @@ const MissionVision = () => {
   const [hoveredCard, setHoveredCard] = useState<string | null>(null);
 
   return (
-    <section className="w-full max-w-5xl mx-auto mb-16 px-4">
+    <section
+      className="w-full max-w-5xl mx-auto mb-16 px-4"
+      aria-labelledby="mission-vision-heading"
+    >
+      {/* Visually hidden: gives the Mission and Vision h3s a parent heading in
+          the page outline without changing the design. */}
+      <h2 id="mission-vision-heading" className="sr-only">
+        Our Mission and Vision
+      </h2>
       <div className="flex flex-col items-center gap-8">
         {/* Logo */}
         <div
