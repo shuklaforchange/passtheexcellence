@@ -463,3 +463,25 @@
 .quiz-reading-flow > * + * {
   margin-top: 2.5rem;
 }
+
+/*
+ * FAQ accordion (components/shared/FAQ.tsx): animates native <details> open
+ * and close. Browsers without ::details-content / interpolate-size simply
+ * open instantly.
+ */
+.faq-item {
+  interpolate-size: allow-keywords;
+}
+.faq-item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    block-size 300ms ease-in-out,
+    opacity 300ms ease-in-out,
+    content-visibility 300ms allow-discrete;
+}
+.faq-item[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
