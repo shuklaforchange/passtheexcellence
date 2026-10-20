@@ -91,7 +91,7 @@ ${blogLines}
 - Email: ${CONTACT.email}
 - Phone: ${CONTACT.phone}
 - WhatsApp: ${CONTACT.whatsappHref}
-- Office: ${CONTACT.addressLocality} (${CONTACT.officeHours})
+- Office: ${CONTACT.addressLocality} (${CONTACT.officeHours.replace(/^Office:\s*/, "")})
 `;
 }
 
