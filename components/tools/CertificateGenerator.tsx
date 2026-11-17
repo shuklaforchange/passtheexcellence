@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { INSTRUCTORS } from "@/lib/data/instructors";
 
 import {
   FileImage,
@@ -16,21 +17,24 @@ const TEMPLATE_PATHS = {
     male: "/nmale.pdf",
     female: "/nfemale.pdf",
   },
-  shubhechchha: {
-    male: "/smale.pdf",
-    female: "/sfemale.pdf",
-  },
 } as const;
 
-const INSTRUCTOR_OPTIONS = [
-  { value: "nirajan", label: "Nirajan Dahal" },
-  { value: "shubhechchha", label: "Shubhechchha Karki" },
-] as const;
+const CERTIFICATE_TEMPLATE_INSTRUCTORS = {
+  nirajan: "Nirajan Dahal",
+} as const;
+
+const INSTRUCTOR_OPTIONS = INSTRUCTORS.flatMap((instructor) =>
+  (Object.entries(CERTIFICATE_TEMPLATE_INSTRUCTORS) as Array<
+    [keyof typeof TEMPLATE_PATHS, string]
+  >).flatMap(([value, name]) =>
+    instructor.name === name ? [{ value, label: instructor.name }] : [],
+  ),
+);
 
 const GENDER_OPTIONS = ["male", "female"] as const;
 
 type StudentGender = (typeof GENDER_OPTIONS)[number];
-type InstructorType = (typeof INSTRUCTOR_OPTIONS)[number]["value"];
+type InstructorType = keyof typeof TEMPLATE_PATHS;
 
 type CertificateData = {
   name: string;
@@ -352,6 +356,9 @@ export default function CertificateGenerator() {
 
   const isFormValid = useMemo(() => {
     return (
+      INSTRUCTOR_OPTIONS.some(
+        (option) => option.value === formData.instructor,
+      ) &&
       normalizeText(formData.name).length > 0 &&
       normalizeText(formData.courseLevel).length > 0 &&
       normalizeText(formData.courseDuration).length > 0 &&

@@ -34,20 +34,6 @@ export const INSTRUCTORS: Instructor[] = [
     demoVdo: "",
   },
   {
-    name: "Unish Timsina",
-    role: "Senior Instructor",
-    certification: "Goethe B2 Certified",
-    image: "/unish1.jpg",
-    demoVdo: "https://youtu.be/U39CChS-bcQ?si=4jNsSDo_VRkkrHnI",
-  },
-  {
-    name: "Aarushi Singh",
-    role: "Senior Instructor",
-    certification: "Goethe B2 Certified",
-    image: "/aarushi1.jpg",
-    demoVdo: "https://youtu.be/4C-8WMIxsUQ?si=31neVJXYhHdSzOVz",
-  },
-  {
     name: "Sanjay Shrestha",
     role: "Senior Instructor",
     certification: "Native German Speaker",
@@ -55,13 +41,6 @@ export const INSTRUCTORS: Instructor[] = [
     demoVdo: "https://youtu.be/gPD0UoqVW2w?si=HbDHX5JPBxNyMEFW",
   },
 
-  {
-    name: "Shubhechchha Karki",
-    role: "Instructor",
-    certification: "Goethe B2 Certified",
-    image: "/subekshya.jpg",
-    demoVdo: "https://youtu.be/6XfRSaSRFZw?si=_JQV4fDFk9uf6l9N",
-  },
   {
     name: "Nirajan Dahal",
     role: "Instructor",
