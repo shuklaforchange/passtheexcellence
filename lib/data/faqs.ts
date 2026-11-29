@@ -65,7 +65,7 @@ export const HOME_FAQS: readonly FaqItem[] = [
     question:
       "What is the cost, time and duration of different German language classes at PASS The Excellence?",
     answer:
-      "A1 costs रु 4,000 for 1.5 months; A2 (रु 6,000), B1 (रु 8,000) and B2 (रु 12,000) run for 2 months each. Please refer to our Courses page for the class schedule of each level.",
+      "A1 costs रु 4,000 for 1.5 months; A2 (रु 6,000) and B1 (रु 8,000) run for 2 months each, and B2 costs रु 15,000 for 2.5 months. Please refer to our Courses page for the class schedule of each level.",
   },
   {
     no: 8,

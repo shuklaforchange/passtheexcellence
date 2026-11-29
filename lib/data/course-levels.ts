@@ -422,12 +422,12 @@ export const COURSE_LEVELS: readonly CourseLevel[] = [
       {
         question: "How long does the B2 German course take?",
         answer:
-          "Two months, with 1.5 hours of class per day from Sunday to Friday. B2 generally needs more independent practice than the lower levels, because the jump from B1 is larger than the jump from A2 to B1.",
+          "2.5 months, with 1.5 hours of class per day from Sunday to Friday. B2 generally needs more independent practice than the lower levels, because the jump from B1 is larger than the jump from A2 to B1.",
       },
       {
         question: "How much does a B2 German course cost in Nepal?",
         answer:
-          "Our B2 course fee is रु 12000 for the full course, including live classes, session recordings, study materials, group speaking practice and a certificate of completion.",
+          "Our B2 course fee is रु 15000 for the full course, including live classes, session recordings, study materials, group speaking practice and a certificate of completion.",
       },
       {
         question: "Can I go straight from A2 to B2?",

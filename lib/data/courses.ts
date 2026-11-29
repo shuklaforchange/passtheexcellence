@@ -161,10 +161,10 @@ export const COURSES: readonly Course[] = [
       "Reach upper-intermediate German with our B2 Blended Intensive Course. B2 is the level most often required for nursing and healthcare roles in Germany, and for university programmes taught in German.",
     catalogueDescription:
       "Reach upper-intermediate German with our B2 course. Covers complex grammar, extended argument and professional communication, and is the level most often required for nursing and healthcare Ausbildung.",
-    courseDuration: "2 months",
+    courseDuration: "2.5 months",
     classDuration: "1.5 hours/day, Sunday to Friday",
     catalogueSchedule: "1.5 hours/day, Sunday to Friday",
-    price: "रु 12000",
+    price: "रु 15000",
     priceAmount: 15000,
     enrollPrice: "रु 15000",
     enrollDuration: "2.5 Months",

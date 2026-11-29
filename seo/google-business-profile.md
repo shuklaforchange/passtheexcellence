@@ -150,7 +150,7 @@ Add each under **Services**. Use these exact names and descriptions:
 | A1 German Course | Rs 4,000 | Beginner German for absolute starters. 1.5 months, 1 hour per day, 6 days a week. Covers pronunciation, articles, present tense, and nominative and accusative cases. Includes recordings, study materials and a certificate. |
 | A2 German Course | Rs 6,000 | Elementary German. 2 months, 1.5 hours per day, 6 days a week. Covers the past tense, the dative case, adjective endings and subordinate clauses. Includes recordings and study materials. |
 | B1 German Course | Rs 8,000 | Intermediate German, the level required for most Ausbildung and student visa applications. 2 months, 1.5 hours per day, 6 days a week. Includes speaking practice and exam-format preparation. |
-| B2 German Course | Rs 12,000 | Upper-intermediate German, the level usually required for nursing and healthcare roles in Germany and for German-taught university programmes. 2 months, 1.5 hours per day, Sunday to Friday. Includes recordings, study materials and exam-format practice. |
+| B2 German Course | Rs 15,000 | Upper-intermediate German, the level usually required for nursing and healthcare roles in Germany and for German-taught university programmes. 2.5 months, 1.5 hours per day, Sunday to Friday. Includes recordings, study materials and exam-format practice. |
 | Personalised German Tutoring | Custom | One-to-one or small-group German lessons at a schedule and pace you choose. Price depends on timing and number of students. |
 | Free German Level Test | Free | Timed online placement tests for A1 to C2, with instant scoring, to find your current CEFR level before enrolling. |
 
@@ -170,7 +170,7 @@ to the pages I built:
 | A1 German Course | Rs 4,000 | `https://www.passtheexcellence.com/courses/a1-german-course` |
 | A2 German Course | Rs 6,000 | `https://www.passtheexcellence.com/courses/a2-german-course` |
 | B1 German Course | Rs 8,000 | `https://www.passtheexcellence.com/courses/b1-german-course` |
-| B2 German Course | Rs 12,000 | `https://www.passtheexcellence.com/courses/b2-german-course` |
+| B2 German Course | Rs 15,000 | `https://www.passtheexcellence.com/courses/b2-german-course` |
 
 Use `/1pte.png`, `/2pte.png`, `/3pte.png` and `/b2.png` from your `public/` folder.
 
@@ -227,8 +227,9 @@ listing. Keep them in step with the site if either changes.
 1. **Do you offer physical classes?** — No. All our classes are live online,
    six days a week, so you can join from anywhere in Nepal or abroad.
 2. **How much do the courses cost and how long are they?** — A1 costs NPR 4,000
-   for 1.5 months. A2 (NPR 6,000), B1 (NPR 8,000) and B2 (NPR 12,000) run for
-   two months each. Schedules for each level are on our Courses page.
+   for 1.5 months. A2 (NPR 6,000) and B1 (NPR 8,000) run for two months each;
+   B2 costs NPR 15,000 and runs for 2.5 months. Schedules for each level are on
+   our Courses page.
 3. **If I miss a live class, can I watch the recording?** — Yes. Every session
    is recorded, so you can catch up at your own time.
 4. **Are classes taught in Nepali?** — Yes. Grammar is explained in Nepali, with

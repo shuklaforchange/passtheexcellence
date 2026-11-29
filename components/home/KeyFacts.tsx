@@ -52,7 +52,9 @@ const FACTS: { label: string; value: React.ReactNode }[] = [
   },
   {
     label: "Course length",
-    value: `A1 ${a1?.courseDuration ?? ""}; A2, B1 and B2 2 months each`,
+    value: levelCourses
+      .map((course) => `${course.id} ${course.courseDuration}`)
+      .join("; "),
   },
   {
     label: "Official exams",

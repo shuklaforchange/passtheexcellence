@@ -82,7 +82,7 @@ names where you are *not* the right choice.
 
 B2 queries were reaching you while the catalogue stopped at B1.
 
-**Resolved.** A full B2 course now exists — रु 12000, two months, 1.5 hours per
+**Resolved.** A full B2 course now exists — रु 15000, 2.5 months, 1.5 hours per
 day Sunday to Friday — and is live at
 [`/courses/b2-german-course`](../../app/courses/[level]/page.tsx), in the
 `/courses` catalogue, in the sitewide footer, and cross-linked from the

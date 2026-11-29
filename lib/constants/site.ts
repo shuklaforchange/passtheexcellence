@@ -22,7 +22,7 @@ export const SITE = {
    * word for word - see seo/NAP.md. Change both together.
    */
   longDescription:
-    "PASS The Excellence is an online German language institute based in New Baneshwor, Kathmandu. We teach German from A1 to B2 under the CEFR framework, with lessons explained in Nepali so that grammar is understood, not memorised. Classes run live online six days a week, and every session is recorded so you can catch up if you miss one. Students join from across Nepal and abroad, usually preparing for Ausbildung, university study or work in Germany, and we prepare them for Goethe, ÖSD and telc exams. A1 costs NPR 4,000 for 1.5 months; A2 (NPR 6,000), B1 (NPR 8,000) and B2 (NPR 12,000) run for two months each, with study materials and a certificate of completion. Private tutoring is available. Join a free demo class before you pay.",
+    "PASS The Excellence is an online German language institute in New Baneshwor, Kathmandu. We teach German A1–B2 in Nepali through live online classes, with every session recorded. Students join from Nepal and abroad to prepare for Ausbildung, university study or work in Germany. We prepare learners for Goethe, ÖSD and telc exams. A1 costs NPR 4,000 for 1.5 months; A2 and B1 cost NPR 6,000 and NPR 8,000 for two months each; B2 costs NPR 15,000 for 2.5 months. Courses include study materials and a certificate. Private tutoring is available. Join a free demo class before you pay.",
   shortDescription:
     "Live online German classes from A1 to B2, taught in Nepali, from New Baneshwor, Kathmandu.",
   logo: "/Ptelogo.png",

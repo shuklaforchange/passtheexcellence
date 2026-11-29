@@ -74,7 +74,7 @@ export function organizationJsonLd(): JsonLd {
     },
     email: CONTACT.email,
     telephone: CONTACT.phone,
-    priceRange: "रु4000-रु12000",
+    priceRange: "रु4000-रु15000",
     currenciesAccepted: "NPR",
     address: {
       "@type": "PostalAddress",
