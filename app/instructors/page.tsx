@@ -23,7 +23,7 @@ const courses = [
   {
     id: "A1",
     title: "A1 Blended Intensive",
-    price: "रु 4000",
+    price: "रु 6000",
     duration: "4 Weeks",
     schedule: "1 hr/day",
     features: ["Basic Grammar", "Daily Conversation", "Certificate"],
@@ -34,7 +34,7 @@ const courses = [
   {
     id: "A2",
     title: "A2 Blended Intensive",
-    price: "रु 6000",
+    price: "रु 8000",
     duration: "4 Weeks",
     schedule: "2 hrs/day",
     features: ["Complex Grammar", "Writing Skills", "Exam Prep"],
@@ -45,7 +45,7 @@ const courses = [
   {
     id: "B1",
     title: "B1 Blended Intensive",
-    price: "रु 8000",
+    price: "रु 10000",
     duration: "8 Weeks",
     schedule: "2 hrs/day",
     features: ["Business German", "Advanced Speaking", "Interview Prep"],

@@ -118,7 +118,7 @@ export const COURSE_LEVELS: readonly CourseLevel[] = [
       {
         question: "How much does an A1 German course cost in Nepal?",
         answer:
-          "Our A1 course fee is रु 4000 for the full course, which includes live classes, recordings of every session, study materials and a certificate of completion. Physical institutes in Kathmandu generally charge considerably more.",
+          "Our A1 course fee is रु 6000 for the full course, which includes live classes, recordings of every session, study materials and a certificate of completion. Physical institutes in Kathmandu generally charge considerably more.",
       },
       {
         question: "Is the A1 class taught in Nepali or German?",
@@ -217,7 +217,7 @@ export const COURSE_LEVELS: readonly CourseLevel[] = [
       {
         question: "How much does A2 German cost in Nepal?",
         answer:
-          "Our A2 course fee is रु 6000 for the full course, including live classes, session recordings, study materials and a certificate of completion.",
+          "Our A2 course fee is रु 8000 for the full course, including live classes, session recordings, study materials and a certificate of completion.",
       },
       {
         question: "Can I join A2 directly without doing A1?",
@@ -317,7 +317,7 @@ export const COURSE_LEVELS: readonly CourseLevel[] = [
       {
         question: "How much does a B1 German course cost in Nepal?",
         answer:
-          "Our B1 course fee is रु 8000 for the full course, including live classes, session recordings, study materials, speaking practice in group activities and a certificate of completion.",
+          "Our B1 course fee is रु 10000 for the full course, including live classes, session recordings, study materials, speaking practice in group activities and a certificate of completion.",
       },
       {
         question: "Do you conduct the Goethe B1 exam?",

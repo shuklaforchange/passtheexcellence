@@ -37,7 +37,7 @@ const config: ArticleConfig = {
     {
       question: "How much do German language classes cost in Kathmandu?",
       answer:
-        "Fees vary widely by institute and format. Physical classes in Kathmandu typically cost more than online ones because the fee carries rent and utilities. Our online courses are रु 4000 for A1, रु 6000 for A2, रु 8000 for B1 and रु 15000 for B2, for the full course including recordings and study materials. Always ask what a quoted fee includes before comparing two numbers.",
+        "Fees vary widely by institute and format. Physical classes in Kathmandu typically cost more than online ones because the fee carries rent and utilities. Our online courses are रु 6000 for A1, रु 8000 for A2, रु 10000 for B1 and रु 15000 for B2, for the full course including recordings and study materials. Always ask what a quoted fee includes before comparing two numbers.",
     },
     {
       question: "Where are most German institutes in Kathmandu located?",
@@ -191,9 +191,9 @@ export default function GermanClassesKathmanduPage() {
         <SimpleTable
           headers={["Level", "Fee", "Duration", "Class time"]}
           rows={[
-            ["A1", "रु 4000", "1.5 months", "1 hour/day, 6 days/week"],
-            ["A2", "रु 6000", "2 months", "1.5 hours/day, 6 days/week"],
-            ["B1", "रु 8000", "2 months", "1.5 hours/day, 6 days/week"],
+            ["A1", "रु 6000", "1.5 months", "1 hour/day, 6 days/week"],
+            ["A2", "रु 8000", "2 months", "1.5 hours/day, 6 days/week"],
+            ["B1", "रु 10000", "2 months", "1.5 hours/day, 6 days/week"],
             ["B2", "रु 15000", "2.5 months", "1.5 hours/day, Sun-Fri"],
           ]}
         />
