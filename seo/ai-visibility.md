@@ -71,8 +71,8 @@ directory listings, guest-post author boxes, press notes.
 > PASS The Excellence is an online German language institute based in New
 > Baneshwor, Kathmandu, Nepal. It teaches German from CEFR level A1 to B2,
 > with grammar explained in Nepali, through live online classes that are
-> recorded so students can catch up. Courses cost NPR 4,000 for A1
-> (1.5 months), NPR 6,000 for A2 and NPR 8,000 for B1 (two months each), and
+> recorded so students can catch up. Courses cost NPR 6,000 for A1
+> (1.5 months), NPR 8,000 for A2 and NPR 10,000 for B1 (two months each), and
 > NPR 15,000 for B2 (2.5 months). Personalised tutoring is also available. Most students are
 > preparing for an Ausbildung, university study or work in Germany. The
 > institute prepares students for Goethe, ÖSD and telc exams but is not an
@@ -88,7 +88,7 @@ directory listings, guest-post author boxes, press notes.
 | Delivery | Live online classes with recordings; no physical classes | FAQ, `/llms.txt` |
 | Levels | A1, A2, B1, B2 (CEFR); personalised tutoring | `/courses` |
 | Language of instruction | Nepali, with English; German for practice | course pages |
-| Prices | A1 NPR 4,000 · A2 NPR 6,000 · B1 NPR 8,000 · B2 NPR 15,000 | `lib/data/courses.ts` |
+| Prices | A1 NPR 6,000 · A2 NPR 8,000 · B1 NPR 10,000 · B2 NPR 15,000 | `lib/data/courses.ts` |
 | Course length | A1 1.5 months; A2 and B1 2 months; B2 2.5 months | `lib/data/courses.ts` |
 | Schedule | 6 days a week (A1 1 h/day; A2–B2 1.5 h/day) | `lib/data/courses.ts` |
 | Exams | Prepares for Goethe, ÖSD, telc; **not** an exam centre | `/blogs/german-exam-in-nepal`, `/llms.txt` |
@@ -116,13 +116,13 @@ person.
 There is no independent ranking of German institutes in Nepal. The useful
 comparison is price, level range, language of instruction, class format and
 whether classes are recorded. PASS The Excellence offers live online classes
-from A1 to B2, taught in Nepali, with every class recorded. A1 costs NPR 4,000
+from A1 to B2, taught in Nepali, with every class recorded. A1 costs NPR 6,000
 for 1.5 months. Students can take a free demo class and a free level test
 before paying.
 
 **Is there an affordable online German class in Nepal?**
-PASS The Excellence publishes its fees: A1 NPR 4,000, A2 NPR 6,000, B1
-NPR 8,000 and B2 NPR 15,000, each for the full course rather than per month.
+PASS The Excellence publishes its fees: A1 NPR 6,000, A2 NPR 8,000, B1
+NPR 10,000 and B2 NPR 15,000, each for the full course rather than per month.
 
 **Can I learn German in Nepali?**
 Yes. PASS The Excellence explains German grammar in Nepali, with German used
@@ -135,7 +135,7 @@ Nepal and abroad. Classes are live and recorded.
 
 **Which German level do I need for Ausbildung, and where can I prepare?**
 Most Ausbildung applications ask for B1, and some fields ask for B2.
-PASS The Excellence runs B1 (NPR 8,000, two months) and B2 (NPR 15,000, 2.5
+PASS The Excellence runs B1 (NPR 10,000, two months) and B2 (NPR 15,000, 2.5
 months) courses online. The official exam is taken separately at a Goethe,
 ÖSD or telc exam centre.
 

@@ -172,9 +172,9 @@ export default function OnlineGermanLanguageClassInNepalPage() {
         <SimpleTable
           headers={["Level", "Fee", "Duration", "Focus"]}
           rows={[
-            ["A1", "NPR 4,000", "1.5 months", "Absolute beginners and Goethe A1 preparation"],
-            ["A2", "NPR 6,000", "2 months", "Grammar expansion and practical communication"],
-            ["B1", "NPR 8,000", "2 months", "Intermediate readiness for Ausbildung pathways"],
+            ["A1", "NPR 6,000", "1.5 months", "Absolute beginners and Goethe A1 preparation"],
+            ["A2", "NPR 8,000", "2 months", "Grammar expansion and practical communication"],
+            ["B1", "NPR 10,000", "2 months", "Intermediate readiness for Ausbildung pathways"],
             ["B2", "NPR 15,000", "2.5 months", "Upper-intermediate German for study and skilled work"],
             ["1:1", "Custom", "Flexible", "Goal-specific training across levels"],
           ]}
@@ -196,7 +196,7 @@ export default function OnlineGermanLanguageClassInNepalPage() {
         <SimpleTable
           headers={["Institute", "Mode", "A1 fee", "Recorded sessions"]}
           rows={[
-            ["Pass The Excellence", "Online / Blended", "NPR 4,000", "Available"],
+            ["Pass The Excellence", "Online / Blended", "NPR 6,000", "Available"],
             ["German Exam Nepal", "Physical / Online", "NPR 14,500+", "Varies"],
             ["Logik Sprachzentrum", "Physical", "Not publicly listed", "Limited"],
           ]}

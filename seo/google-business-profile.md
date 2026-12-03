@@ -147,9 +147,9 @@ Add each under **Services**. Use these exact names and descriptions:
 
 | Service | Price | Description |
 |---|---|---|
-| A1 German Course | Rs 4,000 | Beginner German for absolute starters. 1.5 months, 1 hour per day, 6 days a week. Covers pronunciation, articles, present tense, and nominative and accusative cases. Includes recordings, study materials and a certificate. |
-| A2 German Course | Rs 6,000 | Elementary German. 2 months, 1.5 hours per day, 6 days a week. Covers the past tense, the dative case, adjective endings and subordinate clauses. Includes recordings and study materials. |
-| B1 German Course | Rs 8,000 | Intermediate German, the level required for most Ausbildung and student visa applications. 2 months, 1.5 hours per day, 6 days a week. Includes speaking practice and exam-format preparation. |
+| A1 German Course | Rs 6,000 | Beginner German for absolute starters. 1.5 months, 1 hour per day, 6 days a week. Covers pronunciation, articles, present tense, and nominative and accusative cases. Includes recordings, study materials and a certificate. |
+| A2 German Course | Rs 8,000 | Elementary German. 2 months, 1.5 hours per day, 6 days a week. Covers the past tense, the dative case, adjective endings and subordinate clauses. Includes recordings and study materials. |
+| B1 German Course | Rs 10,000 | Intermediate German, the level required for most Ausbildung and student visa applications. 2 months, 1.5 hours per day, 6 days a week. Includes speaking practice and exam-format preparation. |
 | B2 German Course | Rs 15,000 | Upper-intermediate German, the level usually required for nursing and healthcare roles in Germany and for German-taught university programmes. 2.5 months, 1.5 hours per day, Sunday to Friday. Includes recordings, study materials and exam-format practice. |
 | Personalised German Tutoring | Custom | One-to-one or small-group German lessons at a schedule and pace you choose. Price depends on timing and number of students. |
 | Free German Level Test | Free | Timed online placement tests for A1 to C2, with instant scoring, to find your current CEFR level before enrolling. |
@@ -167,9 +167,9 @@ to the pages I built:
 
 | Product | Price | Link |
 |---|---|---|
-| A1 German Course | Rs 4,000 | `https://www.passtheexcellence.com/courses/a1-german-course` |
-| A2 German Course | Rs 6,000 | `https://www.passtheexcellence.com/courses/a2-german-course` |
-| B1 German Course | Rs 8,000 | `https://www.passtheexcellence.com/courses/b1-german-course` |
+| A1 German Course | Rs 6,000 | `https://www.passtheexcellence.com/courses/a1-german-course` |
+| A2 German Course | Rs 8,000 | `https://www.passtheexcellence.com/courses/a2-german-course` |
+| B1 German Course | Rs 10,000 | `https://www.passtheexcellence.com/courses/b1-german-course` |
 | B2 German Course | Rs 15,000 | `https://www.passtheexcellence.com/courses/b2-german-course` |
 
 Use `/1pte.png`, `/2pte.png`, `/3pte.png` and `/b2.png` from your `public/` folder.
@@ -226,8 +226,8 @@ listing. Keep them in step with the site if either changes.
 
 1. **Do you offer physical classes?** — No. All our classes are live online,
    six days a week, so you can join from anywhere in Nepal or abroad.
-2. **How much do the courses cost and how long are they?** — A1 costs NPR 4,000
-   for 1.5 months. A2 (NPR 6,000) and B1 (NPR 8,000) run for two months each;
+2. **How much do the courses cost and how long are they?** — A1 costs NPR 6,000
+   for 1.5 months. A2 (NPR 8,000) and B1 (NPR 10,000) run for two months each;
    B2 costs NPR 15,000 and runs for 2.5 months. Schedules for each level are on
    our Courses page.
 3. **If I miss a live class, can I watch the recording?** — Yes. Every session
@@ -288,7 +288,7 @@ screenshot for the image; the site's share images
 
 | Week | Type | Post idea | Link | Button |
 |---|---|---|---|---|
-| 1 | Product | A1 German course: what you learn in 1.5 months, NPR 4,000, free demo first | `/courses/a1-german-course` | Learn more |
+| 1 | Product | A1 German course: what you learn in 1.5 months, NPR 6,000, free demo first | `/courses/a1-german-course` | Learn more |
 | 2 | Update | Not sure of your level? Take the free, timed A1 test and get your score instantly | `/quiz/a1-level-test` | Learn more |
 | 3 | Update | Der, die, das: the noun-ending patterns that cover most German nouns | `/blogs/der-die-das-german-articles` | Learn more |
 | 4 | Event | Next batch demo class (date from the site's "Updates") | `/enroll` | Sign up |
@@ -297,7 +297,7 @@ screenshot for the image; the site's share images
 | 7 | Update | How long it really takes to reach A1, A2 and B1, in study hours | `/blogs/how-long-does-it-take-to-learn-german` | Learn more |
 | 8 | Update | Free B1 level test: check before you apply for Ausbildung | `/quiz/b1-level-test` | Learn more |
 | 9 | Update | Akkusativ vs Dativ: the one question that decides the case | `/blogs/akkusativ-vs-dativ-german-cases` | Learn more |
-| 10 | Product | A2 German course: from basics to everyday conversations, NPR 6,000 | `/courses/a2-german-course` | Learn more |
+| 10 | Product | A2 German course: from basics to everyday conversations, NPR 8,000 | `/courses/a2-german-course` | Learn more |
 | 11 | Update | Seven questions to ask any German institute before you pay | `/blogs/how-to-choose-german-language-institute-nepal` | Learn more |
 | 12 | Update | Ausbildung from Nepal: the German level, documents and steps | `/blogs/ausbildung-in-germany-from-nepal` | Learn more |
 

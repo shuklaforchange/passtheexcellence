@@ -30,7 +30,7 @@ const faqs = [
   {
     question: "How much does an A1 German course cost in Nepal?",
     answer:
-      "Fees vary by institute and format. Many A1 German courses range from NPR 4,000 to NPR 16,000 or more. The Pass The Excellence A1 course is priced at NPR 4,000.",
+      "Fees vary by institute and format. Many A1 German courses range from NPR 4,000 to NPR 16,000 or more. The Pass The Excellence A1 course is priced at NPR 6,000.",
   },
   {
     question: "Do I need prior German knowledge to start A1?",
@@ -198,7 +198,7 @@ export default function A1GermanLanguageClassInNepalPage() {
         <SimpleTable
           headers={["A1 Blended Intensive Course", "Details"]}
           rows={[
-            ["Fee", "NPR 4,000"],
+            ["Fee", "NPR 6,000"],
             ["Duration", "1.5 months"],
             ["Schedule", "1 hour/day, 6 days/week"],
             ["Format", "Live classes plus recordings"],

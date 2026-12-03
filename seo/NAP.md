@@ -61,9 +61,9 @@ institute / German classes".
 
 | Course | Fee | Length | Schedule |
 |---|---|---|---|
-| A1 German Course | NPR 4,000 | 1.5 months | 1 hour/day, 6 days/week |
-| A2 German Course | NPR 6,000 | 2 months | 1.5 hours/day, 6 days/week |
-| B1 German Course | NPR 8,000 | 2 months | 1.5 hours/day, 6 days/week |
+| A1 German Course | NPR 6,000 | 1.5 months | 1 hour/day, 6 days/week |
+| A2 German Course | NPR 8,000 | 2 months | 1.5 hours/day, 6 days/week |
+| B1 German Course | NPR 10,000 | 2 months | 1.5 hours/day, 6 days/week |
 | B2 German Course | NPR 15,000 | 2.5 months | 1.5 hours/day, Sunday to Friday |
 | Personalised tutoring | On request | Flexible | Flexible |
 
@@ -78,7 +78,7 @@ This is word for word `SITE.longDescription`, the description in the site's
 Organization JSON-LD. Paste it unchanged.
 
 ```
-PASS The Excellence is an online German language institute in New Baneshwor, Kathmandu. We teach German A1–B2 in Nepali through live online classes, with every session recorded. Students join from Nepal and abroad to prepare for Ausbildung, university study or work in Germany. We prepare learners for Goethe, ÖSD and telc exams. A1 costs NPR 4,000 for 1.5 months; A2 and B1 cost NPR 6,000 and NPR 8,000 for two months each; B2 costs NPR 15,000 for 2.5 months. Courses include study materials and a certificate. Private tutoring is available. Join a free demo class before you pay.
+PASS The Excellence is an online German language institute in New Baneshwor, Kathmandu. We teach German A1–B2 in Nepali through live online classes, with every session recorded. Students join from Nepal and abroad to prepare for Ausbildung, university study or work in Germany. We prepare learners for Goethe, ÖSD and telc exams. A1 costs NPR 6,000 for 1.5 months; A2 and B1 cost NPR 8,000 and NPR 10,000 for two months each; B2 costs NPR 15,000 for 2.5 months. Courses include study materials and a certificate. Private tutoring is available. Join a free demo class before you pay.
 ```
 
 ### Short (≤ 160 characters, for bios and small fields)
@@ -86,7 +86,7 @@ PASS The Excellence is an online German language institute in New Baneshwor, Kat
 This is `SITE.description`, the site's default meta description.
 
 ```
-Online German classes from A1 to B2, taught in Nepali. Live classes with recordings and Goethe exam preparation; A1 starts from रु 4,000.
+Online German classes from A1 to B2, taught in Nepali. Live classes with recordings and Goethe exam preparation; A1 starts from रु 6,000.
 ```
 
 ### One line (for social bios with tight limits)

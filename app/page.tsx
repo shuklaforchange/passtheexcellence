@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
   path: "/",
   title: "Online German Classes in Nepal, A1–B2",
   description:
-    "Learn German online in Nepali, from A1 to B2. Live and recorded classes, Goethe exam preparation and A1 fees from रु 4,000. Book a free demo class.",
+    "Learn German online in Nepali, from A1 to B2. Live and recorded classes, Goethe exam preparation and A1 fees from रु 6,000. Book a free demo class.",
 });
 
 export default function Home() {

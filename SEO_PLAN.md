@@ -161,7 +161,7 @@ Show me the mapping and the proposed redirects as a table. **Wait for my approva
 - About page timeline is out of order (the February 2025 entry comes after March 2025).
 - Student numbers conflict: "400+" and "500+" vs "thousands of students". Use one number everywhere and keep it in a single shared constant.
 - The A1 course card says "online and in-person learning", but the FAQ says online only. Ask me which is true, then make them consistent.
-- Superlatives ("Nepal's most affordable", "the leading online German institute") appear in titles, descriptions and copy without evidence. Suggest factual alternatives, e.g. "A1 from रु 4,000 — taught in Nepali", and let me choose.
+- Superlatives ("Nepal's most affordable", "the leading online German institute") appear in titles, descriptions and copy without evidence. Suggest factual alternatives, e.g. "A1 from रु 6,000 — taught in Nepali", and let me choose.
 - One instructor is listed as "Native German Speaker" while the meta keywords say the team is "certified". Make sure credential claims are accurate.
 
 ---

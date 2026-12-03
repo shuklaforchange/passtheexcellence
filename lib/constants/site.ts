@@ -15,14 +15,14 @@ export const SITE = {
    * The longer form still describes the organisation in JSON-LD.
    */
   description:
-    "Online German classes from A1 to B2, taught in Nepali. Live classes with recordings and Goethe exam preparation; A1 starts from रु 4,000.",
+    "Online German classes from A1 to B2, taught in Nepali. Live classes with recordings and Goethe exam preparation; A1 starts from रु 6,000.",
   /**
    * Full-length version, used for schema.org where there is no display limit.
    * It is also the Google Business Profile description (750-character limit),
    * word for word - see seo/NAP.md. Change both together.
    */
   longDescription:
-    "PASS The Excellence is an online German language institute in New Baneshwor, Kathmandu. We teach German A1–B2 in Nepali through live online classes, with every session recorded. Students join from Nepal and abroad to prepare for Ausbildung, university study or work in Germany. We prepare learners for Goethe, ÖSD and telc exams. A1 costs NPR 4,000 for 1.5 months; A2 and B1 cost NPR 6,000 and NPR 8,000 for two months each; B2 costs NPR 15,000 for 2.5 months. Courses include study materials and a certificate. Private tutoring is available. Join a free demo class before you pay.",
+    "PASS The Excellence is an online German language institute in New Baneshwor, Kathmandu. We teach German A1–B2 in Nepali through live online classes, with every session recorded. Students join from Nepal and abroad to prepare for Ausbildung, university study or work in Germany. We prepare learners for Goethe, ÖSD and telc exams. A1 costs NPR 6,000 for 1.5 months; A2 and B1 cost NPR 8,000 and NPR 10,000 for two months each; B2 costs NPR 15,000 for 2.5 months. Courses include study materials and a certificate. Private tutoring is available. Join a free demo class before you pay.",
   shortDescription:
     "Live online German classes from A1 to B2, taught in Nepali, from New Baneshwor, Kathmandu.",
   logo: "/Ptelogo.png",
