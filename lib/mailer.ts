@@ -1,46 +1,92 @@
-import nodemailer from "nodemailer";
-import type { Transporter } from "nodemailer";
+import "server-only";
 
-/**
- * Shared SMTP transport.
- *
- * The route handlers previously built a fresh transporter per request, which
- * meant a new TLS handshake on every submission. One pooled transport is
- * reused across requests in the same process instead.
- */
-let transporter: Transporter | null = null;
+import { randomUUID } from "node:crypto";
+import { Resend } from "resend";
+
+let resend: Resend | null = null;
+
+const SEND_TIMEOUT_MS = 8_000;
+const MAX_SEND_ATTEMPTS = 2;
+
+/** Safe to log: never includes provider messages, credentials or form data. */
+class EmailDeliveryError extends Error {
+  constructor(
+    readonly code: string,
+    readonly statusCode: number | null = null
+  ) {
+    super(`Email delivery failed (${code}).`);
+    this.name = "EmailDeliveryError";
+  }
+}
 
 function requireEnv(name: string): string {
-  const value = process.env[name];
+  const value = process.env[name]?.trim();
   if (!value) {
-    throw new Error(`Missing required environment variable: ${name}`);
+    throw new EmailDeliveryError(`missing_${name.toLowerCase()}`);
   }
   return value;
 }
 
-export function getTransporter(): Transporter {
-  if (transporter) return transporter;
+type SubmissionEmail = {
+  replyTo: string;
+  subject: string;
+  html: string;
+};
 
-  const port = Number(process.env.SMTP_PORT ?? 465);
-  transporter = nodemailer.createTransport({
-    host: requireEnv("SMTP_HOST"),
-    port,
-    // Implicit TLS on 465; STARTTLS on 587 and friends.
-    secure: port === 465,
-    auth: {
-      user: requireEnv("SMTP_USER"),
-      pass: requireEnv("SMTP_PASS"),
-    },
-    pool: true,
-    maxConnections: 3,
-    maxMessages: 50,
-  });
+/**
+ * Send through Resend's HTTPS API. Configure lazily so builds do not need
+ * credentials, and keep failures asynchronous so Sheet mirroring still runs.
+ * One idempotency key covers both attempts, including an ambiguous timeout.
+ * This deduplicates internal retries, not separate visitor form submissions.
+ */
+export async function sendSubmissionEmail(email: SubmissionEmail): Promise<void> {
+  const from = requireEnv("RESEND_FROM");
+  const to = requireEnv("RESEND_TO")
+    .split(",")
+    .map((address) => address.trim())
+    .filter(Boolean);
 
-  return transporter;
+  if (!to.length || to.length > 50) {
+    throw new EmailDeliveryError("invalid_resend_to");
+  }
+
+  resend ??= new Resend(requireEnv("RESEND_API_KEY"));
+  const payload = { from, to, ...email };
+  const idempotencyKey = `website-submission/${randomUUID()}`;
+
+  for (let attempt = 1; attempt <= MAX_SEND_ATTEMPTS; attempt++) {
+    const signal = AbortSignal.timeout(SEND_TIMEOUT_MS);
+    const result = await resend.emails
+      .send(payload, { idempotencyKey, signal })
+      .catch(() => ({
+        data: null,
+        error: { name: "network_error", statusCode: null },
+      }));
+
+    if (!result.error && result.data?.id) return;
+
+    // Resend resolves API failures as { error }; a resolved promise alone
+    // does not mean the email was accepted. Do not expose its error.message.
+    const statusCode = result.error?.statusCode ?? null;
+    const code = signal.aborted
+      ? "send_timeout"
+      : result.error?.name ?? "invalid_resend_response";
+    const retryable =
+      !!result.error &&
+      (statusCode === 429 ||
+        (statusCode !== null && statusCode >= 500) ||
+        (statusCode === null &&
+          (signal.aborted || code === "network_error" || code === "application_error")));
+
+    if (!retryable || attempt === MAX_SEND_ATTEMPTS) {
+      throw new EmailDeliveryError(code, statusCode);
+    }
+
+    // Bound total send time to about 17 seconds; never retry authentication
+    // or validation errors and never retry without the same idempotency key.
+    await new Promise((resolve) => setTimeout(resolve, 1_000));
+  }
 }
-
-export const MAIL_FROM = () => requireEnv("SMTP_FROM");
-export const MAIL_TO = () => requireEnv("SMTP_TO");
 
 /**
  * Mirrors a submission into the Google Sheet.

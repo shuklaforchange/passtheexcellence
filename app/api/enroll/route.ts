@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 
 import { enrollEmailHtml } from "@/lib/email-templates";
-import { MAIL_FROM, MAIL_TO, getTransporter, mirrorToSheet } from "@/lib/mailer";
+import { mirrorToSheet, sendSubmissionEmail } from "@/lib/mailer";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
 import { sanitizeHeader, validateEnroll } from "@/lib/validation";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 export async function POST(request: Request) {
   const limit = rateLimit(`enroll:${clientKey(request)}`, {
@@ -47,9 +48,7 @@ export async function POST(request: Request) {
   try {
     const [, mail] = await Promise.allSettled([
       mirrorToSheet("enroll", data),
-      getTransporter().sendMail({
-        from: MAIL_FROM(),
-        to: MAIL_TO(),
+      sendSubmissionEmail({
         replyTo: data.email,
         subject: sanitizeHeader(`Willing to enroll in ${data.course}`),
         html: enrollEmailHtml(data),

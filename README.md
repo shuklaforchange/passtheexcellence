@@ -24,6 +24,42 @@ server-only. Anything named `NEXT_PUBLIC_*` is inlined into the browser bundle
 and is readable by anyone who views source — only put values there that are
 safe to publish.
 
+## Email delivery
+
+Both contact and enrolment submissions (including the form on `/instructors`)
+send notifications through the Resend HTTPS API. Set these **server-only**
+variables in `.env.local` and in the production hosting environment:
+
+- `RESEND_API_KEY`: a Resend API key with sending permission for the sender domain.
+- `RESEND_FROM`: currently configured locally as
+  `PASS The Excellence <noreply@passtheexcellencce.com>`. The exact domain
+  `passtheexcellencce.com` must be verified in Resend. This requested sender
+  domain has an extra `c` compared with the website's `passtheexcellence.com`.
+- `RESEND_TO`: the notification inbox, or a comma-separated list of plain email
+  addresses (maximum 50). Visitors' addresses remain the Reply-To address.
+
+Verify the sender domain and its DNS records in Resend before deploying. See
+[Resend's domain setup](https://resend.com/docs/dashboard/domains/introduction).
+The app no longer reads any SMTP variables or uses Nodemailer. When migrating,
+copy the previous notification recipient to `RESEND_TO` and choose a verified
+sender for `RESEND_FROM`. Local environment edits do not configure your host;
+add all three variables there before deploying this release.
+
+Success means Resend accepted the message and returned an email ID; it does
+not guarantee inbox delivery. Check delivery and bounce events in the Resend
+dashboard. Temporary network failures, HTTP 429s and server errors get one retry
+with the same idempotency key. Each attempt times out after eight seconds, with
+a one-second delay between attempts. Authentication and validation failures are
+not retried. Separate form submissions are separate sends.
+
+The Google Apps Script mirror is unchanged: the same validated payload is sent
+to the same webhook in parallel with email delivery. A Sheet failure does not
+prevent email, and an email failure still allows the Sheet write to complete.
+The existing server-only and legacy public webhook variable names still work.
+
+Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm build` before deploying.
+Tests stub every external request; they never send email or write Sheet rows.
+
 ## Layout of the code
 
 ```
@@ -48,7 +84,7 @@ lib/
   data/                   Courses, testimonials, FAQs, updates, stats, results
   seo/json-ld.ts          schema.org builders
   validation.ts           Input validation + HTML escaping for the API routes
-  mailer.ts               Pooled SMTP transport
+  mailer.ts               Server-only Resend delivery + Google Sheets mirror
   rate-limit.ts           In-memory throttle for the public endpoints
   submit-form.ts          Client-side fetch wrapper used by both forms
 ```
@@ -90,7 +126,8 @@ internet and render it into HTML email. Anything crossing that boundary must:
    subject line, which otherwise permits header injection via CRLF.
 
 Error responses deliberately return a generic message. Never forward
-`error.message` to the client — it leaks SMTP configuration.
+`error.message` to the client — it can leak provider configuration or submitted
+data. The mailer logs only a delivery error code and HTTP status.
 
 The rate limiter is per-process and in-memory. It stops casual scripted abuse;
 it does not survive a cold start and does not coordinate across instances. If

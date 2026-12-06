@@ -40,7 +40,7 @@ export function escapeHtmlMultiline(value: unknown): string {
 /**
  * Strips CR/LF from values that end up in mail headers (subject lines).
  * Without this, a newline in `subject` lets a submitter inject extra headers
- * such as `Bcc:` — classic SMTP header injection.
+ * such as `Bcc:` — classic email header injection.
  */
 export function sanitizeHeader(value: string): string {
   return value.replace(/[\r\n]+/g, " ").trim();

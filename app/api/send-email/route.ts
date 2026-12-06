@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 
 import { contactEmailHtml } from "@/lib/email-templates";
-import { MAIL_FROM, MAIL_TO, getTransporter, mirrorToSheet } from "@/lib/mailer";
+import { mirrorToSheet, sendSubmissionEmail } from "@/lib/mailer";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
 import { sanitizeHeader, validateContact } from "@/lib/validation";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 export async function POST(request: Request) {
   const limit = rateLimit(`contact:${clientKey(request)}`, {
@@ -45,14 +46,11 @@ export async function POST(request: Request) {
   const data = result.data;
 
   try {
-    // The Sheet mirror is a nice-to-have; a failure there must not cost us the
-    // email, which is how the team actually sees the enquiry. Previously a
-    // throwing fetch aborted the whole handler before sendMail ran.
+    // Keep the independent Sheet mirror running even if email delivery fails,
+    // and never let a Sheet failure prevent email delivery.
     const [, mail] = await Promise.allSettled([
       mirrorToSheet("contact", data),
-      getTransporter().sendMail({
-        from: MAIL_FROM(),
-        to: MAIL_TO(),
+      sendSubmissionEmail({
         // Lets the team hit Reply and reach the visitor directly.
         replyTo: data.email,
         subject: sanitizeHeader(`New Website Inquiry – ${data.subject}`),
@@ -64,7 +62,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    // Log the detail server-side; never hand SMTP internals to the client.
+    // Delivery errors contain safe codes; never return provider details.
     console.error("[contact] delivery failed:", error);
     return NextResponse.json(
       {
