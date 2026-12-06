@@ -134,12 +134,12 @@ export default function Enroll() {
               transition={{ delay: 0.1 }}
               className="bg-white/40 dark:bg-white/5 backdrop-blur-xl rounded-3xl p-2 border border-white/20 shadow-xl"
             >
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-5 gap-1 sm:gap-2">
                 {courses.map((course) => (
                   <button
                     key={course.id}
                     onClick={() => handleCourseChange(course)}
-                    className={`relative py-3 px-2 rounded-2xl text-sm font-medium transition-all duration-300 ${
+                    className={`relative min-w-0 whitespace-nowrap py-3 px-1 sm:px-2 text-xs sm:text-sm rounded-2xl font-medium transition-all duration-300 ${
                       selectedCourse.id === course.id
                         ? "text-white shadow-lg"
                         : "text-gray-600 dark:text-gray-400 hover:bg-white/50 dark:hover:bg-white/10"
