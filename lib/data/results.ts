@@ -17,4 +17,7 @@ export const STUDENT_RESULTS: readonly StudentResult[] = [
   { imageSrc: "/aarati.png", level: "A1", alt: "Student result: A1 passed" },
   { imageSrc: "/gourav.png", level: "B2", alt: "Student result: B2 passed" },
   { imageSrc: "/bikash.png", level: "B1", alt: "Student result: B1 passed" },
+  { imageSrc: "/binita.png", level: "B2", alt: "Student result: B2 passed" },
+  { imageSrc: "/priya.png", level: "B2", alt: "Student result: B2 passed" },
+  { imageSrc: "/chandani.png", level: "B1", alt: "Student result: B1 passed" },
 ] as const;
